@@ -231,127 +231,52 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    /* 2.5D Multi-Layer Adventure Banner, 3 Scenes, 5 Characters & Broom FX (60fps GPU) */
-    .nobita-dotted-sky {
-      background-color: #070d1f;
-      transition: box-shadow 0.4s ease;
+    /* ======================================================================
+       2.5D DORAEMON GANG ADVENTURE MINI-GAME STAGE & PARALLAX CSS (60fps GPU)
+    ======================================================================= */
+    .adventure-card-shell {
+      background: linear-gradient(155deg, rgba(10, 18, 38, 0.90), rgba(15, 23, 52, 0.88));
     }
 
-    #nobita-scenery-backdrop {
-      position: absolute;
-      inset: -8px;
-      pointer-events: none;
+    #adventure-stage {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      border-radius: 14px;
       overflow: hidden;
-      transform-style: preserve-3d;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: inset 0 -24px 36px rgba(2, 6, 23, 0.45), 0 10px 28px rgba(2, 6, 23, 0.42);
+      transition: background 0.65s ease;
     }
 
-    .scene-panel {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-      transform-style: preserve-3d;
+    @media (min-width: 640px) {
+      #adventure-stage {
+        height: 222px;
+      }
     }
 
-    .scene-panel.scene-active {
-      opacity: 1;
+    #adventure-stage[data-biome="town"] {
+      background: linear-gradient(180deg, #09132b 0%, #162a56 54%, #252f5c 100%);
     }
 
-    @keyframes parallaxMarquee {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+    #adventure-stage[data-biome="hills"] {
+      background: linear-gradient(180deg, #0369a1 0%, #38bdf8 55%, #bae6fd 100%);
     }
 
-    .parallax-strip {
-      position: absolute;
-      inset-y: 0;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 1600px;
-      height: 100%;
-      will-change: transform;
-      animation: parallaxMarquee var(--p-dur, 24s) linear infinite;
-      animation-play-state: paused;
+    #adventure-stage[data-biome="beach"] {
+      background: linear-gradient(180deg, #075985 0%, #0ea5e9 46%, #fde68a 100%);
     }
 
-    .scene-panel.scene-active .parallax-strip {
-      animation-play-state: running;
+    #adventure-stage[data-biome="underwater"] {
+      background: linear-gradient(180deg, #03152e 0%, #073964 52%, #0a588a 100%);
     }
 
-    .parallax-strip-far { --p-dur: 38s; }
-    .parallax-strip-mid { --p-dur: 17s; }
-    .parallax-strip-road { --p-dur: 6.4s; }
-
-    /* Shooting stars & floating pollen particles inside scenes */
-    @keyframes shootingStarGlide {
-      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-26deg) scaleX(0.4); }
-      12% { opacity: 0.95; transform: translate3d(-42px, 20px, 0) rotate(-26deg) scaleX(1.1); }
-      40% { opacity: 0; transform: translate3d(-150px, 74px, 0) rotate(-26deg) scaleX(0.5); }
-      100% { opacity: 0; transform: translate3d(-150px, 74px, 0) rotate(-26deg) scaleX(0.5); }
-    }
-
-    .scene-shooting-star {
-      position: absolute;
-      width: 58px;
-      height: 2px;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(56, 189, 248, 0.6), transparent);
-      box-shadow: 0 0 8px rgba(125, 211, 252, 0.85);
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: shootingStarGlide var(--ss-dur, 4.8s) ease-out infinite;
-      animation-delay: var(--ss-delay, 0s);
-      animation-play-state: paused;
-    }
-
-    .scene-panel.scene-active .scene-shooting-star {
-      animation-play-state: running;
-    }
-
-    @keyframes meadowBreezeDrift {
-      0% { opacity: 0; transform: translate3d(40px, -10px, 0) rotate(0deg); }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.85; }
-      100% { opacity: 0; transform: translate3d(-220px, 28px, 0) rotate(220deg); }
-    }
-
-    .meadow-pollen {
-      position: absolute;
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: meadowBreezeDrift var(--mp-dur, 4.5s) linear infinite;
-      animation-delay: var(--mp-delay, 0s);
-      animation-play-state: paused;
-    }
-
-    .scene-panel.scene-active .meadow-pollen {
-      animation-play-state: running;
-    }
-
-    @keyframes coastMoonPulse {
-      0%, 100% { opacity: 0.72; transform: scaleX(0.96); }
-      50% { opacity: 1; transform: scaleX(1.06); }
-    }
-
-    .coast-moon-shimmer {
-      animation: coastMoonPulse 3.2s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    @keyframes skyStarTwinkle {
-      0%, 100% { opacity: 0.28; transform: scale(0.75); }
-      50% { opacity: 0.95; transform: scale(1.25); }
-    }
-
-    .sky-twinkle-star {
-      position: absolute;
-      border-radius: 9999px;
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: skyStarTwinkle var(--tw-dur, 3s) ease-in-out infinite;
-      animation-delay: var(--tw-delay, 0s);
+    /* Toggle biome scenic props cleanly without rebuilding DOM */
+    #adventure-stage:not([data-biome="town"]) .world-town,
+    #adventure-stage:not([data-biome="hills"]) .world-hills,
+    #adventure-stage:not([data-biome="beach"]) .world-beach,
+    #adventure-stage:not([data-biome="underwater"]) .world-underwater {
+      display: none !important;
     }
 
     @keyframes bannerShake {
@@ -366,214 +291,798 @@
       animation: bannerShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
-    /* Enlarged Main Flyer Heroes (~104px-118px desktop, responsive mobile) */
-    #nobita-mover {
+    /* Seamless 3-Layer Horizontal Parallax Tracks */
+    .adv-parallax-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .adv-track {
       position: absolute;
       top: 0;
       left: 0;
-      width: 80px;
-      height: 88px;
+      width: 200%;
+      height: 100%;
+      display: flex;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .adv-tile {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Celestial & Underwater Backdrop Features */
+    .adv-moon {
+      position: absolute;
+      top: 16px;
+      right: 26px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fef9c3 0%, #fde047 65%, #f59e0b 100%);
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.55);
+    }
+
+    .adv-sun {
+      position: absolute;
+      top: 14px;
+      right: 28px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fef08a 0%, #facc15 58%, #fb923c 100%);
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.72), 0 0 54px rgba(251, 146, 60, 0.32);
+    }
+
+    .adv-cloud {
+      position: absolute;
+      height: 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+
+    .adv-cloud::before,
+    .adv-cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 9999px;
+      background: inherit;
+    }
+
+    .adv-cloud::before {
+      width: 54%;
+      height: 120%;
+      top: -45%;
+      left: 16%;
+    }
+
+    .adv-cloud::after {
+      width: 42%;
+      height: 95%;
+      top: -32%;
+      right: 16%;
+    }
+
+    .adv-night-cloud {
+      background: rgba(148, 163, 184, 0.22);
+      box-shadow: none;
+    }
+
+    @keyframes skyStarTwinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.75); }
+      50% { opacity: 0.96; transform: scale(1.25); }
+    }
+
+    .sky-twinkle-star {
+      position: absolute;
+      border-radius: 9999px;
       pointer-events: none;
       will-change: transform, opacity;
-      z-index: 26;
-      transition: opacity 0.2s ease;
+      animation: skyStarTwinkle var(--tw-dur, 3s) ease-in-out infinite;
+      animation-delay: var(--tw-delay, 0s);
+    }
+
+    /* Biome 1: Town Props (Houses, Utility Poles, Streetlamps, 3 Concrete Pipes) */
+    .adv-house {
+      position: absolute;
+      bottom: 46px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom: none;
     }
 
     @media (min-width: 640px) {
-      #nobita-mover {
-        width: 104px;
-        height: 114px;
+      .adv-house {
+        bottom: 54px;
       }
     }
 
-    #nobita-flip-wrap,
-    #doraemon-flip-wrap {
-      width: 100%;
-      height: 100%;
+    .adv-house-roof {
+      position: absolute;
+      top: -13px;
+      left: -4px;
+      right: -4px;
+      height: 14px;
+      background: linear-gradient(180deg, #475569, #334155);
+      clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .adv-house-win {
+      position: absolute;
+      width: 8px;
+      height: 9px;
+      border-radius: 1.5px;
+      background: #fde047;
+      box-shadow: 0 0 8px rgba(253, 224, 71, 0.72);
+    }
+
+    .adv-pole {
+      position: absolute;
+      bottom: 46px;
+      width: 4px;
+      height: 84px;
+      background: linear-gradient(180deg, #64748b, #334155);
+      border-radius: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .adv-pole {
+        bottom: 54px;
+        height: 96px;
+      }
+    }
+
+    .adv-pole::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: -8px;
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+      background: #94a3b8;
+    }
+
+    .adv-powerline {
+      position: absolute;
+      top: 56px;
+      height: 18px;
+      border-bottom: 1.4px solid rgba(148, 163, 184, 0.34);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .adv-streetlamp {
+      position: absolute;
+      bottom: 44px;
+      width: 3px;
+      height: 56px;
+      background: #94a3b8;
+    }
+
+    @media (min-width: 640px) {
+      .adv-streetlamp {
+        bottom: 52px;
+        height: 64px;
+      }
+    }
+
+    .adv-streetlamp::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 11px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #fef08a;
+      box-shadow: 0 0 12px #fde047, 0 18px 26px 8px rgba(253, 224, 71, 0.16);
+    }
+
+    .adv-pipes-trio {
+      position: absolute;
+      bottom: 44px;
+      width: 44px;
+      height: 34px;
+    }
+
+    @media (min-width: 640px) {
+      .adv-pipes-trio {
+        bottom: 52px;
+      }
+    }
+
+    .adv-pipe {
+      position: absolute;
+      width: 21px;
+      height: 19px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 38% 36%, #94a3b8 0%, #64748b 65%, #475569 100%);
+      border: 1.5px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-origin: center center;
-      will-change: transform;
+      box-shadow: inset 0 -3px 5px rgba(15, 23, 42, 0.55);
     }
 
-    #nobita-flip-wrap {
-      filter: drop-shadow(0 0 11px rgba(56, 189, 248, 0.58)) drop-shadow(0 10px 14px rgba(2, 6, 23, 0.68));
+    .adv-pipe::after {
+      content: "";
+      width: 11px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #0f172a;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
     }
 
-    #doraemon-flip-wrap {
-      filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.62)) drop-shadow(0 10px 14px rgba(2, 6, 23, 0.68));
-    }
-
-    /* Persistent Flying Companion Doraemon (~100px-110px desktop) */
-    #doraemon-actor {
+    .adv-road {
       position: absolute;
-      top: 0;
+      bottom: 0;
       left: 0;
-      width: 76px;
-      height: 84px;
-      opacity: 1;
-      pointer-events: none;
+      right: 0;
+      height: 46px;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 24%, #0f172a 100%);
+      border-top: 3px solid #64748b;
+    }
+
+    @media (min-width: 640px) {
+      .adv-road {
+        height: 54px;
+      }
+    }
+
+    .adv-road-dashes {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, rgba(248, 250, 252, 0.72) 0 24px, transparent 24px 48px);
+    }
+
+    /* Biome 2: Sunny Hills & Spinning Windmills */
+    .adv-hill-mound {
+      position: absolute;
+      bottom: 36px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      box-shadow: inset 0 4px 12px rgba(187, 247, 208, 0.25);
+    }
+
+    .adv-windmill {
+      position: absolute;
+      bottom: 48px;
+      width: 16px;
+      height: 42px;
+      background: linear-gradient(180deg, #f8fafc, #cbd5e1);
+      clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+    }
+
+    @media (min-width: 640px) {
+      .adv-windmill {
+        bottom: 56px;
+      }
+    }
+
+    @keyframes windmillSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .adv-windmill-hub {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      animation: windmillSpin 5s linear infinite;
+    }
+
+    .adv-windmill-blade {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 4px;
+      height: 17px;
+      margin-left: -2px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #f97316, #fef08a);
+      transform-origin: 50% 17px;
+    }
+
+    .adv-grass-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 28%, #a16207 32%, #78350f 100%);
+      border-top: 3px solid #86efac;
+    }
+
+    @media (min-width: 640px) {
+      .adv-grass-ground {
+        height: 54px;
+      }
+    }
+
+    /* Biome 3: Beach, Surf Waves, Lighthouse & Palms */
+    .adv-ocean-horizon {
+      position: absolute;
+      bottom: 42px;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: linear-gradient(180deg, rgba(2, 132, 199, 0.85), rgba(14, 165, 233, 0.92));
+      border-top: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .adv-ocean-horizon {
+        bottom: 50px;
+      }
+    }
+
+    .adv-lighthouse {
+      position: absolute;
+      bottom: 72px;
+      width: 14px;
+      height: 44px;
+      background: repeating-linear-gradient(180deg, #ef4444 0 9px, #f8fafc 9px 18px);
+      clip-path: polygon(24% 0%, 76% 0%, 100% 100%, 0% 100%);
+    }
+
+    @keyframes beaconSweep {
+      0%, 100% { transform: scaleX(0.65) rotate(-6deg); opacity: 0.35; }
+      50% { transform: scaleX(1.2) rotate(6deg); opacity: 0.82; }
+    }
+
+    .adv-lighthouse-beam {
+      position: absolute;
+      width: 85px;
+      height: 22px;
+      clip-path: polygon(0 45%, 100% 5%, 100% 95%, 0 55%);
+      background: linear-gradient(90deg, rgba(254, 240, 138, 0.78), rgba(254, 240, 138, 0));
+      transform-origin: 0% 50%;
+      animation: beaconSweep 4s ease-in-out infinite;
+    }
+
+    .adv-palm {
+      position: absolute;
+      bottom: 36px;
+      width: 7px;
+      height: 52px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #92400e, #78350f);
+      transform: rotate(-7deg);
+    }
+
+    @media (min-width: 640px) {
+      .adv-palm {
+        bottom: 44px;
+        height: 60px;
+      }
+    }
+
+    .adv-palm::before,
+    .adv-palm::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 24px;
+      height: 10px;
+      border-radius: 9999px 0 9999px 0;
+      background: #16a34a;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.5);
+    }
+
+    .adv-palm::before {
+      left: -18px;
+      transform: rotate(-20deg);
+    }
+
+    .adv-palm::after {
+      right: -18px;
+      transform: rotate(22deg) scaleX(-1);
+    }
+
+    .adv-sand-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: linear-gradient(180deg, rgba(224, 242, 254, 0.85) 0%, #fde68a 18%, #f59e0b 100%);
+    }
+
+    @media (min-width: 640px) {
+      .adv-sand-ground {
+        height: 54px;
+      }
+    }
+
+    /* Biome 4: Underwater Rays, Coral Reefs & Bubbles */
+    .adv-water-ray {
+      position: absolute;
+      top: -10px;
+      width: 48px;
+      height: 180px;
+      clip-path: polygon(25% 0%, 60% 0%, 100% 100%, 0% 100%);
+      background: linear-gradient(180deg, rgba(103, 232, 249, 0.24), rgba(56, 189, 248, 0));
+      transform: rotate(-14deg);
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.72; }
+      100% { transform: translate3d(6px, -110px, 0) scale(1.15); opacity: 0; }
+    }
+
+    .adv-bubble {
+      position: absolute;
+      bottom: 24px;
+      border-radius: 9999px;
+      border: 1px solid rgba(186, 230, 253, 0.75);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65), rgba(56, 189, 248, 0.12));
+      animation: bubbleRise var(--bub-dur, 4s) ease-in infinite;
+      animation-delay: var(--bub-delay, 0s);
+    }
+
+    .adv-coral {
+      position: absolute;
+      bottom: 38px;
+      width: 14px;
+      height: 28px;
+      border-radius: 9999px 9999px 4px 4px;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.35);
+    }
+
+    @media (min-width: 640px) {
+      .adv-coral {
+        bottom: 46px;
+      }
+    }
+
+    .adv-seabed-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(180deg, #0e7490 0%, #164e63 32%, #082f49 100%);
+      border-top: 2px solid rgba(103, 232, 249, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .adv-seabed-ground {
+        height: 52px;
+      }
+    }
+
+    /* 5 PNG Character Actors + Take-Copter Head Prop */
+    .adv-char-actor {
+      position: absolute;
+      left: 0;
+      bottom: 16px;
       will-change: transform, opacity;
-      z-index: 25;
-      transition: opacity 0.22s ease;
-    }
-
-    @media (min-width: 640px) {
-      #doraemon-actor {
-        width: 100px;
-        height: 110px;
-      }
-    }
-
-    @keyframes doraPocketIdlePulse {
-      0%, 100% { opacity: 0.14; transform: scale(0.95); }
-      50% { opacity: 0.45; transform: scale(1.06); }
-    }
-
-    .dora-pocket-idle {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: doraPocketIdlePulse 2.8s ease-in-out infinite;
-    }
-
-    /* Ground Walking Trio along Bottom Road (Shizuka, Chaien, Xeko) */
-    #friends-ground-trio {
-      position: absolute;
-      bottom: 4px;
-      left: 0;
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
       pointer-events: none;
-      will-change: transform;
-      z-index: 22;
+      transition: opacity 0.28s ease;
     }
 
     @media (min-width: 640px) {
-      #friends-ground-trio {
-        bottom: 6px;
-        gap: 6px;
+      .adv-char-actor {
+        bottom: 20px;
       }
     }
 
-    .ground-walker {
+    .adv-char-bob {
       position: relative;
-      filter: drop-shadow(0 6px 8px rgba(2, 6, 23, 0.72));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: center bottom;
       will-change: transform;
     }
 
-    .walker-shizuka,
-    .walker-xeko {
-      width: 42px;
-      height: 62px;
+    .adv-sprite-img {
+      width: auto;
+      object-fit: contain;
+      user-select: none;
+      filter: drop-shadow(0 6px 10px rgba(2, 6, 23, 0.72));
     }
 
-    .walker-chaien {
-      width: 50px;
-      height: 70px;
+    /* Taller height tier: Doraemon & Chaien (~70-80px desktop) */
+    .adv-sprite-lg {
+      height: 58px;
+    }
+
+    /* Standard height tier: Nobita, Shizuka, Xeko (~60-70px desktop) */
+    .adv-sprite-md {
+      height: 50px;
     }
 
     @media (min-width: 640px) {
-      .walker-shizuka,
-      .walker-xeko {
-        width: 52px;
-        height: 78px;
+      .adv-sprite-lg {
+        height: 76px;
       }
-
-      .walker-chaien {
-        width: 62px;
-        height: 88px;
+      .adv-sprite-md {
+        height: 66px;
       }
     }
 
-    @keyframes walkerBounce {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -4.5px, 0); }
+    /* Soft feathered vignette edge for portrait-cropped anime sprites (Shizuka, Xeko) */
+    .sprite-card-vignette {
+      border-radius: 14px;
+      -webkit-mask-image: radial-gradient(ellipse 84% 90% at 50% 48%, #000 66%, transparent 100%);
+      mask-image: radial-gradient(ellipse 84% 90% at 50% 48%, #000 66%, transparent 100%);
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35)) drop-shadow(0 6px 10px rgba(2, 6, 23, 0.7));
     }
 
-    @keyframes walkLegSwingA {
-      0%, 100% { transform: rotate(-18deg); }
-      50% { transform: rotate(20deg); }
+    /* Crisp Chibi Circular Fallback Pill (shown ONLY if PNG missing) */
+    .sprite-fallback-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 6px 14px rgba(2, 6, 23, 0.7);
+      font-weight: 900;
+      font-size: 11px;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     }
 
-    @keyframes walkLegSwingB {
-      0%, 100% { transform: rotate(20deg); }
-      50% { transform: rotate(-18deg); }
+    @media (min-width: 640px) {
+      .sprite-fallback-badge {
+        width: 56px;
+        height: 64px;
+        font-size: 13px;
+      }
     }
 
-    @keyframes pigtailBob {
-      0%, 100% { transform: rotate(-5deg); }
-      50% { transform: rotate(7deg); }
+    /* Head-mounted CSS Take-Copter Propeller (Shown cleanly in State 1) */
+    @keyframes copterSpinX {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.14); }
     }
 
-    .walker-bob {
-      animation: walkerBounce 0.44s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .walker-bob-delay-1 { animation-delay: -0.15s; }
-    .walker-bob-delay-2 { animation-delay: -0.28s; }
-
-    .walk-limb-a {
-      transform-box: fill-box;
-      transform-origin: 50% 10%;
-      animation: walkLegSwingA 0.44s ease-in-out infinite;
-    }
-
-    .walk-limb-b {
-      transform-box: fill-box;
-      transform-origin: 50% 10%;
-      animation: walkLegSwingB 0.44s ease-in-out infinite;
-    }
-
-    .shizuka-pigtail {
-      transform-box: fill-box;
-      transform-origin: 50% 15%;
-      animation: pigtailBob 0.55s ease-in-out infinite;
-    }
-
-    /* Broom Ride Duo Special Performance */
-    #broom-duo-actor {
+    .head-takecopter {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 122px;
-      height: 92px;
+      top: -15px;
+      left: 50%;
+      width: 34px;
+      height: 15px;
+      transform: translateX(-50%) scale(0.3);
       opacity: 0;
       pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+    }
+
+    .head-takecopter.active {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .head-takecopter-shaft {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 3px;
+      height: 11px;
+      margin-left: -1.5px;
+      border-radius: 2px;
+      background: #f59e0b;
+    }
+
+    .head-takecopter-blade {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      width: 34px;
+      height: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #fde047, #ffffff, #fde047);
+      border: 1px solid #d97706;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.85);
+      animation: copterSpinX 0.085s linear infinite;
+    }
+
+    .head-takecopter-cap {
+      position: absolute;
+      top: 1px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      border-radius: 9999px;
+      background: #ea580c;
+    }
+
+    @keyframes waveArmCheer {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(8deg) translateY(-5px); }
+    }
+
+    .is-waving {
+      animation: waveArmCheer 0.42s ease-in-out infinite;
+    }
+
+    @keyframes punchFlex {
+      0%, 100% { transform: scale(1) translateY(0); }
+      45% { transform: scale(1.12) translateY(-9px) rotate(4deg); }
+    }
+
+    .is-punching {
+      animation: punchFlex 0.38s ease-in-out 2;
+    }
+
+    .char-speech-mini {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.72);
+      color: #fde047;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s ease;
+      z-index: 30;
+    }
+
+    .char-speech-mini.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Broom Sky Flyer (`broom.png` flipped so tip leads forward right!) */
+    #adventure-broom {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 26;
       will-change: transform, opacity;
-      z-index: 32;
-      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.72)) drop-shadow(0 14px 18px rgba(2, 6, 23, 0.8));
+    }
+
+    .broom-flip-inner {
+      transform: scaleX(-1);
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.68)) drop-shadow(0 8px 14px rgba(2, 6, 23, 0.7));
+    }
+
+    /* Playful Boss Monster (Glossy CSS Cartoon Alien, Zero Crude SVG) */
+    #adventure-monster {
+      position: absolute;
+      right: 14px;
+      bottom: 18px;
+      width: 60px;
+      height: 66px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 22;
+      will-change: transform, opacity;
+      transition: opacity 0.24s ease;
     }
 
     @media (min-width: 640px) {
-      #broom-duo-actor {
-        width: 158px;
-        height: 118px;
+      #adventure-monster {
+        right: 26px;
+        bottom: 22px;
+        width: 72px;
+        height: 76px;
       }
     }
 
-    @keyframes windStreakFly {
-      0% { opacity: 0.9; transform: translate3d(0, 0, 0) scaleX(0.6); }
-      100% { opacity: 0; transform: translate3d(calc(var(--wdir, -1) * 145px), 16px, 0) scaleX(1.35); }
+    @keyframes monsterHoverBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
     }
 
-    .wind-speed-streak {
+    @keyframes monsterBlastFly {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      30% { opacity: 1; transform: translate3d(10px, -16px, 0) scale(1.12) rotate(35deg); }
+      100% { opacity: 0; transform: translate3d(90px, -85px, 0) scale(0.2) rotate(540deg); }
+    }
+
+    #adventure-monster.monster-active {
+      opacity: 1;
+      animation: monsterHoverBob 0.55s ease-in-out infinite;
+    }
+
+    #adventure-monster.monster-hit {
+      opacity: 1;
+      animation: monsterBlastFly 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .monster-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 46% 46% 36% 36%;
+      background: radial-gradient(circle at 32% 28%, #c084fc 0%, #7e22ce 55%, #3b0764 100%);
+      border: 2px solid #e9d5ff;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.75), inset 0 -8px 12px rgba(15, 23, 42, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .monster-horn-l,
+    .monster-horn-r {
       position: absolute;
-      height: 2.5px;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(56, 189, 248, 0.75), transparent);
-      box-shadow: 0 0 8px rgba(125, 211, 252, 0.85);
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: windStreakFly 0.48s ease-out forwards;
+      top: -9px;
+      width: 10px;
+      height: 14px;
+      background: #bef264;
+      border-radius: 9999px 9999px 2px 2px;
+      border: 1.5px solid #365314;
     }
 
-    /* Flight Motion Particle Trail behind Nobita & Doraemon */
+    .monster-horn-l { left: 10px; transform: rotate(-18deg); }
+    .monster-horn-r { right: 10px; transform: rotate(18deg); }
+
+    .monster-eye {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #fef9c3;
+      border: 2px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .monster-pupil {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #dc2626;
+      box-shadow: inset 2px -2px 0 #0f172a;
+    }
+
+    .monster-mouth {
+      width: 28px;
+      height: 10px;
+      border-radius: 4px 4px 12px 12px;
+      background: #0f172a;
+      border-top: 2px dashed #ffffff;
+    }
+
+    .monster-label {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(88, 28, 135, 0.92);
+      border: 1px solid #d8b4fe;
+      border-radius: 9999px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    /* FX Layer Animations: Trail, Air Cannon Rings, Bang Burst, Collectible Stars */
     @keyframes nobitaTrailFade {
-      0% { opacity: 0.72; transform: translate3d(-50%, -50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate3d(calc(-50% + var(--tx, -18px)), calc(-50% + var(--ty, 4px)), 0) scale(0.2); }
+      0% { opacity: 0.78; transform: translate3d(-50%, -50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(calc(-50% + var(--tx, -24px)), calc(-50% + var(--ty, 4px)), 0) scale(0.2); }
     }
 
     .nobita-trail-spark {
@@ -586,177 +1095,53 @@
       animation: nobitaTrailFade 0.52s ease-out forwards;
     }
 
-    .nobita-speech-bubble {
-      position: absolute;
-      bottom: calc(100% + 2px);
-      left: 50%;
-      transform: translate3d(calc(-50% + var(--bx, 0px)), 6px, 0) scale(0.86);
-      opacity: 0;
-      pointer-events: none;
-      white-space: nowrap;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.94));
-      border: 1px solid rgba(125, 211, 252, 0.78);
-      color: #f8fafc;
-      font-size: 11px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.38);
-      z-index: 38;
-      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .nobita-speech-bubble::after {
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: calc(50% - var(--bx, 0px));
-      transform: translateX(-50%);
-      border-width: 5px 5px 0 5px;
-      border-style: solid;
-      border-color: rgba(125, 211, 252, 0.78) transparent transparent transparent;
-    }
-
-    .nobita-speech-bubble.bubble-visible {
-      opacity: 1;
-      transform: translate3d(calc(-50% + var(--bx, 0px)), 0, 0) scale(1);
-    }
-
-    @keyframes doraReachPocket {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-8px, 6px) rotate(-18deg); }
-    }
-
-    .dora-paw-reach {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: doraReachPocket 0.36s ease-in-out infinite;
-    }
-
-    @keyframes doraWaveBye {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-28deg); }
-    }
-
-    .dora-paw-wave {
-      transform-box: fill-box;
-      transform-origin: 20% 80%;
-      animation: doraWaveBye 0.22s ease-in-out infinite;
-    }
-
-    @keyframes pocketRainbowFlash {
-      0% { opacity: 0; transform: scale(0.7); }
-      50% { opacity: 1; transform: scale(1.35); }
-      100% { opacity: 0.35; transform: scale(1); }
-    }
-
-    .dora-pocket-glowing {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pocketRainbowFlash 0.4s ease-in-out infinite;
-    }
-
-    /* Poof Smoke & Magic Orb */
-    @keyframes poofPuffExpand {
-      0% { opacity: 0.92; transform: translate3d(-50%, -50%, 0) scale(0.3); }
-      100% { opacity: 0; transform: translate3d(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px)), 0) scale(1.45); }
-    }
-
-    .poof-smoke-puff {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.55) 55%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: poofPuffExpand 0.48s ease-out forwards;
-    }
-
-    .poof-text-badge {
-      position: absolute;
-      font-size: 11px;
-      font-weight: 900;
-      color: #fde047;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.9), 0 2px 4px rgba(0,0,0,0.8);
-      pointer-events: none;
-      animation: poofPuffExpand 0.52s ease-out forwards;
-    }
-
-    .gadget-fly-orb {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      margin-top: -14px;
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(56, 189, 248, 0.7) 55%, rgba(244, 114, 182, 0.2));
-      box-shadow: 0 0 18px #fde047, 0 0 28px rgba(56, 189, 248, 0.85);
-      pointer-events: none;
-      z-index: 32;
-    }
-
-    @keyframes rotorWindBlur {
-      0%, 100% { opacity: 0.42; transform: scaleX(0.92); }
-      50% { opacity: 0.85; transform: scaleX(1.06); }
-    }
-
-    .takecopter-wind {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: rotorWindBlur 0.14s ease-in-out infinite;
-    }
-
-    /* Gadget 1: Air Cannon Blue Shockwave Rings + Energy Sparks */
     @keyframes airCannonRing {
       0% { opacity: 0.96; transform: translate3d(0, -50%, 0) scale(0.32); }
-      100% { opacity: 0; transform: translate3d(calc(var(--dir, 1) * 230px), -50%, 0) scale(1.9); }
+      100% { opacity: 0; transform: translate3d(calc(var(--dir, 1) * var(--reach, 190px)), -50%, 0) scale(1.9); }
     }
 
     .gadget-air-ring {
       position: absolute;
-      width: 38px;
-      height: 54px;
+      width: 34px;
+      height: 50px;
       border-radius: 9999px;
       border: 3px solid #38bdf8;
       box-shadow: 0 0 18px #38bdf8, inset 0 0 10px rgba(56, 189, 248, 0.72);
       pointer-events: none;
       will-change: transform, opacity;
-      animation: airCannonRing 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: airCannonRing 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Gadget 2: Small Light Yellow Cone Beam + Star Rain */
-    @keyframes smallLightSweep {
-      0% { opacity: 0; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(0.25, 0.75); }
-      22% { opacity: 0.95; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(1, 1); }
-      100% { opacity: 0; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(1.12, 1.15); }
+    @keyframes bangComicPop {
+      0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.4) rotate(-12deg); }
+      35% { opacity: 1; transform: translate3d(-50%, -60%, 0) scale(1.22) rotate(4deg); }
+      100% { opacity: 0; transform: translate3d(-50%, -82%, 0) scale(0.92) rotate(8deg); }
     }
 
-    .gadget-gold-beam {
+    .bang-comic-pop {
       position: absolute;
-      width: 240px;
-      height: 88px;
-      clip-path: polygon(0 45%, 100% 2%, 100% 98%, 0 55%);
-      background: linear-gradient(90deg, rgba(254, 240, 138, 0.88) 0%, rgba(250, 204, 21, 0.38) 55%, rgba(250, 204, 21, 0) 100%);
-      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.72));
-      transform-origin: 0% 50%;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fde047, #f97316);
+      color: #0f172a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.92);
+      white-space: nowrap;
       pointer-events: none;
-      will-change: transform, opacity;
-      animation: smallLightSweep 0.85s ease-out forwards;
+      z-index: 35;
+      animation: bangComicPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes goldStarFloat {
-      0% { opacity: 0.95; transform: translate3d(-50%, -50%, 0) scale(0.7) rotate(0deg); }
-      100% { opacity: 0; transform: translate3d(calc(-50% + var(--sx, 80px)), calc(-50% + var(--sy, 22px)), 0) scale(1.2) rotate(140deg); }
+      0% { opacity: 0.96; transform: translate3d(-50%, -50%, 0) scale(0.7) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(calc(-50% + var(--sx, 60px)), calc(-50% + var(--sy, -36px)), 0) scale(1.2) rotate(140deg); }
     }
 
     .gadget-gold-star {
       position: absolute;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1;
       color: #fde047;
       text-shadow: 0 0 8px #facc15;
@@ -765,80 +1150,23 @@
       animation: goldStarFloat 0.82s ease-out forwards;
     }
 
-    /* Gadget 3: Anywhere Door + Crystal Vortex */
-    @keyframes anywhereDoorPop {
-      0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.35) rotateY(45deg); }
-      22% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.08) rotateY(0deg); }
-      78% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotateY(0deg); }
-      100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.85); }
-    }
-
-    .gadget-anywhere-door {
+    .collect-star-pickup {
       position: absolute;
-      width: 48px;
-      height: 70px;
-      border-radius: 7px 7px 3px 3px;
-      background: linear-gradient(155deg, #f472b6, #db2777);
-      border: 2px solid #fbcfe8;
-      box-shadow: 0 0 24px rgba(244, 114, 182, 0.88), 0 0 42px rgba(236, 72, 153, 0.48);
-      padding: 4px;
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: anywhereDoorPop 1.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .gadget-anywhere-door-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 4px 4px 2px 2px;
-      background: linear-gradient(180deg, #fdf2f8 0%, #38bdf8 45%, #818cf8 100%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .gadget-anywhere-door-knob {
-      position: absolute;
-      right: 3px;
-      top: 52%;
-      width: 4px;
-      height: 4px;
-      border-radius: 9999px;
-      background: #fde047;
-      box-shadow: 0 0 5px #fde047;
-    }
-
-    @keyframes doorSparkBurst {
-      0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(0.55) rotate(0deg); }
-      100% { opacity: 0; transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)), 0) scale(1.25) rotate(180deg); }
-    }
-
-    .gadget-door-spark {
-      position: absolute;
-      font-size: 12px;
+      font-size: 17px;
       line-height: 1;
       pointer-events: none;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95));
       will-change: transform, opacity;
-      animation: doorSparkBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 24;
     }
 
-    /* Gadget 4: Shock Gun Purple Neon Lightning Bolt & Energy Wave */
-    @keyframes purpleBoltShoot {
-      0% { opacity: 0; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(0.2, 0.9); }
-      20% { opacity: 1; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(1, 1); }
-      70% { opacity: 0.95; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(1.12, 1.08); }
-      100% { opacity: 0; transform: translateY(-50%) scaleX(var(--dir, 1)) scale(1.25, 0.6); }
-    }
-
-    .gadget-purple-bolt {
+    .copter-toss-orb {
       position: absolute;
-      width: 210px;
-      height: 44px;
-      transform-origin: 0% 50%;
+      font-size: 14px;
+      line-height: 1;
       pointer-events: none;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 0 10px #c084fc) drop-shadow(0 0 22px rgba(168, 85, 247, 0.85));
-      animation: purpleBoltShoot 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 0 9px #fde047);
+      z-index: 29;
     }
 
     /* Floating "+1 ★" Counter Pop */
@@ -1177,51 +1505,6 @@
 
     .marquee-track.paused {
       animation-play-state: paused;
-    }
-
-    @keyframes copterSpin {
-      0%, 100% { transform: scaleX(1); }
-      50% { transform: scaleX(0.12); }
-    }
-
-    .takecopter-blade {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: copterSpin 0.085s linear infinite;
-    }
-
-    @keyframes nobitaBlink {
-      0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
-      48%, 98% { transform: scaleY(0.08); }
-    }
-
-    .nobita-eye-blink {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: nobitaBlink 4.2s ease-in-out infinite;
-    }
-
-    @keyframes nobitaWave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-16deg); }
-    }
-
-    .nobita-wave-arm {
-      transform-box: fill-box;
-      transform-origin: 20% 80%;
-      animation: nobitaWave 1.6s ease-in-out infinite;
-    }
-
-    @keyframes nobitaCheerJump {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-      20% { transform: translate3d(0, -18px, 0) rotate(-12deg) scale(1.1); }
-      50% { transform: translate3d(0, -26px, 0) rotate(360deg) scale(1.15); }
-      80% { transform: translate3d(0, 4px, 0) rotate(360deg) scale(0.95); }
-      100% { transform: translate3d(0, 0, 0) rotate(360deg) scale(1); }
-    }
-
-    .nobita-cheering {
-      animation: nobitaCheerJump 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes popFloat {
@@ -2304,711 +2587,406 @@
             data-tilt
             data-tilt-max="6"
             data-tilt-shadow="sky"
-            style="perspective: 1100px; transform-style: preserve-3d;"
-            aria-label="Banner phiêu lưu 2.5D nhóm bạn Nobita, Doraemon, Shizuka, Chaien, Xeko"
-            class="nobita-dotted-sky glass-bento glare-sweep neon-rim rounded-2xl p-3 sm:p-4 relative cursor-pointer select-none overflow-hidden border-sky-400/50 group shadow-[0_20px_50px_-14px_rgba(56,189,248,0.40)]"
+            style="perspective: 1000px; transform-style: preserve-3d;"
+            aria-label="Mini-game phiêu lưu 2.5D cùng nhóm bạn Doraemon và Nobita"
+            class="adventure-card-shell glass-bento glare-sweep neon-rim rounded-2xl p-3 sm:p-4 relative cursor-pointer select-none overflow-hidden border-sky-400/50 group shadow-[0_20px_50px_-14px_rgba(56,189,248,0.40)]"
           >
-            <!-- 2.5D Multi-Layer Adventure Stage Viewport (~190px-216px) -->
-            <div class="relative -mx-3 -mt-3 sm:-mx-4 sm:-mt-4 h-[188px] sm:h-[216px] mb-2.5 overflow-visible" style="transform-style: preserve-3d;">
-              <!-- Clipped Scenery Frame with 8px Bleed for 2.5D Parallax Tilt -->
-              <div class="absolute inset-0 overflow-hidden rounded-t-2xl border-b border-white/15 pointer-events-none">
-                <!-- 3-Theme Infinite Horizontal Parallax Scenery Backdrop -->
-                <div id="nobita-scenery-backdrop" data-scene="town" data-parallax-depth="10" data-parallax-z="4" aria-hidden="true">
-
-                <!-- SCENE 1: KHU PHỐ NHẬT BẢN (Traditional Houses + 3 Concrete Pipes + Utility Poles + Asphalt Road) -->
-                <div id="scene-panel-town" class="scene-panel scene-active" style="background: linear-gradient(180deg, #0b183b 0%, #1d3a72 48%, #2563eb 82%, #60a5fa 100%);">
-                  <!-- Twinkle Dusk Stars -->
-                  <span class="sky-twinkle-star w-1 h-1 bg-white" style="top: 10%; left: 14%; --tw-dur: 2.8s;"></span>
-                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-sky-200" style="top: 15%; left: 46%; --tw-dur: 3.3s; --tw-delay: -1s;"></span>
-                  <span class="sky-twinkle-star w-1 h-1 bg-amber-200" style="top: 9%; left: 79%; --tw-dur: 2.5s; --tw-delay: -0.6s;"></span>
-
-                  <!-- Far Layer: Slow Clouds & Distant Town Horizon -->
-                  <svg class="parallax-strip parallax-strip-far" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="town-far-tile">
-                        <path d="M55 50 Q78 30 108 40 Q135 24 162 42 Q185 42 186 58 H48 Z" fill="rgba(224,242,254,0.22)"/>
-                        <path d="M350 38 Q372 20 398 30 Q426 18 450 35 Q470 36 472 48 H342 Z" fill="rgba(224,242,254,0.18)"/>
-                        <path d="M605 56 Q630 34 658 45 Q685 28 714 48 H598 Z" fill="rgba(224,242,254,0.20)"/>
-                        <path d="M0 176 L0 132 L70 132 L92 118 L120 132 L195 132 L215 112 L265 112 L285 135 L390 135 L418 115 L455 115 L480 136 L580 136 L608 110 L650 110 L672 132 L745 132 L770 120 L800 132 L800 176 Z" fill="rgba(15,23,42,0.42)"/>
-                      </g>
-                    </defs>
-                    <use href="#town-far-tile" x="0"/>
-                    <use href="#town-far-tile" x="800"/>
-                  </svg>
-
-                  <!-- Mid Layer: Japanese Houses, Vacant Lot w/ 3 Concrete Pipes, Utility Poles & Streetlamps -->
-                  <svg class="parallax-strip parallax-strip-mid" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <radialGradient id="lampGlowTown" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
-                        <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
-                      </radialGradient>
-                      <g id="town-mid-tile">
-                        <!-- Back Wall Fence -->
-                        <rect x="0" y="154" width="320" height="22" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
-                        <rect x="525" y="154" width="275" height="22" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
-
-                        <!-- House 1 (Blue-Slate Tiled Roof) -->
-                        <rect x="26" y="106" width="112" height="70" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
-                        <polygon points="16,108 82,78 148,108" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.6"/>
-                        <rect x="44" y="120" width="26" height="22" rx="2" fill="#fef08a" stroke="#0f172a" stroke-width="1.4"/>
-                        <line x1="57" y1="120" x2="57" y2="142" stroke="#0f172a" stroke-width="1.2"/>
-                        <rect x="94" y="120" width="26" height="22" rx="2" fill="#bae6fd" stroke="#0f172a" stroke-width="1.4"/>
-                        <rect x="68" y="149" width="26" height="27" fill="#7c2d12" stroke="#0f172a" stroke-width="1.3"/>
-
-                        <!-- House 2 (Terracotta Roof Traditional Storefront) -->
-                        <rect x="172" y="114" width="106" height="62" fill="#fef3c7" stroke="#0f172a" stroke-width="1.6"/>
-                        <polygon points="162,116 225,86 288,116" fill="#9a3412" stroke="#0f172a" stroke-width="1.6"/>
-                        <rect x="188" y="126" width="32" height="20" rx="2" fill="#fde047" stroke="#0f172a" stroke-width="1.4"/>
-                        <rect x="236" y="138" width="28" height="38" fill="#451a03" stroke="#0f172a" stroke-width="1.3"/>
-                        <circle cx="156" cy="148" r="14" fill="#15803d"/>
-                        <circle cx="168" cy="152" r="11" fill="#16a34a"/>
-
-                        <!-- Famous Vacant Lot (Bãi đất trống) with 3 Concrete Pipes (Ống cống) -->
-                        <rect x="318" y="152" width="208" height="24" fill="#166534"/>
-                        <ellipse cx="418" cy="172" rx="86" ry="12" fill="#15803d"/>
-                        <!-- Bottom Left Pipe -->
-                        <ellipse cx="384" cy="156" rx="22" ry="16" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
-                        <ellipse cx="384" cy="156" rx="14" ry="10" fill="#1e293b"/>
-                        <!-- Bottom Right Pipe -->
-                        <ellipse cx="430" cy="156" rx="22" ry="16" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
-                        <ellipse cx="430" cy="156" rx="14" ry="10" fill="#1e293b"/>
-                        <!-- Top Stacked Pipe -->
-                        <ellipse cx="407" cy="131" rx="22" ry="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
-                        <ellipse cx="407" cy="131" rx="14" ry="10" fill="#0f172a"/>
-                        <!-- Grass tufts beside pipes -->
-                        <path d="M332 174 L336 162 L341 174 M346 174 L350 164 L354 174 M474 174 L479 162 L485 174" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-                        <!-- House 3 (Green-Trimmed Nobi Neighborhood House) -->
-                        <rect x="556" y="104" width="126" height="72" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/>
-                        <polygon points="545,106 619,74 693,106" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.6"/>
-                        <rect x="574" y="118" width="28" height="22" rx="2" fill="#fef08a" stroke="#0f172a" stroke-width="1.4"/>
-                        <rect x="632" y="118" width="28" height="22" rx="2" fill="#fef08a" stroke="#0f172a" stroke-width="1.4"/>
-                        <rect x="605" y="148" width="28" height="28" fill="#78350f" stroke="#0f172a" stroke-width="1.3"/>
-                        <circle cx="716" cy="146" r="16" fill="#166534"/>
-                        <circle cx="734" cy="152" r="12" fill="#22c55e"/>
-
-                        <!-- Utility Poles + Crossbars + Streetlamps + Seamless Sagging Cables -->
-                        <path d="M0 78 Q78 96 154 78 Q318 100 492 78 Q646 98 800 78" fill="none" stroke="rgba(15,23,42,0.75)" stroke-width="1.4"/>
-                        <path d="M0 84 Q78 103 154 84 Q318 106 492 84 Q646 104 800 84" fill="none" stroke="rgba(30,41,59,0.65)" stroke-width="1.1"/>
-                        <!-- Pole 1 -->
-                        <rect x="150" y="68" width="8" height="108" fill="#334155" stroke="#0f172a" stroke-width="1.3"/>
-                        <rect x="140" y="75" width="28" height="4" rx="1" fill="#475569"/>
-                        <circle cx="154" cy="96" r="24" fill="url(#lampGlowTown)"/>
-                        <circle cx="154" cy="96" r="4.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"/>
-                        <!-- Pole 2 -->
-                        <rect x="488" y="68" width="8" height="108" fill="#334155" stroke="#0f172a" stroke-width="1.3"/>
-                        <rect x="478" y="75" width="28" height="4" rx="1" fill="#475569"/>
-                        <circle cx="492" cy="96" r="24" fill="url(#lampGlowTown)"/>
-                        <circle cx="492" cy="96" r="4.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"/>
-                      </g>
-                    </defs>
-                    <use href="#town-mid-tile" x="0"/>
-                    <use href="#town-mid-tile" x="800"/>
-                  </svg>
-
-                  <!-- Near Road Layer: Fast Asphalt Road & Sidewalk Curb -->
-                  <svg class="parallax-strip parallax-strip-road" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="town-road-tile">
-                        <rect x="0" y="174" width="800" height="8" fill="#64748b"/>
-                        <line x1="0" y1="174" x2="800" y2="174" stroke="#94a3b8" stroke-width="1.5"/>
-                        <rect x="0" y="182" width="800" height="34" fill="#1e293b"/>
-                        <g fill="#facc15" opacity="0.88">
-                          <rect x="20" y="196" width="54" height="4" rx="2"/>
-                          <rect x="120" y="196" width="54" height="4" rx="2"/>
-                          <rect x="220" y="196" width="54" height="4" rx="2"/>
-                          <rect x="320" y="196" width="54" height="4" rx="2"/>
-                          <rect x="420" y="196" width="54" height="4" rx="2"/>
-                          <rect x="520" y="196" width="54" height="4" rx="2"/>
-                          <rect x="620" y="196" width="54" height="4" rx="2"/>
-                          <rect x="720" y="196" width="54" height="4" rx="2"/>
-                        </g>
-                      </g>
-                    </defs>
-                    <use href="#town-road-tile" x="0"/>
-                    <use href="#town-road-tile" x="800"/>
-                  </svg>
+            <!-- 2.5D Adventure Mini-Game Stage (3-Layer Parallax + 4 Biomes + 5 Real PNGs) -->
+            <div id="adventure-stage" data-biome="town">
+              <!-- Fixed Sky Backdrop Accents per Biome -->
+              <div class="adv-parallax-layer" aria-hidden="true">
+                <!-- Town Moon & Twinkling Stars -->
+                <div class="world-town w-full h-full relative">
+                  <div class="adv-moon"></div>
+                  <span class="sky-twinkle-star w-1 h-1 bg-white" style="top: 14%; left: 12%; --tw-dur: 2.6s; --tw-delay: -0.4s;"></span>
+                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-sky-300 shadow-[0_0_6px_#7dd3fc]" style="top: 22%; left: 32%; --tw-dur: 3.4s; --tw-delay: -1.1s;"></span>
+                  <span class="sky-twinkle-star w-1 h-1 bg-amber-200" style="top: 16%; left: 54%; --tw-dur: 2.9s; --tw-delay: -2.0s;"></span>
+                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-pink-200 shadow-[0_0_6px_#f9a8d4]" style="top: 28%; left: 72%; --tw-dur: 3.1s; --tw-delay: -0.8s;"></span>
                 </div>
-
-                <!-- SCENE 2: ĐỒNG BẰNG XANH MƯỚT (Lush Meadow Plains + Mountains + Wildflowers + Floating Leaves) -->
-                <div id="scene-panel-meadow" class="scene-panel" style="background: linear-gradient(180deg, #0369a1 0%, #0ea5e9 46%, #38bdf8 78%, #bae6fd 100%);">
-                  <!-- Soft Sunny Glow -->
-                  <div class="absolute -top-6 right-10 w-24 h-24 rounded-full bg-amber-200/45 blur-xl"></div>
-                  <div class="absolute top-3 right-16 w-9 h-9 rounded-full bg-amber-100/90 shadow-[0_0_24px_#fde047]"></div>
-
-                  <!-- Far Layer: Distant Blue-Teal Mountains & Crisp Puffy Clouds -->
-                  <svg class="parallax-strip parallax-strip-far" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="meadow-far-tile">
-                        <path d="M50 48 Q75 26 105 36 Q134 20 160 39 Q182 40 184 54 H42 Z" fill="rgba(255,255,255,0.84)"/>
-                        <path d="M360 34 Q388 14 420 26 Q448 16 472 34 Q490 36 492 46 H352 Z" fill="rgba(255,255,255,0.78)"/>
-                        <path d="M620 52 Q646 32 674 42 Q702 26 730 45 H612 Z" fill="rgba(255,255,255,0.82)"/>
-                        <path d="M0 160 L120 96 L245 142 L390 88 L545 148 L670 100 L800 160 V180 H0 Z" fill="rgba(14,116,144,0.45)"/>
-                      </g>
-                    </defs>
-                    <use href="#meadow-far-tile" x="0"/>
-                    <use href="#meadow-far-tile" x="800"/>
-                  </svg>
-
-                  <!-- Mid Layer: Lush Rolling Green Hills, Round Leafy Trees & Wooden Fence -->
-                  <svg class="parallax-strip parallax-strip-mid" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="meadow-mid-tile">
-                        <path d="M0 150 Q160 108 340 144 Q520 112 690 142 Q750 152 800 150 V184 H0 Z" fill="#16a34a"/>
-                        <path d="M0 162 Q190 128 400 156 Q610 130 800 162 V184 H0 Z" fill="#22c55e"/>
-                        <!-- Distant Little Barn Cabin -->
-                        <rect x="520" y="128" width="42" height="28" fill="#fef2f2" stroke="#1e293b" stroke-width="1.3"/>
-                        <polygon points="514,130 541,112 568,130" fill="#dc2626" stroke="#1e293b" stroke-width="1.3"/>
-                        <!-- Fluffy Green Meadow Trees -->
-                        <rect x="116" y="138" width="8" height="28" fill="#78350f"/>
-                        <circle cx="120" cy="126" r="20" fill="#15803d"/>
-                        <circle cx="112" cy="122" r="12" fill="#4ade80" opacity="0.65"/>
-                        <rect x="366" y="140" width="8" height="28" fill="#78350f"/>
-                        <circle cx="370" cy="128" r="18" fill="#166534"/>
-                        <circle cx="364" cy="124" r="10" fill="#4ade80" opacity="0.6"/>
-                        <!-- Wooden Pasture Fence -->
-                        <g stroke="#92400e" stroke-width="2.5">
-                          <line x1="0" y1="162" x2="800" y2="162"/>
-                          <line x1="0" y1="170" x2="800" y2="170"/>
-                          <line x1="60" y1="154" x2="60" y2="176"/><line x1="180" y1="154" x2="180" y2="176"/>
-                          <line x1="300" y1="154" x2="300" y2="176"/><line x1="420" y1="154" x2="420" y2="176"/>
-                          <line x1="540" y1="154" x2="540" y2="176"/><line x1="660" y1="154" x2="660" y2="176"/>
-                          <line x1="780" y1="154" x2="780" y2="176"/>
-                        </g>
-                      </g>
-                    </defs>
-                    <use href="#meadow-mid-tile" x="0"/>
-                    <use href="#meadow-mid-tile" x="800"/>
-                  </svg>
-
-                  <!-- Near Layer: Grass Verge + Countryside Trail + Colorful Wildflowers -->
-                  <svg class="parallax-strip parallax-strip-road" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="meadow-road-tile">
-                        <rect x="0" y="172" width="800" height="12" fill="#15803d"/>
-                        <rect x="0" y="182" width="800" height="24" fill="#d97706" opacity="0.72"/>
-                        <rect x="0" y="185" width="800" height="18" fill="#fbbf24" opacity="0.45"/>
-                        <rect x="0" y="206" width="800" height="10" fill="#166534"/>
-                        <!-- Wildflower Clusters -->
-                        <g>
-                          <circle cx="48" cy="177" r="3.5" fill="#f472b6"/><circle cx="58" cy="179" r="3" fill="#fde047"/>
-                          <circle cx="176" cy="209" r="3.5" fill="#ffffff"/><circle cx="188" cy="208" r="3.5" fill="#f472b6"/>
-                          <circle cx="315" cy="177" r="3.5" fill="#fde047"/><circle cx="326" cy="178" r="3" fill="#ffffff"/>
-                          <circle cx="468" cy="209" r="3.8" fill="#fb7185"/><circle cx="480" cy="208" r="3" fill="#fde047"/>
-                          <circle cx="620" cy="177" r="3.5" fill="#ffffff"/><circle cx="740" cy="209" r="3.5" fill="#fde047"/>
-                        </g>
-                      </g>
-                    </defs>
-                    <use href="#meadow-road-tile" x="0"/>
-                    <use href="#meadow-road-tile" x="800"/>
-                  </svg>
-
-                  <!-- Floating Wind Leaves & Golden Pollen -->
-                  <span class="meadow-pollen text-xs text-lime-200" style="top: 32%; right: 10%; --mp-dur: 3.8s;">🍃</span>
-                  <span class="meadow-pollen text-[10px] text-amber-200" style="top: 52%; right: 4%; --mp-dur: 4.6s; --mp-delay: -1.4s;">✨</span>
-                  <span class="meadow-pollen text-xs text-emerald-200" style="top: 40%; right: 26%; --mp-dur: 4.1s; --mp-delay: -2.3s;">🍃</span>
-                  <span class="meadow-pollen w-1.5 h-1.5 rounded-full bg-amber-200 shadow-[0_0_6px_#fde047]" style="top: 64%; right: 18%; --mp-dur: 3.4s; --mp-delay: -0.9s;"></span>
+                <!-- Hills & Beach Golden Sun -->
+                <div class="world-hills w-full h-full relative">
+                  <div class="adv-sun"></div>
                 </div>
-
-                <!-- SCENE 3: CHUYẾN ĐI ĐÊM SAO / BỜ BIỂN (Shooting Stars + Moon Reflection + Neon Coastal Boardwalk) -->
-                <div id="scene-panel-coast" class="scene-panel" style="background: linear-gradient(180deg, #030712 0%, #0f172a 44%, #1e1b4b 78%, #312e81 100%);">
-                  <!-- Twinkling Cosmic Stars + Shooting Stars -->
-                  <span class="sky-twinkle-star w-1 h-1 bg-white" style="top: 12%; left: 11%; --tw-dur: 2.3s;"></span>
-                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-cyan-300 shadow-[0_0_7px_#22d3ee]" style="top: 24%; left: 29%; --tw-dur: 3.1s; --tw-delay: -1s;"></span>
-                  <span class="sky-twinkle-star w-1 h-1 bg-fuchsia-200" style="top: 14%; left: 52%; --tw-dur: 2.7s; --tw-delay: -1.6s;"></span>
-                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-amber-200 shadow-[0_0_7px_#fde047]" style="top: 22%; left: 74%; --tw-dur: 3.4s; --tw-delay: -0.5s;"></span>
-                  <span class="scene-shooting-star" style="top: 16%; left: 68%; --ss-dur: 4.5s; --ss-delay: -0.5s;"></span>
-                  <span class="scene-shooting-star" style="top: 28%; left: 42%; --ss-dur: 5.4s; --ss-delay: -2.8s;"></span>
-
-                  <!-- Glowing Moon + Shimmering Reflection -->
-                  <div class="absolute top-3 right-12 w-16 h-16 rounded-full bg-sky-300/20 blur-xl"></div>
-                  <svg class="absolute top-3 right-14 w-11 h-11 opacity-95" viewBox="0 0 48 48">
-                    <circle cx="24" cy="24" r="14" fill="#fef9c3"/>
-                    <circle cx="29" cy="20" r="3" fill="rgba(250,204,21,0.35)"/>
-                    <circle cx="19" cy="28" r="2.2" fill="rgba(250,204,21,0.32)"/>
-                  </svg>
-
-                  <!-- Far Layer: Distant Horizon Skyline & Moonlight on Water -->
-                  <svg class="parallax-strip parallax-strip-far" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="coast-far-tile">
-                        <path d="M0 124 Q140 104 290 124 L420 124 Q560 98 700 124 H800 V132 H0 Z" fill="rgba(15,23,42,0.75)"/>
-                        <rect x="0" y="128" width="800" height="52" fill="#0c193d"/>
-                        <!-- Moonlight Ocean Ripples -->
-                        <g class="coast-moon-shimmer" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
-                          <line x1="120" y1="138" x2="175" y2="138"/>
-                          <line x1="290" y1="148" x2="365" y2="148"/>
-                          <line x1="510" y1="140" x2="590" y2="140"/>
-                          <line x1="650" y1="154" x2="710" y2="154"/>
-                          <line x1="410" y1="160" x2="465" y2="160"/>
-                        </g>
-                      </g>
-                    </defs>
-                    <use href="#coast-far-tile" x="0"/>
-                    <use href="#coast-far-tile" x="800"/>
-                  </svg>
-
-                  <!-- Mid Layer: Coastal Lighthouse Beam + Palms + Neon Harbor Glow -->
-                  <svg class="parallax-strip parallax-strip-mid" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="coast-mid-tile">
-                        <!-- Lighthouse on Cape -->
-                        <path d="M180 144 L235 124 L270 144 Z" fill="#0f172a"/>
-                        <polygon points="222,128 232,128 229,92 225,92" fill="#e2e8f0"/>
-                        <circle cx="227" cy="90" r="4" fill="#fde047"/>
-                        <polygon points="229,90 365,64 365,112" fill="rgba(253,224,71,0.16)"/>
-                        <!-- Neon Distant City Piers -->
-                        <g fill="#38bdf8" opacity="0.65">
-                          <rect x="460" y="116" width="3" height="3"/><rect x="470" y="114" width="3" height="3"/>
-                          <rect x="480" y="118" width="3" height="3"/><rect x="515" y="115" width="3" height="3"/>
-                        </g>
-                        <!-- Silhouetted Coastal Palms -->
-                        <path d="M620 176 Q628 134 618 110" fill="none" stroke="#020617" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M618 110 Q598 104 590 116 M618 110 Q606 94 614 86 M618 110 Q638 96 644 108 M618 110 Q640 114 642 126" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-                      </g>
-                    </defs>
-                    <use href="#coast-mid-tile" x="0"/>
-                    <use href="#coast-mid-tile" x="800"/>
-                  </svg>
-
-                  <!-- Near Layer: Dark Neon Coastal Boardwalk + Cyber Guardrail -->
-                  <svg class="parallax-strip parallax-strip-road" viewBox="0 0 1600 216" preserveAspectRatio="none">
-                    <defs>
-                      <g id="coast-road-tile">
-                        <rect x="0" y="176" width="800" height="40" fill="#090f24"/>
-                        <line x1="0" y1="176" x2="800" y2="176" stroke="#22d3ee" stroke-width="2" opacity="0.82"/>
-                        <line x1="0" y1="166" x2="800" y2="166" stroke="rgba(148,163,184,0.45)" stroke-width="1.6"/>
-                        <!-- Glowing Neon Bollard Lights -->
-                        <g>
-                          <rect x="80" y="164" width="6" height="14" rx="2" fill="#1e293b"/>
-                          <circle cx="83" cy="164" r="3.5" fill="#22d3ee"/>
-                          <rect x="280" y="164" width="6" height="14" rx="2" fill="#1e293b"/>
-                          <circle cx="283" cy="164" r="3.5" fill="#f472b6"/>
-                          <rect x="480" y="164" width="6" height="14" rx="2" fill="#1e293b"/>
-                          <circle cx="483" cy="164" r="3.5" fill="#22d3ee"/>
-                          <rect x="680" y="164" width="6" height="14" rx="2" fill="#1e293b"/>
-                          <circle cx="683" cy="164" r="3.5" fill="#f472b6"/>
-                        </g>
-                        <line x1="20" y1="198" x2="780" y2="198" stroke="rgba(56,189,248,0.28)" stroke-width="1.5" stroke-dasharray="28 18"/>
-                      </g>
-                    </defs>
-                    <use href="#coast-road-tile" x="0"/>
-                    <use href="#coast-road-tile" x="800"/>
-                  </svg>
+                <div class="world-beach w-full h-full relative">
+                  <div class="adv-sun" style="top: 18px; right: 24px;"></div>
                 </div>
+                <!-- Underwater Shimmer Motes -->
+                <div class="world-underwater w-full h-full relative">
+                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-cyan-200" style="top: 18%; left: 16%; --tw-dur: 2.7s; --tw-delay: -0.4s;"></span>
+                  <span class="sky-twinkle-star w-1 h-1 bg-sky-100" style="top: 32%; left: 48%; --tw-dur: 3.2s; --tw-delay: -1.5s;"></span>
+                  <span class="sky-twinkle-star w-1.5 h-1.5 bg-teal-200" style="top: 22%; left: 79%; --tw-dur: 2.5s; --tw-delay: -0.9s;"></span>
                 </div>
               </div>
 
-              <!-- 2.5D Interactive Character & FX Sky/Road Runway -->
-              <div id="nobita-flight-sky" data-parallax-depth="22" data-parallax-z="26" class="relative w-full h-full z-10 overflow-visible" style="transform-style: preserve-3d;">
-                <!-- Active Doraemon Gadget, Broom Wind Streaks & Trail FX Layer -->
-                <div id="nobita-fx-layer" class="absolute inset-0 pointer-events-none z-[35] overflow-visible" aria-hidden="true"></div>
+              <!-- Parallax Layer 1 (Slow: Sky Clouds / Sunlight Rays) -->
+              <div class="adv-parallax-layer" aria-hidden="true">
+                <div id="parallax-sky-track" class="adv-track">
+                  <div class="adv-tile">
+                    <div class="world-town w-full h-full relative">
+                      <div class="adv-cloud adv-night-cloud w-20" style="top: 22px; left: 14%;"></div>
+                      <div class="adv-cloud adv-night-cloud w-24" style="top: 40px; left: 62%;"></div>
+                    </div>
+                    <div class="world-hills w-full h-full relative">
+                      <div class="adv-cloud w-24" style="top: 18px; left: 12%;"></div>
+                      <div class="adv-cloud w-16" style="top: 42px; left: 46%;"></div>
+                      <div class="adv-cloud w-28" style="top: 24px; left: 74%;"></div>
+                    </div>
+                    <div class="world-beach w-full h-full relative">
+                      <div class="adv-cloud w-24" style="top: 20px; left: 15%;"></div>
+                      <div class="adv-cloud w-20" style="top: 36px; left: 58%;"></div>
+                      <span class="absolute text-xs opacity-75" style="top: 26px; left: 40%;">🕊️</span>
+                    </div>
+                    <div class="world-underwater w-full h-full relative">
+                      <div class="adv-water-ray" style="left: 14%;"></div>
+                      <div class="adv-water-ray" style="left: 48%; width: 58px;"></div>
+                      <div class="adv-water-ray" style="left: 80%;"></div>
+                    </div>
+                  </div>
+                  <div class="adv-tile">
+                    <div class="world-town w-full h-full relative">
+                      <div class="adv-cloud adv-night-cloud w-20" style="top: 22px; left: 14%;"></div>
+                      <div class="adv-cloud adv-night-cloud w-24" style="top: 40px; left: 62%;"></div>
+                    </div>
+                    <div class="world-hills w-full h-full relative">
+                      <div class="adv-cloud w-24" style="top: 18px; left: 12%;"></div>
+                      <div class="adv-cloud w-16" style="top: 42px; left: 46%;"></div>
+                      <div class="adv-cloud w-28" style="top: 24px; left: 74%;"></div>
+                    </div>
+                    <div class="world-beach w-full h-full relative">
+                      <div class="adv-cloud w-24" style="top: 20px; left: 15%;"></div>
+                      <div class="adv-cloud w-20" style="top: 36px; left: 58%;"></div>
+                      <span class="absolute text-xs opacity-75" style="top: 26px; left: 40%;">🕊️</span>
+                    </div>
+                    <div class="world-underwater w-full h-full relative">
+                      <div class="adv-water-ray" style="left: 14%;"></div>
+                      <div class="adv-water-ray" style="left: 48%; width: 58px;"></div>
+                      <div class="adv-water-ray" style="left: 80%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                <!-- Flying Companion Doraemon (Flies Continuously Beside Nobita! Optional doraemon.png -> Sharp Chibi SVG) -->
-                <div id="doraemon-actor" aria-hidden="true">
-                  <div id="doraemon-flip-wrap">
-                    <img
-                      id="doraemon-custom-png"
-                      src="doraemon.png"
-                      alt="Doraemon chibi"
-                      class="hidden w-full h-full object-contain select-none"
-                      draggable="false"
-                    />
-                    <svg id="doraemon-svg" class="w-full h-full overflow-visible" viewBox="0 0 130 144">
-                      <defs>
-                        <radialGradient id="doraPocketGrad" cx="50%" cy="40%" r="55%">
-                          <stop offset="0%" stop-color="#fde047" stop-opacity="0.98"/>
-                          <stop offset="55%" stop-color="#f472b6" stop-opacity="0.72"/>
-                          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-                        </radialGradient>
-                      </defs>
-                      <!-- Plump Sky-Blue Body -->
-                      <path d="M35 80 C29 106, 33 123, 42 126 L88 126 C97 123, 101 106, 95 80 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.4"/>
-                      <ellipse cx="47" cy="129" rx="13" ry="6.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                      <ellipse cx="83" cy="129" rx="13" ry="6.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                      <!-- White Belly & 4D Magic Pocket -->
-                      <ellipse cx="65" cy="99" rx="23" ry="20" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      <path d="M47 97 H83 A18 17 0 0 1 47 97 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
-                      <circle id="doraemon-pocket-glow" class="dora-pocket-idle" cx="65" cy="102" r="16" fill="url(#doraPocketGrad)"/>
+              <!-- Parallax Layer 2 (Medium: Houses & Poles / Hills & Windmills / Ocean & Lighthouse / Reefs & Fish) -->
+              <div class="adv-parallax-layer" aria-hidden="true">
+                <div id="parallax-mid-track" class="adv-track">
+                  <div class="adv-tile">
+                    <!-- Town Houses & Utility Poles -->
+                    <div class="world-town w-full h-full relative">
+                      <div class="adv-house" style="left: 7%; width: 48px; height: 42px;"><div class="adv-house-roof"></div><div class="adv-house-win" style="top: 10px; left: 9px;"></div><div class="adv-house-win" style="top: 10px; right: 9px;"></div></div>
+                      <div class="adv-house" style="left: 34%; width: 54px; height: 50px;"><div class="adv-house-roof"></div><div class="adv-house-win" style="top: 12px; left: 10px;"></div><div class="adv-house-win" style="top: 12px; right: 10px;"></div></div>
+                      <div class="adv-house" style="left: 69%; width: 46px; height: 40px;"><div class="adv-house-roof"></div><div class="adv-house-win" style="top: 9px; left: 18px;"></div></div>
+                      <div class="adv-pole" style="left: 24%;"></div>
+                      <div class="adv-pole" style="left: 58%;"></div>
+                      <div class="adv-pole" style="left: 91%;"></div>
+                      <div class="adv-powerline" style="left: 24%; width: 34%;"></div>
+                      <div class="adv-powerline" style="left: 58%; width: 33%;"></div>
+                    </div>
+                    <!-- Hills Rolling Mounds & Spinning Windmills -->
+                    <div class="world-hills w-full h-full relative">
+                      <div class="adv-hill-mound" style="left: -5%; width: 48%; height: 64px;"></div>
+                      <div class="adv-hill-mound" style="left: 34%; width: 46%; height: 74px; filter: brightness(0.92);"></div>
+                      <div class="adv-hill-mound" style="left: 68%; width: 40%; height: 56px;"></div>
+                      <div class="adv-windmill" style="left: 23%;"></div>
+                      <div class="adv-windmill-hub" style="left: calc(23% - 9px); bottom: 72px;">
+                        <span class="adv-windmill-blade" style="transform: rotate(0deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(90deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(180deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(270deg);"></span>
+                      </div>
+                      <div class="adv-windmill" style="left: 77%;"></div>
+                      <div class="adv-windmill-hub" style="left: calc(77% - 9px); bottom: 72px; animation-delay: -2s;">
+                        <span class="adv-windmill-blade" style="transform: rotate(45deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(135deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(225deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(315deg);"></span>
+                      </div>
+                    </div>
+                    <!-- Beach Ocean Band & Lighthouse -->
+                    <div class="world-beach w-full h-full relative">
+                      <div class="adv-ocean-horizon"></div>
+                      <div class="adv-lighthouse" style="left: 72%;"></div>
+                      <div class="adv-lighthouse-beam" style="left: calc(72% + 9px); bottom: 106px;"></div>
+                      <span class="absolute text-[10px] opacity-80" style="bottom: 66px; left: 26%;">⛵</span>
+                    </div>
+                    <!-- Underwater Distant Reefs & Swimming Fish -->
+                    <div class="world-underwater w-full h-full relative">
+                      <div class="adv-hill-mound" style="left: -4%; width: 45%; height: 58px; background: linear-gradient(180deg, #0e7490, #164e63); opacity: 0.72;"></div>
+                      <div class="adv-hill-mound" style="left: 52%; width: 52%; height: 68px; background: linear-gradient(180deg, #0891b2, #155e75); opacity: 0.65;"></div>
+                      <span class="absolute text-sm opacity-85" style="top: 52px; left: 22%;">🐠</span>
+                      <span class="absolute text-xs opacity-80" style="top: 84px; left: 46%;">🐟</span>
+                      <span class="absolute text-sm opacity-85" style="top: 44px; left: 76%;">🐡</span>
+                    </div>
+                  </div>
+                  <div class="adv-tile">
+                    <div class="world-town w-full h-full relative">
+                      <div class="adv-house" style="left: 7%; width: 48px; height: 42px;"><div class="adv-house-roof"></div><div class="adv-house-win" style="top: 10px; left: 9px;"></div><div class="adv-house-win" style="top: 10px; right: 9px;"></div></div>
+                      <div class="adv-house" style="left: 34%; width: 54px; height: 50px;"><div class="adv-house-roof"></div><div class="adv-house-win" style="top: 12px; left: 10px;"></div><div class="adv-house-win" style="top: 12px; right: 10px;"></div></div>
+                      <div class="adv-house" style="left: 69%; width: 46px; height: 40px;"><div class="adv-house-roof"></div><div class="adv-house-win" style="top: 9px; left: 18px;"></div></div>
+                      <div class="adv-pole" style="left: 24%;"></div>
+                      <div class="adv-pole" style="left: 58%;"></div>
+                      <div class="adv-pole" style="left: 91%;"></div>
+                      <div class="adv-powerline" style="left: 24%; width: 34%;"></div>
+                      <div class="adv-powerline" style="left: 58%; width: 33%;"></div>
+                    </div>
+                    <div class="world-hills w-full h-full relative">
+                      <div class="adv-hill-mound" style="left: -5%; width: 48%; height: 64px;"></div>
+                      <div class="adv-hill-mound" style="left: 34%; width: 46%; height: 74px; filter: brightness(0.92);"></div>
+                      <div class="adv-hill-mound" style="left: 68%; width: 40%; height: 56px;"></div>
+                      <div class="adv-windmill" style="left: 23%;"></div>
+                      <div class="adv-windmill-hub" style="left: calc(23% - 9px); bottom: 72px;">
+                        <span class="adv-windmill-blade" style="transform: rotate(0deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(90deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(180deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(270deg);"></span>
+                      </div>
+                      <div class="adv-windmill" style="left: 77%;"></div>
+                      <div class="adv-windmill-hub" style="left: calc(77% - 9px); bottom: 72px; animation-delay: -2s;">
+                        <span class="adv-windmill-blade" style="transform: rotate(45deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(135deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(225deg);"></span>
+                        <span class="adv-windmill-blade" style="transform: rotate(315deg);"></span>
+                      </div>
+                    </div>
+                    <div class="world-beach w-full h-full relative">
+                      <div class="adv-ocean-horizon"></div>
+                      <div class="adv-lighthouse" style="left: 72%;"></div>
+                      <div class="adv-lighthouse-beam" style="left: calc(72% + 9px); bottom: 106px;"></div>
+                      <span class="absolute text-[10px] opacity-80" style="bottom: 66px; left: 26%;">⛵</span>
+                    </div>
+                    <div class="world-underwater w-full h-full relative">
+                      <div class="adv-hill-mound" style="left: -4%; width: 45%; height: 58px; background: linear-gradient(180deg, #0e7490, #164e63); opacity: 0.72;"></div>
+                      <div class="adv-hill-mound" style="left: 52%; width: 52%; height: 68px; background: linear-gradient(180deg, #0891b2, #155e75); opacity: 0.65;"></div>
+                      <span class="absolute text-sm opacity-85" style="top: 52px; left: 22%;">🐠</span>
+                      <span class="absolute text-xs opacity-80" style="top: 84px; left: 46%;">🐟</span>
+                      <span class="absolute text-sm opacity-85" style="top: 44px; left: 76%;">🐡</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                      <!-- Round Head & White Mask -->
-                      <circle cx="65" cy="48" r="35" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.4"/>
-                      <ellipse cx="65" cy="54" rx="29" ry="25" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      <!-- Eyes -->
-                      <ellipse cx="56" cy="36" rx="7.2" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      <ellipse cx="74" cy="36" rx="7.2" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      <circle cx="58" cy="37" r="2.6" fill="#0f172a"/>
-                      <circle cx="72" cy="37" r="2.6" fill="#0f172a"/>
-                      <circle cx="59" cy="35.8" r="1" fill="#ffffff"/>
-                      <circle cx="73" cy="35.8" r="1" fill="#ffffff"/>
-                      <!-- Red Nose & Joyful Open Mouth w/ Orange Tongue -->
-                      <circle cx="65" cy="46" r="4.8" fill="#ef4444" stroke="#0f172a" stroke-width="1.8"/>
-                      <circle cx="66.4" cy="44.6" r="1.4" fill="#ffffff"/>
-                      <line x1="65" y1="51" x2="65" y2="61" stroke="#0f172a" stroke-width="1.9"/>
-                      <path d="M44 60 Q65 65 86 60 Q82 77 65 77 Q48 77 44 60 Z" fill="#dc2626" stroke="#0f172a" stroke-width="1.9"/>
-                      <path d="M55 71 Q61 65 65 70 Q69 65 75 71 Q71 76 65 76 Q59 76 55 71 Z" fill="#fb923c" stroke="#0f172a" stroke-width="1.2"/>
-                      <!-- Whiskers -->
-                      <g stroke="#0f172a" stroke-width="1.6" stroke-linecap="round">
-                        <line x1="36" y1="45" x2="50" y2="48"/>
-                        <line x1="34" y1="52" x2="49" y2="52"/>
-                        <line x1="36" y1="59" x2="50" y2="56"/>
-                        <line x1="94" y1="45" x2="80" y2="48"/>
-                        <line x1="96" y1="52" x2="81" y2="52"/>
-                        <line x1="94" y1="59" x2="80" y2="56"/>
-                      </g>
-                      <!-- Red Collar & Golden Bell -->
-                      <rect x="42" y="75" width="46" height="7" rx="3.5" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
-                      <circle cx="65" cy="83" r="6" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>
-                      <line x1="60.5" y1="82.5" x2="69.5" y2="82.5" stroke="#0f172a" stroke-width="1.5"/>
-                      <circle cx="65" cy="85.5" r="1.3" fill="#0f172a"/>
+              <!-- Parallax Layer 3 (Fast: Road & Concrete Pipes / Flowers / Palms / Coral & Bubbles) -->
+              <div class="adv-parallax-layer" aria-hidden="true">
+                <div id="parallax-ground-track" class="adv-track">
+                  <div class="adv-tile">
+                    <!-- Town Street, Lamps & Iconic 3 Stacked Concrete Pipes -->
+                    <div class="world-town w-full h-full relative">
+                      <div class="adv-streetlamp" style="left: 16%;"></div>
+                      <div class="adv-streetlamp" style="left: 64%;"></div>
+                      <div class="adv-pipes-trio" style="left: 38%;">
+                        <span class="adv-pipe" style="bottom: 0; left: 0;"></span>
+                        <span class="adv-pipe" style="bottom: 0; right: 0;"></span>
+                        <span class="adv-pipe" style="top: 0; left: 11px;"></span>
+                      </div>
+                      <div class="adv-road"><div class="adv-road-dashes"></div></div>
+                    </div>
+                    <!-- Hills Trail & Wildflowers -->
+                    <div class="world-hills w-full h-full relative">
+                      <span class="absolute text-xs" style="bottom: 34px; left: 12%;">🌼</span>
+                      <span class="absolute text-xs" style="bottom: 38px; left: 32%;">🌷</span>
+                      <span class="absolute text-xs" style="bottom: 34px; left: 56%;">🌸</span>
+                      <span class="absolute text-xs" style="bottom: 37px; left: 82%;">🌻</span>
+                      <div class="adv-grass-ground"></div>
+                    </div>
+                    <!-- Beach Golden Sand & Coconut Palms -->
+                    <div class="world-beach w-full h-full relative">
+                      <div class="adv-palm" style="left: 20%;"></div>
+                      <div class="adv-palm" style="left: 74%; transform: rotate(6deg);"></div>
+                      <div class="adv-sand-ground"></div>
+                    </div>
+                    <!-- Underwater Seabed, Neon Corals & Rising Bubbles -->
+                    <div class="world-underwater w-full h-full relative">
+                      <div class="adv-coral" style="left: 14%; background: linear-gradient(180deg, #f472b6, #db2777);"></div>
+                      <div class="adv-coral" style="left: 19%; height: 22px; background: linear-gradient(180deg, #fb7185, #e11d48);"></div>
+                      <div class="adv-coral" style="left: 55%; height: 32px; background: linear-gradient(180deg, #c084fc, #7e22ce);"></div>
+                      <div class="adv-coral" style="left: 84%; height: 26px; background: linear-gradient(180deg, #fbbf24, #d97706);"></div>
+                      <span class="adv-bubble w-2.5 h-2.5" style="left: 18%; --bub-dur: 3.4s; --bub-delay: -0.5s;"></span>
+                      <span class="adv-bubble w-2 h-2" style="left: 52%; --bub-dur: 4.1s; --bub-delay: -1.8s;"></span>
+                      <span class="adv-bubble w-3 h-3" style="left: 81%; --bub-dur: 3.7s; --bub-delay: -2.4s;"></span>
+                      <div class="adv-seabed-ground"></div>
+                    </div>
+                  </div>
+                  <div class="adv-tile">
+                    <div class="world-town w-full h-full relative">
+                      <div class="adv-streetlamp" style="left: 16%;"></div>
+                      <div class="adv-streetlamp" style="left: 64%;"></div>
+                      <div class="adv-pipes-trio" style="left: 38%;">
+                        <span class="adv-pipe" style="bottom: 0; left: 0;"></span>
+                        <span class="adv-pipe" style="bottom: 0; right: 0;"></span>
+                        <span class="adv-pipe" style="top: 0; left: 11px;"></span>
+                      </div>
+                      <div class="adv-road"><div class="adv-road-dashes"></div></div>
+                    </div>
+                    <div class="world-hills w-full h-full relative">
+                      <span class="absolute text-xs" style="bottom: 34px; left: 12%;">🌼</span>
+                      <span class="absolute text-xs" style="bottom: 38px; left: 32%;">🌷</span>
+                      <span class="absolute text-xs" style="bottom: 34px; left: 56%;">🌸</span>
+                      <span class="absolute text-xs" style="bottom: 37px; left: 82%;">🌻</span>
+                      <div class="adv-grass-ground"></div>
+                    </div>
+                    <div class="world-beach w-full h-full relative">
+                      <div class="adv-palm" style="left: 20%;"></div>
+                      <div class="adv-palm" style="left: 74%; transform: rotate(6deg);"></div>
+                      <div class="adv-sand-ground"></div>
+                    </div>
+                    <div class="world-underwater w-full h-full relative">
+                      <div class="adv-coral" style="left: 14%; background: linear-gradient(180deg, #f472b6, #db2777);"></div>
+                      <div class="adv-coral" style="left: 19%; height: 22px; background: linear-gradient(180deg, #fb7185, #e11d48);"></div>
+                      <div class="adv-coral" style="left: 55%; height: 32px; background: linear-gradient(180deg, #c084fc, #7e22ce);"></div>
+                      <div class="adv-coral" style="left: 84%; height: 26px; background: linear-gradient(180deg, #fbbf24, #d97706);"></div>
+                      <span class="adv-bubble w-2.5 h-2.5" style="left: 18%; --bub-dur: 3.4s; --bub-delay: -0.5s;"></span>
+                      <span class="adv-bubble w-2 h-2" style="left: 52%; --bub-dur: 4.1s; --bub-delay: -1.8s;"></span>
+                      <span class="adv-bubble w-3 h-3" style="left: 81%; --bub-dur: 3.7s; --bub-delay: -2.4s;"></span>
+                      <div class="adv-seabed-ground"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                      <!-- Pocket Paw & Cheerful Waving Paw -->
-                      <g id="doraemon-pocket-paw">
-                        <path d="M90 83 L103 94 L97 101 L85 90 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
-                        <circle cx="101" cy="98" r="6.8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      </g>
-                      <g id="doraemon-wave-paw">
-                        <path d="M40 83 L22 70 L28 63 L45 76 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
-                        <circle cx="23" cy="65" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      </g>
-                    </svg>
+              <!-- Compact Floating State Indicator Chip Inside Top-Left of Stage -->
+              <span id="adventure-state-pill" class="absolute top-2 left-2.5 z-30 pointer-events-none px-2 py-0.5 rounded-full bg-slate-950/75 border border-white/20 text-[10px] font-bold text-amber-200 backdrop-blur-sm">
+                🚶 Đi bộ
+              </span>
+
+              <!-- 5 Real PNG Squad Actors -->
+              <div id="adventure-actors-layer" class="absolute inset-0 pointer-events-none z-20" aria-hidden="true">
+                <!-- Xeko (~66px desktop) -->
+                <div id="actor-xeko" class="adv-char-actor" style="z-index: 19;">
+                  <div class="adv-char-bob">
+                    <span class="char-speech-mini">✨</span>
+                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-xeko" src="xeko.png" alt="Xeko" class="adv-sprite-img adv-sprite-md sprite-card-vignette" draggable="false" />
+                    <div class="sprite-fallback-badge hidden bg-gradient-to-br from-emerald-400 to-teal-600">💚<span class="text-[9px]">Xeko</span></div>
                   </div>
                 </div>
 
-                <!-- Enlarged Free-Flying Classic Anime 2D Nobita Container (~104px-116px Desktop) -->
-                <div id="nobita-mover" aria-hidden="true">
-                  <div id="nobita-speech-bubble" class="nobita-speech-bubble">Vút bay thôi Doraemon!</div>
-
-                  <div id="nobita-flip-wrap">
-                    <!-- Option A: Custom Transparent PNG (`nobita.png` if placed in folder) -->
-                    <img
-                      id="nobita-custom-png"
-                      src="nobita.png"
-                      alt="Nobita anime 2D"
-                      class="hidden w-full h-full object-contain select-none"
-                      draggable="false"
-                    />
-
-                    <!-- Option B: Crisp Classic 2D Anime Nobita (Teal Long-Sleeve Striped Shirt, Blue Shorts, Wide Innocent Eyes, Take-copter) -->
-                    <svg id="nobita-svg" class="w-full h-full overflow-visible" viewBox="0 0 140 160">
-                      <defs>
-                        <radialGradient id="nbAuraGrad" cx="50%" cy="52%" r="52%">
-                          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-                          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-                        </radialGradient>
-                        <clipPath id="nbShirtClip">
-                          <path d="M49 82 C46 98, 48 110, 51 112 L89 112 C92 110, 94 98, 91 82 Z"/>
-                        </clipPath>
-                      </defs>
-
-                      <ellipse cx="70" cy="88" rx="48" ry="54" fill="url(#nbAuraGrad)"/>
-
-                      <!-- Take-Copter Spinning Fast + Wind Blur Streaks -->
-                      <g>
-                        <ellipse cx="70" cy="13" rx="36" ry="6" fill="none" stroke="rgba(186, 230, 253, 0.78)" stroke-width="2" stroke-dasharray="14 8" class="takecopter-wind"/>
-                        <ellipse cx="70" cy="13" rx="28" ry="3.6" fill="rgba(255, 255, 255, 0.20)" class="takecopter-wind"/>
-                        <rect x="68.2" y="14" width="3.6" height="14" rx="1.8" fill="#f59e0b"/>
-                        <ellipse cx="70" cy="14" rx="24" ry="3.8" fill="#fde047" stroke="#f59e0b" stroke-width="1.3" class="takecopter-blade"/>
-                        <circle cx="70" cy="14" r="3.4" fill="#ea580c"/>
-                      </g>
-
-                      <!-- Head & Hair -->
-                      <circle cx="70" cy="54" r="28" fill="#0f172a"/>
-                      <path d="M51 34 Q70 26 88 34" fill="none" stroke="rgba(148,163,184,0.38)" stroke-width="2.2" stroke-linecap="round"/>
-                      <circle cx="70" cy="57" r="25" fill="#ffe2be"/>
-                      <path d="M44 51 C47 28, 93 28, 96 51 C88 39, 77 45, 70 39 C63 45, 52 39, 44 51 Z" fill="#0f172a"/>
-                      <circle cx="43.5" cy="59" r="5" fill="#ffd4a3"/>
-                      <circle cx="96.5" cy="59" r="5" fill="#ffd4a3"/>
-
-                      <!-- Innocent Wide Anime Eyes -->
-                      <g id="nobita-eyes-normal" class="nobita-eye-blink">
-                        <ellipse cx="58.5" cy="57" rx="5.2" ry="6.4" fill="#ffffff"/>
-                        <ellipse cx="81.5" cy="57" rx="5.2" ry="6.4" fill="#ffffff"/>
-                        <circle cx="58.8" cy="57.6" r="2.6" fill="#0f172a"/>
-                        <circle cx="81.8" cy="57.6" r="2.6" fill="#0f172a"/>
-                        <circle cx="59.8" cy="55.9" r="1.15" fill="#ffffff"/>
-                        <circle cx="82.8" cy="55.9" r="1.15" fill="#ffffff"/>
-                      </g>
-
-                      <!-- Happy Joyful Curved Eyes -->
-                      <g id="nobita-eyes-happy" class="hidden">
-                        <path d="M53 58 Q58.5 51 64 58" fill="none" stroke="#0f172a" stroke-width="2.7" stroke-linecap="round"/>
-                        <path d="M76 58 Q81.5 51 87 58" fill="none" stroke="#0f172a" stroke-width="2.7" stroke-linecap="round"/>
-                      </g>
-
-                      <!-- Signature Round Glasses -->
-                      <g fill="none" stroke="#0f172a" stroke-width="2.7">
-                        <circle cx="58.5" cy="57" r="10.4" fill="rgba(255,255,255,0.16)"/>
-                        <circle cx="81.5" cy="57" r="10.4" fill="rgba(255,255,255,0.16)"/>
-                        <line x1="68.9" y1="57" x2="71.1" y2="57"/>
-                        <line x1="44.5" y1="56" x2="48.2" y2="57"/>
-                        <line x1="91.8" y1="57" x2="95.5" y2="56"/>
-                      </g>
-                      <line x1="52" y1="51.5" x2="55.5" y2="49" stroke="rgba(255,255,255,0.82)" stroke-width="1.6" stroke-linecap="round"/>
-                      <line x1="75" y1="51.5" x2="78.5" y2="49" stroke="rgba(255,255,255,0.82)" stroke-width="1.6" stroke-linecap="round"/>
-
-                      <ellipse cx="49.5" cy="66" rx="4.2" ry="2.2" fill="#fda4af" opacity="0.82"/>
-                      <ellipse cx="90.5" cy="66" rx="4.2" ry="2.2" fill="#fda4af" opacity="0.82"/>
-                      <circle cx="70" cy="62.5" r="2" fill="#f3b887"/>
-                      <path id="nobita-mouth" d="M66 70.5 Q70 72.5 74 70.5" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-
-                      <!-- Classic Teal Long-Sleeve Shirt with Light Yellow Stripes -->
-                      <g clip-path="url(#nbShirtClip)">
-                        <rect x="44" y="81" width="52" height="33" fill="#14b8a6"/>
-                        <rect x="44" y="88" width="52" height="3.2" fill="#fef08a" opacity="0.92"/>
-                        <rect x="44" y="96.5" width="52" height="3.2" fill="#fef08a" opacity="0.92"/>
-                        <rect x="44" y="105" width="52" height="3.2" fill="#fef08a" opacity="0.92"/>
-                      </g>
-                      <path d="M49 82 C46 98, 48 110, 51 112 L89 112 C92 110, 94 98, 91 82 Z" fill="none" stroke="#0f172a" stroke-width="1.8"/>
-                      <path d="M58 81 L70 89 L82 81 L76 78 L70 84 L64 78 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
-
-                      <g class="nobita-wave-arm">
-                        <path d="M89 84 L109 71 L104 65 L86 78 Z" fill="#14b8a6" stroke="#0f172a" stroke-width="1.6"/>
-                        <line x1="94" y1="74" x2="98" y2="79" stroke="#fef08a" stroke-width="2.6"/>
-                        <circle cx="107" cy="67" r="5" fill="#ffe2be" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-                      <g>
-                        <path d="M51 84 L32 95 L37 101 L54 91 Z" fill="#14b8a6" stroke="#0f172a" stroke-width="1.6"/>
-                        <line x1="44" y1="90" x2="48" y2="95" stroke="#fef08a" stroke-width="2.6"/>
-                        <circle cx="34" cy="99" r="5" fill="#ffe2be" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-
-                      <rect x="51" y="111" width="38" height="15" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.8"/>
-                      <rect x="55" y="126" width="8.5" height="6" fill="#ffe2be" stroke="#0f172a" stroke-width="1.2"/>
-                      <rect x="76.5" y="126" width="8.5" height="6" fill="#ffe2be" stroke="#0f172a" stroke-width="1.2"/>
-                      <rect x="54.5" y="130.5" width="9.5" height="3.2" rx="1" fill="#ffffff"/>
-                      <rect x="76" y="130.5" width="9.5" height="3.2" rx="1" fill="#ffffff"/>
-                      <ellipse cx="59" cy="138" rx="9" ry="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
-                      <ellipse cx="81" cy="138" rx="9" ry="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
-                      <path d="M52 140 Q59 143 66 140" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                      <path d="M74 140 Q81 143 88 140" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                    </svg>
+                <!-- Chaien (~76px desktop) -->
+                <div id="actor-chaien" class="adv-char-actor" style="z-index: 21;">
+                  <div class="adv-char-bob">
+                    <span class="char-speech-mini">👊</span>
+                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-chaien" src="chaien.png" alt="Chaien" class="adv-sprite-img adv-sprite-lg" draggable="false" />
+                    <div class="sprite-fallback-badge hidden bg-gradient-to-br from-orange-500 to-amber-600">🧡<span class="text-[9px]">Chaien</span></div>
                   </div>
+                </div>
 
+                <!-- Shizuka (~66px desktop) -->
+                <div id="actor-shizuka" class="adv-char-actor" style="z-index: 20;">
+                  <div class="adv-char-bob">
+                    <span class="char-speech-mini">💖</span>
+                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-shizuka" src="shizuka.png" alt="Shizuka" class="adv-sprite-img adv-sprite-md sprite-card-vignette" draggable="false" />
+                    <div class="sprite-fallback-badge hidden bg-gradient-to-br from-pink-400 to-rose-500">🎀<span class="text-[9px]">Shizuka</span></div>
+                  </div>
+                </div>
+
+                <!-- Nobita (~66px desktop) -->
+                <div id="actor-nobita" class="adv-char-actor" style="z-index: 22;">
+                  <div class="adv-char-bob">
+                    <span class="char-speech-mini">❗</span>
+                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-nobita" src="nobita.png" alt="Nobita" class="adv-sprite-img adv-sprite-md" draggable="false" />
+                    <div class="sprite-fallback-badge hidden bg-gradient-to-br from-amber-400 to-yellow-600">💛<span class="text-[9px]">Nobita</span></div>
+                  </div>
                   <!-- Keep hidden static/gif elements for Modal Zoom Viewer compatibility -->
                   <img id="nobita-static-img" src="nobita-static.png" alt="Nobita ảnh tĩnh" class="hidden" />
                   <img id="nobita-gif-img" src="nobita-animated.gif" alt="Nobita ảnh động" class="hidden" />
                 </div>
 
-                <!-- Special Broom Ride Duo Actor (`broom.png` priority -> Faithful SVG) -->
-                <div id="broom-duo-actor" aria-hidden="true">
-                  <img
-                    id="broom-custom-png"
-                    src="broom.png"
-                    alt="Nobita và Doraemon cưỡi chổi bay"
-                    class="hidden w-full h-full object-contain select-none"
-                    draggable="false"
-                  />
-                  <svg id="broom-svg" class="w-full h-full overflow-visible" viewBox="0 0 210 155">
-                    <!-- Angled Magic Straw Broom -->
-                    <line x1="22" y1="36" x2="132" y2="102" stroke="#7c2d12" stroke-width="7.5" stroke-linecap="round"/>
-                    <polygon points="122,94 176,102 184,136 146,142 118,108" fill="#eab308" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                    <path d="M132 103 L172 114 M128 109 L174 126 M124 113 L156 138" stroke="#a16207" stroke-width="1.8" stroke-linecap="round"/>
-                    <ellipse cx="123" cy="101" rx="7" ry="11" transform="rotate(-32 123 101)" fill="#dc2626" stroke="#0f172a" stroke-width="1.8"/>
-
-                    <!-- Nobita Leaning Forward Gripping Broom Handle (Yellow Shirt, Navy Shorts, Thrilled >< Smile) -->
-                    <g transform="translate(8, -2)">
-                      <path d="M72 78 L98 92 L92 108 L64 94 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
-                      <!-- Bent legs tucked on broom -->
-                      <path d="M78 96 L58 106 L65 117" fill="none" stroke="#fed7aa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                      <ellipse cx="66" cy="118" rx="9" ry="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-                      <!-- Bright Yellow Shirt Torso -->
-                      <path d="M62 56 L92 64 L82 90 L55 78 Z" fill="#fde047" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                      <!-- Reaching Arms Gripping Stick -->
-                      <path d="M64 60 L34 45 L38 55 L62 70 Z" fill="#fed7aa" stroke="#0f172a" stroke-width="1.8"/>
-                      <circle cx="34" cy="45" r="5.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.6"/>
-                      <!-- Head Tilted Upward Joyfully -->
-                      <circle cx="80" cy="42" r="20" fill="#ffe2be" stroke="#0f172a" stroke-width="2"/>
-                      <path d="M62 32 C69 16, 98 20, 102 42 C96 32, 83 32, 62 32 Z" fill="#0f172a"/>
-                      <!-- Glasses & Happy Laughing Expression -->
-                      <circle cx="71" cy="41" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      <path d="M68 41 L74 39" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                      <path d="M64 51 Q73 59 83 51 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-                    </g>
-
-                    <!-- Doraemon Hanging Tightly Around Nobita's Waist Horizontal on Broom -->
-                    <g transform="translate(88, 34)">
-                      <path d="M8 32 C4 54, 18 68, 44 64 L54 34 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.2"/>
-                      <ellipse cx="14" cy="54" rx="10" ry="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                      <ellipse cx="32" cy="48" rx="14" ry="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-                      <!-- Hugging Arm + Golden Bell -->
-                      <rect x="40" y="25" width="7" height="32" rx="3.5" transform="rotate(20 43 41)" fill="#dc2626" stroke="#0f172a" stroke-width="1.8"/>
-                      <circle cx="40" cy="55" r="5" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/>
-                      <path d="M34 38 L8 26 L12 18 L38 30 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
-                      <circle cx="9" cy="22" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-                      <!-- Doraemon Horizontal Laughing Head -->
-                      <circle cx="64" cy="40" r="24" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.2"/>
-                      <ellipse cx="64" cy="42" rx="19" ry="18" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-                      <circle cx="52" cy="36" r="4.2" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
-                      <ellipse cx="62" cy="51" rx="4.5" ry="2.4" fill="#fda4af"/>
-                      <path d="M62 32 Q67 36 62 40 M72 34 Q77 38 72 42" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                      <path d="M56 44 Q64 53 71 45" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                    </g>
-                  </svg>
-                </div>
-
-                <!-- Ground Walking Friends Trio (Chaien, Shizuka, Xeko Walking Along Bottom Road!) -->
-                <div id="friends-ground-trio" aria-hidden="true">
-                  <!-- 1. CHAIEN (Gian: Broad Build, Orange Sweater + Yellow Stripe, Navy Pants) -->
-                  <div class="ground-walker walker-chaien walker-bob">
-                    <svg class="w-full h-full overflow-visible" viewBox="0 0 80 112">
-                      <ellipse cx="40" cy="107" rx="22" ry="4.5" fill="rgba(2,6,23,0.52)"/>
-                      <!-- Back Arm & Leg -->
-                      <g class="walk-limb-b">
-                        <path d="M30 58 L20 75 L25 78 L34 62 Z" fill="#f97316" stroke="#0f172a" stroke-width="1.6"/>
-                        <circle cx="22" cy="77" r="4.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.4"/>
-                        <rect x="28" y="80" width="9" height="17" rx="2" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.6"/>
-                        <ellipse cx="33" cy="99" rx="7" ry="4.5" fill="#0d9488" stroke="#0f172a" stroke-width="1.6"/>
-                      </g>
-                      <!-- Broad Orange Torso w/ Yellow Band -->
-                      <path d="M24 54 C20 68, 22 81, 25 83 L55 83 C58 81, 60 68, 56 54 Z" fill="#f97316" stroke="#0f172a" stroke-width="1.9"/>
-                      <rect x="23" y="65" width="34" height="6" fill="#fef08a" stroke="#0f172a" stroke-width="1.2"/>
-                      <!-- Front Leg & Arm -->
-                      <g class="walk-limb-a">
-                        <rect x="42" y="80" width="9" height="17" rx="2" fill="#1e40af" stroke="#0f172a" stroke-width="1.6"/>
-                        <ellipse cx="48" cy="99" rx="7" ry="4.5" fill="#14b8a6" stroke="#0f172a" stroke-width="1.6"/>
-                        <path d="M51 58 L61 74 L56 77 L47 62 Z" fill="#f97316" stroke="#0f172a" stroke-width="1.6"/>
-                        <circle cx="59" cy="76" r="4.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-                      <!-- Sturdy Head + Jagged Buzz Haircut + Bold Smile -->
-                      <circle cx="40" cy="34" r="21" fill="#0f172a"/>
-                      <ellipse cx="42" cy="36" rx="19" ry="18" fill="#fed7aa" stroke="#0f172a" stroke-width="1.8"/>
-                      <path d="M23 30 C24 14, 59 14, 60 30 L54 24 L48 29 L41 23 L35 28 L29 24 Z" fill="#0f172a"/>
-                      <circle cx="23" cy="37" r="3.8" fill="#f6c192" stroke="#0f172a" stroke-width="1.2"/>
-                      <line x1="36" y1="29" x2="42" y2="30.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                      <line x1="48" y1="30.5" x2="54" y2="29" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                      <circle cx="40" cy="35" r="2.2" fill="#0f172a"/>
-                      <circle cx="51" cy="35" r="2.2" fill="#0f172a"/>
-                      <ellipse cx="47" cy="40" rx="2.6" ry="1.8" fill="#e59c6c"/>
-                      <path d="M36 45 Q45 52 53 45 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-                    </svg>
-                  </div>
-
-                  <!-- 2. SHIZUKA (Pink Top, White Collar, Blue Pleated Skirt, Twin Pigtails) -->
-                  <div class="ground-walker walker-shizuka walker-bob walker-bob-delay-1">
-                    <svg class="w-full h-full overflow-visible" viewBox="0 0 70 104">
-                      <ellipse cx="35" cy="99" rx="18" ry="4" fill="rgba(2,6,23,0.52)"/>
-                      <!-- Swinging Twin Pigtails -->
-                      <g class="shizuka-pigtail">
-                        <ellipse cx="14" cy="38" rx="6.5" ry="10" transform="rotate(14 14 38)" fill="#5c3a21" stroke="#0f172a" stroke-width="1.5"/>
-                        <circle cx="17" cy="30" r="3.2" fill="#f472b6"/>
-                      </g>
-                      <g class="shizuka-pigtail">
-                        <ellipse cx="53" cy="38" rx="6.5" ry="10" transform="rotate(-14 53 38)" fill="#5c3a21" stroke="#0f172a" stroke-width="1.5"/>
-                        <circle cx="50" cy="30" r="3.2" fill="#f472b6"/>
-                      </g>
-                      <!-- Back Leg/Arm -->
-                      <g class="walk-limb-b">
-                        <rect x="27" y="75" width="6.5" height="14" fill="#ffe2be" stroke="#0f172a" stroke-width="1.3"/>
-                        <rect x="26.5" y="84" width="7.5" height="5" fill="#ffffff"/>
-                        <ellipse cx="30" cy="92" rx="6" ry="3.8" fill="#ec4899" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-                      <!-- Front Leg -->
-                      <g class="walk-limb-a">
-                        <rect x="37" y="75" width="6.5" height="14" fill="#ffe2be" stroke="#0f172a" stroke-width="1.3"/>
-                        <rect x="36.5" y="84" width="7.5" height="5" fill="#ffffff"/>
-                        <ellipse cx="41" cy="92" rx="6" ry="3.8" fill="#f472b6" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-                      <!-- Blue Pleated Skirt -->
-                      <polygon points="24,65 46,65 51,78 19,78" fill="#2563eb" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
-                      <line x1="30" y1="66" x2="27" y2="77" stroke="#1e3a8a" stroke-width="1.2"/>
-                      <line x1="39" y1="66" x2="43" y2="77" stroke="#1e3a8a" stroke-width="1.2"/>
-                      <!-- Pink Shirt & White Collar -->
-                      <path d="M25 50 L45 50 L47 66 L23 66 Z" fill="#f472b6" stroke="#0f172a" stroke-width="1.6"/>
-                      <polygon points="29,50 35,56 41,50" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
-                      <!-- Swinging Cute Arms -->
-                      <g class="walk-limb-a">
-                        <path d="M44 52 L53 63 L49 66 L41 56 Z" fill="#ffe2be" stroke="#0f172a" stroke-width="1.3"/>
-                      </g>
-                      <!-- Head & Bangs -->
-                      <circle cx="35" cy="31" r="18" fill="#5c3a21" stroke="#0f172a" stroke-width="1.6"/>
-                      <circle cx="36" cy="34" r="16" fill="#ffe2be" stroke="#0f172a" stroke-width="1.6"/>
-                      <path d="M20 31 C22 15, 50 15, 52 31 C45 25, 40 28, 36 24 C32 28, 25 25, 20 31 Z" fill="#5c3a21"/>
-                      <circle cx="31" cy="34" r="2.2" fill="#0f172a"/>
-                      <circle cx="42" cy="34" r="2.2" fill="#0f172a"/>
-                      <ellipse cx="26" cy="39" rx="2.5" ry="1.4" fill="#fda4af"/>
-                      <ellipse cx="47" cy="39" rx="2.5" ry="1.4" fill="#fda4af"/>
-                      <path d="M33 42 Q37 45 41 42" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-
-                  <!-- 3. XEKO (Suneo: 3-Spiked Hair, Pointed Fox Smirk, Blue Shirt, Khaki Shorts) -->
-                  <div class="ground-walker walker-xeko walker-bob walker-bob-delay-2">
-                    <svg class="w-full h-full overflow-visible" viewBox="0 0 70 104">
-                      <ellipse cx="35" cy="99" rx="18" ry="4" fill="rgba(2,6,23,0.52)"/>
-                      <!-- Back Leg -->
-                      <g class="walk-limb-b">
-                        <rect x="26" y="77" width="6.5" height="13" fill="#ffe2be" stroke="#0f172a" stroke-width="1.3"/>
-                        <rect x="25.5" y="84" width="7.5" height="4.5" fill="#ffffff"/>
-                        <ellipse cx="30" cy="92" rx="6" ry="3.8" fill="#7dd3fc" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-                      <!-- Front Leg -->
-                      <g class="walk-limb-a">
-                        <rect x="37" y="77" width="6.5" height="13" fill="#ffe2be" stroke="#0f172a" stroke-width="1.3"/>
-                        <rect x="36.5" y="84" width="7.5" height="4.5" fill="#ffffff"/>
-                        <ellipse cx="41" cy="92" rx="6.5" ry="3.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
-                      </g>
-                      <!-- Khaki Shorts & Sky-Blue Shirt -->
-                      <rect x="24" y="66" width="22" height="12" rx="2.5" fill="#d6c297" stroke="#0f172a" stroke-width="1.6"/>
-                      <path d="M24 50 L46 50 L47 67 L23 67 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/>
-                      <polygon points="29,50 36,56 42,50" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
-                      <g class="walk-limb-a">
-                        <path d="M44 53 L53 64 L49 67 L41 57 Z" fill="#ffe2be" stroke="#0f172a" stroke-width="1.3"/>
-                      </g>
-                      <!-- Suneo Head w/ Signature 3-Spiked Hair & Pointed Snout -->
-                      <path d="M18 32 L12 18 L27 21 L32 10 L40 20 L51 15 L49 29 Z" fill="#0f172a"/>
-                      <path d="M21 31 C21 20, 46 20, 48 31 L56 36 C56 42, 46 47, 36 47 C24 47, 19 40, 21 31 Z" fill="#ffe2be" stroke="#0f172a" stroke-width="1.6"/>
-                      <circle cx="35" cy="32" r="2.2" fill="#0f172a"/>
-                      <circle cx="44" cy="32" r="2.2" fill="#0f172a"/>
-                      <path d="M35 41 Q45 43 52 38" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
-                    </svg>
+                <!-- Doraemon (~76px desktop, leading front right!) -->
+                <div id="actor-doraemon" class="adv-char-actor" style="z-index: 23;">
+                  <div class="adv-char-bob">
+                    <span class="char-speech-mini">🎒</span>
+                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-doraemon" src="doraemon.png" alt="Doraemon" class="adv-sprite-img adv-sprite-lg" draggable="false" />
+                    <div class="sprite-fallback-badge hidden bg-gradient-to-br from-sky-400 to-blue-600">🔔<span class="text-[9px]">Dora</span></div>
                   </div>
                 </div>
               </div>
+
+              <!-- State 3 Turbo Broom Sky Flyer (`broom.png` flipped rightwards) -->
+              <div id="adventure-broom" aria-hidden="true">
+                <div class="broom-flip-inner">
+                  <img id="char-img-broom" src="broom.png" alt="Nobita & Doraemon cưỡi chổi" class="h-[66px] sm:h-[84px] w-auto object-contain select-none" draggable="false" />
+                  <div class="sprite-fallback-badge hidden bg-gradient-to-br from-amber-400 to-sky-500">🧹<span class="text-[9px]">Broom</span></div>
+                </div>
+              </div>
+
+              <!-- State 2 Funny Alien Boss Monster (CSS Cartoon) -->
+              <div id="adventure-monster" aria-hidden="true">
+                <div class="monster-label">👾 GRRR!</div>
+                <div class="monster-body">
+                  <span class="monster-horn-l"></span>
+                  <span class="monster-horn-r"></span>
+                  <div class="monster-eye"><div class="monster-pupil"></div></div>
+                  <div class="monster-mouth"></div>
+                </div>
+              </div>
+
+              <!-- Transient FX Layer (Air Cannon Rings, Collectible Stars, Bang!, Meteor Sparks) -->
+              <div id="nobita-fx-layer" class="absolute inset-0 pointer-events-none z-30 overflow-hidden" aria-hidden="true"></div>
             </div>
 
-            <!-- Clean High-Z-Index Non-Truncated Title, Scene Switcher, Zoom & Star Counter Bar -->
-            <div data-parallax-depth="8" data-parallax-z="20" class="relative z-30 pt-2 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="text-left min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span id="nobita-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/45 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
-                    🚁 DORAEMON GADGET
-                  </span>
-                  <h4 class="text-sm sm:text-base font-extrabold text-white">
-                    Nobita • Chill Vibe
-                  </h4>
-                  <span id="nobita-scene-pill" class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold text-amber-200">
-                    🏘️ Khu phố
+            <!-- Controls & Status Strip Below Stage -->
+            <div data-parallax-depth="8" data-parallax-z="18" class="relative z-30 mt-2.5 space-y-2">
+              <!-- Row 1: Title, Biome Tag & Status Description -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="text-left min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span id="nobita-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/45 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                      🚁 DORAEMON GADGET
+                    </span>
+                    <h4 class="text-sm sm:text-base font-extrabold text-white">
+                      Nobita • Chill Vibe
+                    </h4>
+                    <span id="biome-tag-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
+                      🏙️ Khu phố
+                    </span>
+                  </div>
+                  <p id="nobita-caption" class="text-xs text-sky-100/95 mt-1 leading-snug break-words" data-i18n="nobitaHint">
+                    Nhóm bạn đang đi bộ dã ngoại qua Khu phố... Bấm để Doraemon phát bảo bối! 🎒
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0 self-start sm:self-center">
+                  <button
+                    id="nobita-zoom-btn"
+                    type="button"
+                    title="Phóng to xem Nobita"
+                    class="glass-pill px-2.5 py-1.5 rounded-full text-xs font-bold text-sky-200 hover:text-white hover:border-sky-400/60 inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <i class="fa-solid fa-expand text-[11px]"></i>
+                    <span>Zoom</span>
+                  </button>
+                  <span id="nobita-tap-badge" class="relative glass-pill px-2.5 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1 border-amber-400/40 shadow-sm">
+                    <i class="fa-solid fa-star"></i>
+                    <span id="nobita-tap-count">0</span>x
                   </span>
                 </div>
-                <p id="nobita-caption" class="text-xs text-sky-100/95 mt-1 leading-snug break-words" data-i18n="nobitaHint">
-                  Chạm vào banner để cưỡi chổi bay & dùng bảo bối ⚡
-                </p>
               </div>
 
-              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 self-end sm:self-center">
-                <button
-                  id="nobita-scene-btn"
-                  type="button"
-                  title="Chuyển cảnh du lịch"
-                  class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-amber-200 hover:text-white hover:border-amber-400/60 inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>🗺️</span>
-                  <span data-i18n="sceneBtn">Đổi cảnh</span>
-                </button>
-                <button
-                  id="nobita-zoom-btn"
-                  type="button"
-                  title="Phóng to xem Nobita"
-                  class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-sky-200 hover:text-white hover:border-sky-400/60 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <i class="fa-solid fa-expand text-[11px]"></i>
-                  <span>Zoom</span>
-                </button>
-                <span id="nobita-tap-badge" class="relative glass-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1.5 border-amber-400/35">
-                  <i class="fa-solid fa-star"></i>
-                  <span id="nobita-tap-count">0</span>x
+              <!-- Row 2: Mini-Game Biome Switch & Turbo Broom Buttons -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button
+                    id="biome-switch-btn"
+                    type="button"
+                    class="glass-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-emerald-200 hover:text-white hover:border-emerald-400/60 inline-flex items-center gap-1.5 cursor-pointer transition-transform active:scale-95"
+                  >
+                    <span>🗺️</span>
+                    <span id="biome-switch-label" data-i18n="biomeSwitchBtn">Đổi bối cảnh</span>
+                  </button>
+                  <button
+                    id="broom-quick-btn"
+                    type="button"
+                    class="glass-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-amber-200 hover:text-white hover:border-amber-400/60 inline-flex items-center gap-1.5 cursor-pointer transition-transform active:scale-95"
+                  >
+                    <span>🧹</span>
+                    <span id="broom-quick-label" data-i18n="broomQuickBtn">Bay chổi</span>
+                  </button>
+                </div>
+
+                <span id="adventure-hint-right" class="text-[10px] sm:text-[11px] text-slate-300/80 font-medium">
+                  Chạm sân khấu để đổi hoạt cảnh ✨
                 </span>
               </div>
             </div>
@@ -3332,9 +3310,8 @@
         data-tilt-max="10"
         class="glare-sweep rounded-2xl overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#2e1065] border-2 border-sky-300/40 p-4 flex items-center justify-center aspect-square max-w-[290px] mx-auto cursor-pointer shadow-2xl"
       >
-        <img id="nobita-modal-static" src="nobita-static.png" alt="Nobita tĩnh" class="w-full h-full object-contain rounded-xl" />
-        <img id="nobita-modal-gif" src="nobita-animated.gif" alt="Nobita động" class="hidden w-full h-full object-contain rounded-xl" />
-        <div id="nobita-modal-svg-wrap" class="hidden w-48 h-48 flex items-center justify-center"></div>
+        <img id="nobita-modal-static" src="nobita-static.png" alt="Nobita tĩnh" class="w-full h-full object-contain rounded-xl drop-shadow-[0_10px_20px_rgba(56,189,248,0.45)]" />
+        <img id="nobita-modal-gif" src="nobita-animated.gif" alt="Nobita động" class="hidden w-full h-full object-contain rounded-xl animate-bounce" />
       </div>
 
       <div class="mt-4 flex items-center justify-center gap-2.5">
@@ -3397,10 +3374,13 @@
         qrUrl: 'qr.jpg',
         nobitaQrUrl: 'qr.jpg',
 
-        // 3. Đường dẫn ảnh nền trong suốt (.png) cho Nobita, Doraemon, Chổi bay & ảnh tĩnh/động (.gif)
+        // 3. Đường dẫn 6 ảnh PNG nhóm bạn Doraemon cho mini-game 2.5D + ảnh tĩnh/động (.gif) cho Modal
         nobitaBannerPngUrl: 'nobita.png',
-        doraemonBannerPngUrl: 'doraemon.png',
-        broomBannerPngUrl: 'broom.png',
+        doraemonPngUrl: 'doraemon.png',
+        broomPngUrl: 'broom.png',
+        shizukaPngUrl: 'shizuka.png',
+        chaienPngUrl: 'chaien.png',
+        xekoPngUrl: 'xeko.png',
         nobitaStaticUrl: 'nobita-static.png',
         nobitaAnimatedUrl: 'nobita-animated.gif',
 
@@ -3587,25 +3567,37 @@
         const nobitaStaticEl = document.getElementById('nobita-static-img');
         if (nobitaStaticEl) nobitaStaticEl.src = MEDIA_CONFIG.nobitaStaticUrl;
 
-        function bindPngOrSvg(imgId, svgId, url) {
-          const pngEl = document.getElementById(imgId);
-          const svgEl = document.getElementById(svgId);
-          if (!pngEl || !svgEl || !url) return;
-          pngEl.onload = () => {
-            if (pngEl.naturalWidth > 0) {
-              pngEl.classList.remove('hidden');
-              svgEl.classList.add('hidden');
+        // Wire 6 real PNG adventure sprites with clean circular chibi badge fallbacks (Zero crude SVG!)
+        const characterSprites = [
+          { imgId: 'char-img-nobita', url: MEDIA_CONFIG.nobitaBannerPngUrl },
+          { imgId: 'char-img-doraemon', url: MEDIA_CONFIG.doraemonPngUrl },
+          { imgId: 'char-img-broom', url: MEDIA_CONFIG.broomPngUrl },
+          { imgId: 'char-img-shizuka', url: MEDIA_CONFIG.shizukaPngUrl },
+          { imgId: 'char-img-chaien', url: MEDIA_CONFIG.chaienPngUrl },
+          { imgId: 'char-img-xeko', url: MEDIA_CONFIG.xekoPngUrl }
+        ];
+        characterSprites.forEach(({ imgId, url }) => {
+          const img = document.getElementById(imgId);
+          if (!img) return;
+          const fallbackBadge = img.nextElementSibling;
+          const showImg = () => {
+            if (img.naturalWidth > 0) {
+              img.classList.remove('hidden');
+              if (fallbackBadge) fallbackBadge.classList.add('hidden');
             }
           };
-          pngEl.onerror = () => {
-            pngEl.classList.add('hidden');
-            svgEl.classList.remove('hidden');
+          const showFallback = () => {
+            img.classList.add('hidden');
+            if (fallbackBadge) fallbackBadge.classList.remove('hidden');
           };
-          pngEl.src = url;
-        }
-        bindPngOrSvg('nobita-custom-png', 'nobita-svg', MEDIA_CONFIG.nobitaBannerPngUrl);
-        bindPngOrSvg('doraemon-custom-png', 'doraemon-svg', MEDIA_CONFIG.doraemonBannerPngUrl);
-        bindPngOrSvg('broom-custom-png', 'broom-svg', MEDIA_CONFIG.broomBannerPngUrl);
+          img.addEventListener('load', showImg);
+          img.addEventListener('error', showFallback);
+          img.src = url;
+          if (img.complete) {
+            if (img.naturalWidth > 0) showImg();
+            else showFallback();
+          }
+        });
 
         const hireUrl = MEDIA_CONFIG.contactHireUrl || 'https://zalo.me/0777788572';
         ['hire-bio-card', 'footer-hire-link'].forEach((id) => {
@@ -3617,8 +3609,7 @@
         if (modalNobitaQr) modalNobitaQr.src = MEDIA_CONFIG.nobitaQrUrl;
 
         const nobitaGifEl = document.getElementById('nobita-gif-img');
-        const nobitaSvgEl = document.getElementById('nobita-svg');
-        if (nobitaGifEl && nobitaSvgEl) {
+        if (nobitaGifEl) {
           nobitaGifEl.dataset.gifLoaded = '0';
           nobitaGifEl.onload = () => {
             if (nobitaGifEl.naturalWidth > 0) nobitaGifEl.dataset.gifLoaded = '1';
@@ -3910,8 +3901,9 @@
           gallerySub: 'Khoảnh khắc & Vibe ⚡',
           scanMobileTitle: 'Quét trên điện thoại',
           scanMobileSub: 'Mở nhanh trang Bio',
-          nobitaHint: 'Chạm vào banner để cưỡi chổi bay & dùng bảo bối ⚡',
-          sceneBtn: 'Đổi cảnh',
+          nobitaHint: 'Nhóm bạn đang đi bộ dã ngoại qua Khu phố... Bấm để Doraemon phát bảo bối! 🎒',
+          biomeSwitchBtn: 'Đổi bối cảnh',
+          broomQuickBtn: 'Bay chổi',
           hireBadge: '💎 NHẬN LÀM BIO',
           hireDesc: 'Muốn làm Bio xịn • Liên hệ mình',
           footerDesign: 'Thiết kế với ✨',
@@ -3989,8 +3981,9 @@
           gallerySub: 'Moments & Vibes ⚡',
           scanMobileTitle: 'Scan on Mobile',
           scanMobileSub: 'Quick open Bio page',
-          nobitaHint: 'Tap banner for Broom Ride & Doraemon gadgets ⚡',
-          sceneBtn: 'Scene',
+          nobitaHint: "The gang is walking through City Town... Tap for Doraemon's gadgets! 🎒",
+          biomeSwitchBtn: 'Switch World',
+          broomQuickBtn: 'Fly Broom',
           hireBadge: '💎 CUSTOM BIO SERVICE',
           hireDesc: 'Want a pro Bio page? • Contact me',
           footerDesign: 'Crafted with ✨',
@@ -4050,7 +4043,6 @@
         moodIdx: parseInt(localStorage.getItem('na_bio_mood') || '0', 10) || 0,
         dmSentCount: parseInt(localStorage.getItem('na_bio_dm_count') || '0', 10) || 0,
         nobitaTaps: 0,
-        sceneIdx: 0,
         galleryIdx: 0,
         miniCollapsed: false
       };
@@ -5070,9 +5062,7 @@
         renderMood();
         updateClockAndGreeting();
         restartTypewriter();
-        if (typeof window.__syncAdventureScenePill === 'function') {
-          window.__syncAdventureScenePill();
-        }
+        if (typeof window.refreshAdventureLanguage === 'function') window.refreshAdventureLanguage();
 
         if (announce) showToast(dict.toastLang);
       }
@@ -5318,718 +5308,684 @@
         spawnParticles(rect.left + 40, rect.top + 25, [moods[state.moodIdx].icon, '✨'], 7);
       });
 
+      /* -------------------------------------------------------
+         15. 2.5D DORAEMON GANG ADVENTURE MINI-GAME ENGINE (60fps GPU)
+      -------------------------------------------------------- */
       const nobitaCard = document.getElementById('nobita-card');
-      const nobitaFlightSky = document.getElementById('nobita-flight-sky');
-      const sceneryBackdrop = document.getElementById('nobita-scenery-backdrop');
-      const nobitaScenePill = document.getElementById('nobita-scene-pill');
-      const nobitaSceneBtn = document.getElementById('nobita-scene-btn');
-      const nobitaMover = document.getElementById('nobita-mover');
-      const nobitaFlipWrap = document.getElementById('nobita-flip-wrap');
-      const nobitaSpeechBubble = document.getElementById('nobita-speech-bubble');
+      const adventureStage = document.getElementById('adventure-stage');
+      const parallaxSkyTrack = document.getElementById('parallax-sky-track');
+      const parallaxMidTrack = document.getElementById('parallax-mid-track');
+      const parallaxGroundTrack = document.getElementById('parallax-ground-track');
       const nobitaFxLayer = document.getElementById('nobita-fx-layer');
-      const nobitaSvg = document.getElementById('nobita-svg');
-      const nobitaGif = document.getElementById('nobita-gif-img');
-      const doraemonActor = document.getElementById('doraemon-actor');
-      const doraemonFlipWrap = document.getElementById('doraemon-flip-wrap');
-      const doraemonPocketPaw = document.getElementById('doraemon-pocket-paw');
-      const doraemonWavePaw = document.getElementById('doraemon-wave-paw');
-      const doraemonPocketGlow = document.getElementById('doraemon-pocket-glow');
-      const broomDuoActor = document.getElementById('broom-duo-actor');
-      const friendsGroundTrio = document.getElementById('friends-ground-trio');
+
+      const actorXeko = document.getElementById('actor-xeko');
+      const actorChaien = document.getElementById('actor-chaien');
+      const actorShizuka = document.getElementById('actor-shizuka');
+      const actorNobita = document.getElementById('actor-nobita');
+      const actorDoraemon = document.getElementById('actor-doraemon');
+      const adventureBroom = document.getElementById('adventure-broom');
+      const adventureMonster = document.getElementById('adventure-monster');
+
+      const adventureStatePill = document.getElementById('adventure-state-pill');
+      const biomeTagBadge = document.getElementById('biome-tag-badge');
+      const biomeSwitchBtn = document.getElementById('biome-switch-btn');
+      const broomQuickBtn = document.getElementById('broom-quick-btn');
       const nobitaZoomBtn = document.getElementById('nobita-zoom-btn');
+      const nobitaTapBadge = document.getElementById('nobita-tap-badge');
+      const nobitaTapCount = document.getElementById('nobita-tap-count');
+      const nobitaCaption = document.getElementById('nobita-caption');
+      const adventureHintRight = document.getElementById('adventure-hint-right');
+
+      const nobitaGif = document.getElementById('nobita-gif-img');
       const nobitaModal = document.getElementById('nobita-modal');
       const nobitaModalStatic = document.getElementById('nobita-modal-static');
       const nobitaModalGif = document.getElementById('nobita-modal-gif');
-      const nobitaModalSvgWrap = document.getElementById('nobita-modal-svg-wrap');
       const nobitaModalToggleBtn = document.getElementById('nobita-modal-toggle-btn');
       const nobitaModalToggleLabel = document.getElementById('nobita-modal-toggle-label');
       const nobitaModalStage = document.getElementById('nobita-modal-stage');
-      const nobitaEyesNormal = document.getElementById('nobita-eyes-normal');
-      const nobitaEyesHappy = document.getElementById('nobita-eyes-happy');
-      const nobitaMouth = document.getElementById('nobita-mouth');
-      const nobitaCaption = document.getElementById('nobita-caption');
-      const nobitaTapBadge = document.getElementById('nobita-tap-badge');
-      const nobitaTapCount = document.getElementById('nobita-tap-count');
-      let nobitaAnimatedMode = false;
-      let isGadgetSequenceActive = false;
 
-      const TRAVEL_SCENES = [
+      let nobitaAnimatedMode = false;
+
+      const BIOMES = [
         {
           id: 'town',
-          pillVi: '🏘️ Khu phố',
-          pillEn: '🏘️ Town',
-          nameVi: 'Khu phố Nhật Bản (3 ống cống)',
-          nameEn: 'Japanese Neighborhood'
+          badgeVi: '🏙️ Khu phố',
+          badgeEn: '🏙️ City Town',
+          nameVi: 'Khu phố',
+          nameEn: 'City Town',
+          skySpeed: 14,
+          midSpeed: 36,
+          groundSpeed: 68
         },
         {
-          id: 'meadow',
-          pillVi: '🌿 Đồng bằng',
-          pillEn: '🌿 Meadow',
-          nameVi: 'Đồng bằng xanh mướt',
-          nameEn: 'Lush Green Meadow'
+          id: 'hills',
+          badgeVi: '⛰️ Đồi núi',
+          badgeEn: '⛰️ Green Hills',
+          nameVi: 'Đồi núi',
+          nameEn: 'Green Hills',
+          skySpeed: 16,
+          midSpeed: 40,
+          groundSpeed: 74
         },
         {
-          id: 'coast',
-          pillVi: '🌌 Đêm sao',
-          pillEn: '🌌 Starry Coast',
-          nameVi: 'Chuyến đi đêm sao • Bờ biển',
-          nameEn: 'Starry Night Coast'
+          id: 'beach',
+          badgeVi: '🏖️ Biển',
+          badgeEn: '🏖️ Sunny Beach',
+          nameVi: 'Biển',
+          nameEn: 'Sunny Beach',
+          skySpeed: 15,
+          midSpeed: 38,
+          groundSpeed: 70
+        },
+        {
+          id: 'underwater',
+          badgeVi: '🐠 Dưới biển',
+          badgeEn: '🐠 Underwater',
+          nameVi: 'Dưới biển',
+          nameEn: 'Underwater',
+          skySpeed: 12,
+          midSpeed: 32,
+          groundSpeed: 60
         }
       ];
 
-      function syncScenePillText() {
-        const sc = TRAVEL_SCENES[state.sceneIdx % TRAVEL_SCENES.length];
-        if (nobitaScenePill) {
-          nobitaScenePill.textContent = state.lang === 'vi' ? sc.pillVi : sc.pillEn;
-        }
-      }
-      window.__syncAdventureScenePill = syncScenePillText;
+      // 4-Stage State Machine: 0 Walking -> 1 Take-Copter Flight -> 2 Monster Air Cannon -> 3 Turbo Broom
+      let currentAction = 0;
+      let currentBiomeIdx = 0;
+      let isActionLocked = false;
+      let activeTimers = [];
 
-      function switchTravelScene(nextIdx, updateStatus = false) {
-        state.sceneIdx = ((nextIdx % TRAVEL_SCENES.length) + TRAVEL_SCENES.length) % TRAVEL_SCENES.length;
-        const sc = TRAVEL_SCENES[state.sceneIdx];
-        if (sceneryBackdrop) sceneryBackdrop.dataset.scene = sc.id;
-        TRAVEL_SCENES.forEach((item, i) => {
-          const panel = document.getElementById(`scene-panel-${item.id}`);
-          if (panel) panel.classList.toggle('scene-active', i === state.sceneIdx);
-        });
-        syncScenePillText();
-        if (updateStatus && nobitaCaption) {
-          nobitaCaption.textContent = state.lang === 'vi'
-            ? `Đang du ngoạn: ${sc.nameVi} — Cả nhóm cùng tiến bước! 🗺️`
-            : `Exploring: ${sc.nameEn} — The whole gang is marching! 🗺️`;
-        }
-        return sc;
-      }
-      switchTravelScene(0, false);
-
-      // Prioritize Broom Ride frequently, alternating with Anywhere Door travel & Pocket Gadgets
-      const ADVENTURE_SHOWS = [
-        {
-          id: 'broom',
-          orb: '🧹',
-          bubbleVi: 'Vút bay thôi Doraemon! 🧹⚡',
-          bubbleEn: 'Zooming on our broom! 🧹⚡',
-          vi: 'Đang dùng: Chổi bay siêu tốc — Nobita & Doraemon ôm nhau vút bay! 🧹💥',
-          en: 'Active: Turbo Broomstick — Nobita & Doraemon soaring across the sky! 🧹💥'
-        },
-        {
-          id: 'anywhere-door',
-          orb: '🚪',
-          bubbleVi: 'Đi du lịch nào các cậu!',
-          bubbleEn: 'Let’s travel!',
-          vi: 'Đang dùng: Cánh cửa thần kỳ — Chuyển cảnh du lịch cả nhóm! 🚪✨',
-          en: 'Active: Anywhere Door — Warping the gang to a new scene! 🚪✨'
-        },
-        {
-          id: 'broom',
-          orb: '🧹',
-          bubbleVi: 'Bám chắc nhé Doraemon!! 🧹✨',
-          bubbleEn: 'Hold on tight Doraemon!! 🧹✨',
-          vi: 'Đang dùng: Chổi bay thần tốc — Lướt gió vượt mây cùng luồng sao! 🧹⚡',
-          en: 'Active: Magic Broom — Riding wind streaks & speed stars! 🧹⚡'
-        },
-        {
-          id: 'air-cannon',
-          orb: '💨',
-          bubbleVi: 'Đại bác không khí!',
-          bubbleEn: 'Air Cannon!',
-          vi: 'Đang dùng: Đại bác không khí — Bắn 3 vòng sóng xung kích xanh dương! 💥',
-          en: 'Active: Air Cannon — Firing 3 blue shockwave rings! 💥'
-        },
-        {
-          id: 'small-light',
-          orb: '🔦',
-          bubbleVi: 'Đèn pin thu nhỏ!',
-          bubbleEn: 'Small Light!',
-          vi: 'Đang dùng: Đèn pin thu nhỏ — Chiếu luồng sáng vàng & mưa hạt sao! 💥',
-          en: 'Active: Small Light — Golden cone beam & star rain! 💥'
-        }
+      const squadActors = [
+        { key: 'xeko', el: actorXeko, bobEl: actorXeko ? actorXeko.querySelector('.adv-char-bob') : null, desktopX: 16, depthY: 0, phase: 0.2, liftY: 0 },
+        { key: 'chaien', el: actorChaien, bobEl: actorChaien ? actorChaien.querySelector('.adv-char-bob') : null, desktopX: 70, depthY: -2, phase: 1.4, liftY: 0 },
+        { key: 'shizuka', el: actorShizuka, bobEl: actorShizuka ? actorShizuka.querySelector('.adv-char-bob') : null, desktopX: 126, depthY: 2, phase: 2.3, liftY: 0 },
+        { key: 'nobita', el: actorNobita, bobEl: actorNobita ? actorNobita.querySelector('.adv-char-bob') : null, desktopX: 178, depthY: 0, phase: 3.1, liftY: 0 },
+        { key: 'doraemon', el: actorDoraemon, bobEl: actorDoraemon ? actorDoraemon.querySelector('.adv-char-bob') : null, desktopX: 234, depthY: -1, phase: 4.0, liftY: 0 }
       ];
 
-      // 60fps Multi-Character Adventure Loop (Sky Duo: Nobita+Doraemon + Ground Walking Trio)
-      const stageAnim = {
-        x: 90,
-        doraX: 20,
-        facing: 1,
-        groundX: 28,
-        groundDir: 1,
-        hovered: false,
-        hoverTouchTimer: null,
-        speedFactor: 1,
-        pauseUntil: 0,
-        jumpY: 0,
-        jumpVel: 0,
-        recoilOffset: 0,
-        leanDeg: 8,
-        bubbleTimer: null,
-        lastTrailTime: 0,
-        lastWaveTime: performance.now(),
-        rafId: 0,
+      const parallaxState = {
+        skyX: 0,
+        midX: 0,
+        groundX: 0,
+        speedScale: 1,
+        doraLungeX: 0,
         lastTime: performance.now(),
-        startTime: performance.now()
+        startTime: performance.now(),
+        lastTrailAt: 0,
+        lastStarAt: 0,
+        lastBroomSparkAt: 0,
+        rafId: 0
       };
 
-      function getStageDims() {
-        const w = (nobitaMover && nobitaMover.offsetWidth) || (window.innerWidth >= 640 ? 104 : 80);
-        const h = (nobitaMover && nobitaMover.offsetHeight) || (window.innerWidth >= 640 ? 114 : 88);
-        const doraW = (doraemonActor && doraemonActor.offsetWidth) || (window.innerWidth >= 640 ? 100 : 76);
-        const doraH = (doraemonActor && doraemonActor.offsetHeight) || (window.innerWidth >= 640 ? 110 : 84);
-        const skyH = (nobitaFlightSky && nobitaFlightSky.clientHeight) || (window.innerWidth >= 640 ? 216 : 188);
-        const baseY = Math.max(4, Math.round(skyH * 0.06));
-        return { w, h, doraW, doraH, skyH, baseY };
+      const broomState = {
+        active: false,
+        startTime: 0,
+        duration: 3550
+      };
+
+      let collectibleStars = [];
+
+      function scheduleGameTimeout(fn, delay) {
+        const id = setTimeout(fn, delay);
+        activeTimers.push(id);
+        return id;
       }
 
-      function spawnStageDot(x, y, vx, vy, color, radiusClass = 'nobita-trail-spark') {
-        if (!nobitaFxLayer || nobitaFxLayer.childElementCount > 36) return;
+      function clearAllGameTimers() {
+        while (activeTimers.length) {
+          clearTimeout(activeTimers.pop());
+        }
+      }
+
+      function clearCollectibleStars() {
+        collectibleStars.forEach((s) => s.el && s.el.remove());
+        collectibleStars = [];
+      }
+
+      function setActorCopterActive(active) {
+        squadActors.forEach((a) => {
+          if (!a.el) return;
+          const copter = a.el.querySelector('.head-takecopter');
+          if (copter) copter.classList.toggle('active', active);
+        });
+      }
+
+      function setSpeechMini(actorObj, text, duration = 1200) {
+        if (!actorObj || !actorObj.el) return;
+        const badge = actorObj.el.querySelector('.char-speech-mini');
+        if (!badge) return;
+        badge.textContent = text;
+        badge.classList.add('show');
+        scheduleGameTimeout(() => badge.classList.remove('show'), duration);
+      }
+
+      function setWaveMode(active) {
+        ['xeko', 'chaien', 'shizuka'].forEach((key) => {
+          const obj = squadActors.find((a) => a.key === key);
+          if (obj && obj.bobEl) obj.bobEl.classList.toggle('is-waving', active);
+        });
+      }
+
+      function getActorXs(stageW) {
+        const scale = Math.min(1, Math.max(0.56, stageW / 460));
+        return squadActors.map((a) => Math.round(10 + (a.desktopX - 10) * scale));
+      }
+
+      function incrementStarCounter(amount = 1) {
+        state.nobitaTaps += amount;
+        if (nobitaTapCount) nobitaTapCount.textContent = String(state.nobitaTaps);
+        if (nobitaTapBadge) {
+          const plus = document.createElement('span');
+          plus.className = 'float-plus-one';
+          plus.textContent = `+${amount} ★`;
+          nobitaTapBadge.appendChild(plus);
+          setTimeout(() => plus.remove(), 800);
+        }
+      }
+
+      function spawnSparkBurst(cx, cy, symbols = ['✨', '⭐', '💫'], count = 8) {
+        if (!nobitaFxLayer || prefersReducedMotion.matches) return;
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'gadget-gold-star';
+          sp.textContent = symbols[i % symbols.length];
+          sp.style.left = `${cx.toFixed(1)}px`;
+          sp.style.top = `${cy.toFixed(1)}px`;
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 28 + Math.random() * 44;
+          sp.style.setProperty('--sx', `${(Math.cos(ang) * dist).toFixed(1)}px`);
+          sp.style.setProperty('--sy', `${(Math.sin(ang) * dist - 14).toFixed(1)}px`);
+          nobitaFxLayer.appendChild(sp);
+          setTimeout(() => sp.remove(), 840);
+        }
+      }
+
+      function spawnWindTrailSpark(x, y, vx = -22) {
+        if (!nobitaFxLayer || nobitaFxLayer.childElementCount > 30) return;
         const dot = document.createElement('span');
-        dot.className = radiusClass;
+        dot.className = 'nobita-trail-spark';
+        const palette = ['#7dd3fc', '#fde047', '#f472b6', '#ffffff'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
         dot.style.left = `${x.toFixed(1)}px`;
         dot.style.top = `${y.toFixed(1)}px`;
         dot.style.backgroundColor = color;
         dot.style.boxShadow = `0 0 8px ${color}`;
-        dot.style.setProperty('--tx', `${vx.toFixed(1)}px`);
-        dot.style.setProperty('--ty', `${vy.toFixed(1)}px`);
+        dot.style.setProperty('--tx', `${(vx - Math.random() * 14).toFixed(1)}px`);
+        dot.style.setProperty('--ty', `${((Math.random() - 0.5) * 14).toFixed(1)}px`);
         nobitaFxLayer.appendChild(dot);
-        setTimeout(() => dot.remove(), 520);
+        setTimeout(() => dot.remove(), 530);
       }
 
-      function updateAdventureStage(now) {
-        stageAnim.rafId = 0;
-        if (!nobitaMover || !nobitaFlipWrap) return;
+      function tossTakeCoptersFromDoraemon(stageW) {
+        if (!nobitaFxLayer) return;
+        const xs = getActorXs(stageW);
+        const originX = xs[4] + 28;
+        const stageH = (adventureStage && adventureStage.clientHeight) || 210;
+        const originY = stageH - 52;
 
-        const arenaW = (nobitaFlightSky && nobitaFlightSky.clientWidth) || 320;
-        const { w: nobitaW, h: nobitaH, doraW, doraH, baseY } = getStageDims();
-        const minX = 10;
-        const maxX = Math.max(minX + 16, arenaW - nobitaW - 10);
+        xs.forEach((tx, idx) => {
+          const orb = document.createElement('span');
+          orb.className = 'copter-toss-orb';
+          orb.textContent = '🚁';
+          orb.style.left = `${originX}px`;
+          orb.style.top = `${originY}px`;
+          nobitaFxLayer.appendChild(orb);
 
-        if (prefersReducedMotion.matches) {
-          nobitaMover.style.transform = `translate3d(${Math.round(arenaW * 0.54 - nobitaW * 0.5)}px, ${baseY}px, 0)`;
-          nobitaFlipWrap.style.transform = 'scaleX(1) rotate(0deg)';
-          if (doraemonActor) doraemonActor.style.transform = `translate3d(${Math.round(arenaW * 0.34 - doraW * 0.5)}px, ${baseY + 4}px, 0)`;
-          if (friendsGroundTrio) friendsGroundTrio.style.transform = `translate3d(${Math.round(arenaW * 0.5 - 75)}px, 0, 0)`;
-          return;
+          const targetX = tx + 24;
+          const targetY = stageH - 118;
+          const startT = performance.now();
+          const dur = 360 + idx * 45;
+
+          function stepToss(now) {
+            const p = Math.min(1, (now - startT) / dur);
+            const x = originX + (targetX - originX) * p;
+            const y = originY + (targetY - originY) * p - Math.sin(p * Math.PI) * 34;
+            orb.style.left = `${x.toFixed(1)}px`;
+            orb.style.top = `${y.toFixed(1)}px`;
+            orb.style.transform = `scale(${(0.75 + Math.sin(p * Math.PI) * 0.45).toFixed(2)}) rotate(${Math.round(p * 360)}deg)`;
+            if (p < 1) requestAnimationFrame(stepToss);
+            else orb.remove();
+          }
+          requestAnimationFrame(stepToss);
+        });
+      }
+
+      function applyBiome(idx, announceBurst = false) {
+        currentBiomeIdx = ((idx % BIOMES.length) + BIOMES.length) % BIOMES.length;
+        const biome = BIOMES[currentBiomeIdx];
+        if (adventureStage) adventureStage.dataset.biome = biome.id;
+        if (biomeTagBadge) {
+          biomeTagBadge.textContent = state.lang === 'vi' ? biome.badgeVi : biome.badgeEn;
+        }
+        if (announceBurst && adventureStage) {
+          const w = adventureStage.clientWidth || 320;
+          const h = adventureStage.clientHeight || 200;
+          spawnSparkBurst(w * 0.5, h * 0.45, ['🗺️', '✨', '🌟'], 8);
+        }
+        refreshAdventureUI();
+      }
+
+      function refreshAdventureUI() {
+        const biome = BIOMES[currentBiomeIdx];
+        const isVi = state.lang === 'vi';
+        const bName = isVi ? biome.nameVi : biome.nameEn;
+
+        if (biomeTagBadge) {
+          biomeTagBadge.textContent = isVi ? biome.badgeVi : biome.badgeEn;
+        }
+        if (adventureHintRight) {
+          adventureHintRight.textContent = isVi ? 'Chạm sân khấu để đổi hoạt cảnh ✨' : 'Tap stage to switch action ✨';
         }
 
-        const dt = Math.min(0.04, Math.max(0.001, (now - stageAnim.lastTime) / 1000));
-        stageAnim.lastTime = now;
+        if (currentAction === 0) {
+          if (adventureStatePill) adventureStatePill.textContent = isVi ? '🚶 Đi bộ' : '🚶 Walking';
+          if (nobitaCaption) {
+            nobitaCaption.textContent = isVi
+              ? `Nhóm bạn đang đi bộ dã ngoại qua ${bName}... Bấm để Doraemon phát bảo bối! 🎒`
+              : `The gang is walking through ${bName}... Tap for Doraemon's gadgets! 🎒`;
+          }
+        } else if (currentAction === 1) {
+          if (adventureStatePill) adventureStatePill.textContent = isVi ? '🛸 Chong chóng tre' : '🛸 Take-copter';
+          if (nobitaCaption) {
+            nobitaCaption.textContent = isVi
+              ? '🛸 Doraemon phát Chong chóng tre! Cả nhóm đang bay lượn vượt địa hình! ✨'
+              : '🛸 Doraemon shares Take-copters! Everyone is flying across the sky! ✨';
+          }
+        } else if (currentAction === 2) {
+          if (adventureStatePill) adventureStatePill.textContent = isVi ? '👾 Đại bác không khí' : '👾 Air Cannon';
+          if (nobitaCaption) {
+            nobitaCaption.textContent = isVi
+              ? '👾 Quái vật xuất hiện! Doraemon dùng Đại bác không khí tiêu diệt quái vật! 💥 (+1★)'
+              : '👾 Monster appeared! Doraemon blasts it with the Air Cannon! 💥 (+1★)';
+          }
+        } else if (currentAction === 3) {
+          if (adventureStatePill) adventureStatePill.textContent = isVi ? '🧹 Chổi thần tốc' : '🧹 Turbo Broom';
+          if (nobitaCaption) {
+            nobitaCaption.textContent = isVi
+              ? '🧹 Nobita và Doraemon cưỡi chổi thần tốc xuyên qua bầu trời đêm! 🌟'
+              : '🧹 Nobita and Doraemon ride a turbo broom across the night sky! 🌟';
+          }
+        }
+      }
 
-        const targetSpeed = now < stageAnim.pauseUntil ? 0 : (stageAnim.hovered ? 0.36 : 1.0);
-        stageAnim.speedFactor += (targetSpeed - stageAnim.speedFactor) * 0.14;
+      window.refreshAdventureLanguage = function refreshAdventureLanguage() {
+        refreshAdventureUI();
+      };
 
-        // 1. Nobita & Companion Doraemon Sky Patrol
-        const cruiseSpeed = arenaW < 450 ? 58 : 88;
-        stageAnim.x += stageAnim.facing * cruiseSpeed * stageAnim.speedFactor * dt;
+      function clearSquadActionClasses() {
+        squadActors.forEach((a) => {
+          if (a.bobEl) a.bobEl.classList.remove('is-waving', 'is-punching');
+        });
+      }
 
-        if (stageAnim.x >= maxX) {
-          stageAnim.x = maxX;
-          stageAnim.facing = -1;
-        } else if (stageAnim.x <= minX) {
-          stageAnim.x = minX;
-          stageAnim.facing = 1;
+      function enterWalkingState(advanceBiome = false) {
+        clearAllGameTimers();
+        clearCollectibleStars();
+        broomState.active = false;
+        if (adventureBroom) adventureBroom.style.opacity = '0';
+        if (adventureMonster) {
+          adventureMonster.classList.remove('monster-active', 'monster-hit');
+          adventureMonster.style.opacity = '0';
+        }
+        if (actorDoraemon) actorDoraemon.style.opacity = '1';
+        if (actorNobita) actorNobita.style.opacity = '1';
+        setActorCopterActive(false);
+        clearSquadActionClasses();
+        parallaxState.doraLungeX = 0;
+
+        currentAction = 0;
+        isActionLocked = false;
+        if (advanceBiome) {
+          applyBiome(currentBiomeIdx + 1, false);
+        } else {
+          refreshAdventureUI();
+        }
+      }
+
+      function enterTakeCopterState() {
+        clearAllGameTimers();
+        broomState.active = false;
+        if (adventureBroom) adventureBroom.style.opacity = '0';
+        if (adventureMonster) {
+          adventureMonster.classList.remove('monster-active', 'monster-hit');
+          adventureMonster.style.opacity = '0';
+        }
+        if (actorDoraemon) actorDoraemon.style.opacity = '1';
+        if (actorNobita) actorNobita.style.opacity = '1';
+        setWaveMode(false);
+
+        currentAction = 1;
+        isActionLocked = true;
+        refreshAdventureUI();
+
+        const stageW = (adventureStage && adventureStage.clientWidth) || 340;
+        const doraX = getActorXs(stageW)[4] + 24;
+        const stageH = (adventureStage && adventureStage.clientHeight) || 210;
+
+        // Doraemon pocket burst -> toss 5 Take-copters
+        spawnSparkBurst(doraX, stageH - 54, ['✨', '💛', '🚁', '⭐'], 10);
+        setSpeechMini(squadActors[4], '🚁 Cho hết nè!', 1100);
+        tossTakeCoptersFromDoraemon(stageW);
+        playNobitaChime();
+
+        scheduleGameTimeout(() => {
+          setActorCopterActive(true);
+          isActionLocked = false;
+        }, 380);
+      }
+
+      function enterMonsterBattleState() {
+        clearAllGameTimers();
+        clearCollectibleStars();
+        broomState.active = false;
+        if (adventureBroom) adventureBroom.style.opacity = '0';
+        if (actorDoraemon) actorDoraemon.style.opacity = '1';
+        if (actorNobita) actorNobita.style.opacity = '1';
+        setActorCopterActive(false);
+        setWaveMode(false);
+
+        currentAction = 2;
+        isActionLocked = true;
+        refreshAdventureUI();
+
+        const stageW = (adventureStage && adventureStage.clientWidth) || 340;
+        const stageH = (adventureStage && adventureStage.clientHeight) || 210;
+        const xs = getActorXs(stageW);
+        const doraOriginX = xs[4] + 46;
+        const doraOriginY = stageH - 54;
+        const monsterX = stageW - (stageW >= 640 ? 62 : 44);
+        const monsterY = stageH - 56;
+        const blastReach = Math.max(95, monsterX - doraOriginX);
+
+        // Monster pops in + Chaien/Nobita guard reactions
+        if (adventureMonster) {
+          adventureMonster.classList.remove('monster-hit', 'monster-active');
+          void adventureMonster.offsetWidth;
+          adventureMonster.style.opacity = '1';
+          adventureMonster.classList.add('monster-active');
+        }
+        const chaienObj = squadActors.find((a) => a.key === 'chaien');
+        const nobitaObj = squadActors.find((a) => a.key === 'nobita');
+        const doraObj = squadActors.find((a) => a.key === 'doraemon');
+
+        if (chaienObj && chaienObj.bobEl) {
+          chaienObj.bobEl.classList.remove('is-punching');
+          void chaienObj.bobEl.offsetWidth;
+          chaienObj.bobEl.classList.add('is-punching');
+        }
+        setSpeechMini(chaienObj, '👊 Xông lên!', 1200);
+        setSpeechMini(nobitaObj, '❗ Cẩn thận!', 1100);
+        setSpeechMini(doraObj, '💨 Đại bác!', 1300);
+
+        // Step 1 (~420ms): Doraemon steps forward and shoots 3 neon cyan Air Cannon rings
+        scheduleGameTimeout(() => {
+          parallaxState.doraLungeX = 12;
+          if (nobitaFxLayer) {
+            [0, 125, 250].forEach((delay) => {
+              scheduleGameTimeout(() => {
+                const ring = document.createElement('span');
+                ring.className = 'gadget-air-ring';
+                ring.style.left = `${doraOriginX.toFixed(1)}px`;
+                ring.style.top = `${doraOriginY.toFixed(1)}px`;
+                ring.style.setProperty('--dir', '1');
+                ring.style.setProperty('--reach', `${blastReach.toFixed(1)}px`);
+                nobitaFxLayer.appendChild(ring);
+                setTimeout(() => ring.remove(), 600);
+              }, delay);
+            });
+          }
+          playNobitaChime();
+        }, 420);
+
+        // Step 2 (~860ms): BANG! impact, screen shake, monster explodes into stars, +1 star!
+        scheduleGameTimeout(() => {
+          parallaxState.doraLungeX = -7;
+          if (adventureStage) {
+            adventureStage.classList.remove('banner-screen-shake');
+            void adventureStage.offsetWidth;
+            adventureStage.classList.add('banner-screen-shake');
+          }
+          if (adventureMonster) {
+            adventureMonster.classList.remove('monster-active');
+            adventureMonster.classList.add('monster-hit');
+          }
+          if (nobitaFxLayer) {
+            const bang = document.createElement('span');
+            bang.className = 'bang-comic-pop';
+            bang.textContent = '💥 BANG!';
+            bang.style.left = `${monsterX.toFixed(1)}px`;
+            bang.style.top = `${(monsterY - 18).toFixed(1)}px`;
+            nobitaFxLayer.appendChild(bang);
+            setTimeout(() => bang.remove(), 780);
+          }
+          spawnSparkBurst(monsterX, monsterY, ['⭐', '✨', '🌟', '💫'], 12);
+          incrementStarCounter(1);
+        }, 860);
+
+        // Step 3 (~1380ms): Unlock next interaction cleanly
+        scheduleGameTimeout(() => {
+          parallaxState.doraLungeX = 0;
+          if (chaienObj && chaienObj.bobEl) chaienObj.bobEl.classList.remove('is-punching');
+          isActionLocked = false;
+        }, 1380);
+      }
+
+      function enterBroomTurboState() {
+        clearAllGameTimers();
+        clearCollectibleStars();
+        clearSquadActionClasses();
+        if (adventureMonster) {
+          adventureMonster.classList.remove('monster-active', 'monster-hit');
+          adventureMonster.style.opacity = '0';
+        }
+        setActorCopterActive(false);
+        parallaxState.doraLungeX = 0;
+
+        currentAction = 3;
+        isActionLocked = true;
+        refreshAdventureUI();
+
+        // Hide solo Nobita & Doraemon while riding broom.png together; remaining friends cheer & wave below!
+        if (actorDoraemon) actorDoraemon.style.opacity = '0';
+        if (actorNobita) actorNobita.style.opacity = '0';
+        setWaveMode(true);
+        setSpeechMini(squadActors[0], '👋 Bay cao nhé!', 1800);
+        setSpeechMini(squadActors[2], '💖 Cố lên!', 1800);
+
+        broomState.active = true;
+        broomState.startTime = performance.now();
+        if (adventureBroom) adventureBroom.style.opacity = '1';
+        playNobitaChime();
+
+        // Briefly prevent accidental instant skip, then allow click anytime; auto-return to State 0 at 3.55s
+        scheduleGameTimeout(() => {
+          isActionLocked = false;
+        }, 500);
+
+        scheduleGameTimeout(() => {
+          if (currentAction === 3) {
+            enterWalkingState(true); // Auto-cycle to next biome after completing a lap!
+          }
+        }, broomState.duration);
+      }
+
+      function advanceAdventureState(e) {
+        if (e && e.target && e.target.closest('#biome-switch-btn, #broom-quick-btn, #nobita-zoom-btn')) return;
+        if (isActionLocked) return;
+
+        if (currentAction === 0) enterTakeCopterState();
+        else if (currentAction === 1) enterMonsterBattleState();
+        else if (currentAction === 2) enterBroomTurboState();
+        else enterWalkingState(true);
+      }
+
+      function updateAdventureFrame(now) {
+        parallaxState.rafId = 0;
+        if (!adventureStage) return;
+
+        const dt = Math.min(0.04, Math.max(0.001, (now - parallaxState.lastTime) / 1000));
+        parallaxState.lastTime = now;
+        const elapsed = (now - parallaxState.startTime) * 0.001;
+        const stageW = adventureStage.clientWidth || 320;
+        const stageH = adventureStage.clientHeight || 200;
+        const biome = BIOMES[currentBiomeIdx];
+
+        // Smooth speed modulation per state (0: walk 1x, 1: fly 1.55x, 2: combat pause 0x, 3: broom turbo 2.3x)
+        const targetWorldScale = currentAction === 2 ? 0 : (currentAction === 3 ? 2.35 : (currentAction === 1 ? 1.55 : 1.0));
+        parallaxState.speedScale += (targetWorldScale - parallaxState.speedScale) * 0.1;
+
+        if (!prefersReducedMotion.matches) {
+          const tileW = (parallaxGroundTrack && parallaxGroundTrack.offsetWidth * 0.5) || stageW;
+          parallaxState.skyX = (parallaxState.skyX + biome.skySpeed * parallaxState.speedScale * dt) % tileW;
+          parallaxState.midX = (parallaxState.midX + biome.midSpeed * parallaxState.speedScale * dt) % tileW;
+          parallaxState.groundX = (parallaxState.groundX + biome.groundSpeed * parallaxState.speedScale * dt) % tileW;
+
+          if (parallaxSkyTrack) parallaxSkyTrack.style.transform = `translate3d(-${parallaxState.skyX.toFixed(2)}px, 0, 0)`;
+          if (parallaxMidTrack) parallaxMidTrack.style.transform = `translate3d(-${parallaxState.midX.toFixed(2)}px, 0, 0)`;
+          if (parallaxGroundTrack) parallaxGroundTrack.style.transform = `translate3d(-${parallaxState.groundX.toFixed(2)}px, 0, 0)`;
         }
 
-        if (stageAnim.jumpY !== 0 || stageAnim.jumpVel !== 0) {
-          stageAnim.jumpVel += 640 * dt;
-          stageAnim.jumpY += stageAnim.jumpVel * dt;
-          if (stageAnim.jumpY >= 0) {
-            stageAnim.jumpY = 0;
-            stageAnim.jumpVel = 0;
+        // Update 5 Squad Actors
+        const xs = getActorXs(stageW);
+        const flyAltitude = stageW >= 640 ? -52 : -42;
+
+        squadActors.forEach((actor, idx) => {
+          if (!actor.el) return;
+          const targetLift = currentAction === 1 ? flyAltitude : 0;
+          actor.liftY += (targetLift - actor.liftY) * 0.12;
+
+          let bobY = 0;
+          let tiltDeg = 0;
+          if (!prefersReducedMotion.matches) {
+            if (currentAction === 1) {
+              bobY = Math.sin(elapsed * 2.9 + actor.phase) * 9;
+              tiltDeg = 6;
+            } else if (currentAction === 0) {
+              bobY = -Math.abs(Math.sin(elapsed * 7.2 + actor.phase)) * 5.5;
+              tiltDeg = Math.sin(elapsed * 7.2 + actor.phase) * 3.2;
+            }
+          }
+
+          const extraX = actor.key === 'doraemon' ? parallaxState.doraLungeX : 0;
+          actor.el.style.transform = `translate3d(${(xs[idx] + extraX).toFixed(1)}px, ${(actor.liftY + actor.depthY + bobY).toFixed(1)}px, 0)`;
+          if (actor.bobEl && !actor.bobEl.classList.contains('is-waving') && !actor.bobEl.classList.contains('is-punching')) {
+            actor.bobEl.style.transform = `rotate(${tiltDeg.toFixed(1)}deg)`;
+          }
+        });
+
+        // State 1 FX: Flying wind sparks + Collectible Stars along sky flight!
+        if (currentAction === 1 && !prefersReducedMotion.matches) {
+          if (now - parallaxState.lastTrailAt > 95) {
+            parallaxState.lastTrailAt = now;
+            const doraY = stageH - (stageW >= 640 ? 96 : 80);
+            spawnWindTrailSpark(xs[0] + 4, doraY + (Math.random() - 0.5) * 26, -28);
+            spawnWindTrailSpark(xs[4] + 10, doraY + (Math.random() - 0.5) * 22, -28);
+          }
+
+          if (now - parallaxState.lastStarAt > 920 && collectibleStars.length < 3 && nobitaFxLayer) {
+            parallaxState.lastStarAt = now;
+            const starEl = document.createElement('span');
+            starEl.className = 'collect-star-pickup';
+            starEl.textContent = '⭐';
+            const sx = stageW + 14;
+            const sy = Math.max(26, Math.min(stageH - 88, 34 + Math.random() * (stageH * 0.34)));
+            starEl.style.left = `${sx}px`;
+            starEl.style.top = `${sy}px`;
+            nobitaFxLayer.appendChild(starEl);
+            collectibleStars.push({ el: starEl, x: sx, y: sy, collected: false });
           }
         }
 
-        stageAnim.recoilOffset *= Math.pow(0.001, dt);
-        if (Math.abs(stageAnim.recoilOffset) < 0.08) stageAnim.recoilOffset = 0;
+        // Move & collect sky stars smoothly
+        if (collectibleStars.length > 0) {
+          const heroCollectX = xs[4] + 34;
+          for (let i = collectibleStars.length - 1; i >= 0; i--) {
+            const st = collectibleStars[i];
+            st.x -= (stageW >= 640 ? 155 : 115) * dt;
+            const bobStarY = st.y + Math.sin(elapsed * 5 + i) * 5;
+            st.el.style.left = `${st.x.toFixed(1)}px`;
+            st.el.style.top = `${bobStarY.toFixed(1)}px`;
+            st.el.style.transform = `translate3d(-50%, -50%, 0) rotate(${Math.round(elapsed * 140)}deg)`;
 
-        const elapsed = now - stageAnim.startTime;
-        const sineY = Math.sin(elapsed * 0.0032) * 7;
-        const doraSineY = Math.sin(elapsed * 0.0032 - 0.85) * 6.5;
-        const targetLean = now < stageAnim.pauseUntil ? 0 : (stageAnim.recoilOffset !== 0 ? -4 : 8);
-        stageAnim.leanDeg += (targetLean - stageAnim.leanDeg) * 0.14;
-
-        nobitaMover.style.transform = `translate3d(${(stageAnim.x + stageAnim.recoilOffset).toFixed(1)}px, ${(baseY + sineY + stageAnim.jumpY).toFixed(1)}px, 0)`;
-        nobitaFlipWrap.style.transform = `scaleX(${stageAnim.facing}) rotate(${stageAnim.leanDeg.toFixed(1)}deg)`;
-
-        // Companion Doraemon smoothly trailing right beside Nobita
-        if (doraemonActor && doraemonFlipWrap) {
-          const desiredDoraX = Math.max(4, Math.min(arenaW - doraW - 4, stageAnim.x - stageAnim.facing * (doraW * 0.78)));
-          stageAnim.doraX += (desiredDoraX - stageAnim.doraX) * (now < stageAnim.pauseUntil ? 0.16 : 0.09);
-          const doraY = baseY + 6 + doraSineY;
-          const doraFace = stageAnim.doraX < stageAnim.x ? -1 : 1;
-          doraemonActor.style.transform = `translate3d(${stageAnim.doraX.toFixed(1)}px, ${doraY.toFixed(1)}px, 0)`;
-          doraemonFlipWrap.style.transform = `scaleX(${doraFace}) rotate(${(stageAnim.leanDeg * 0.45 * -doraFace).toFixed(1)}deg)`;
-
-          // Friendly periodic Doraemon wave while cruising
-          if (now >= stageAnim.pauseUntil && now - stageAnim.lastWaveTime > 3600) {
-            stageAnim.lastWaveTime = now;
-            if (doraemonWavePaw) {
-              doraemonWavePaw.classList.add('dora-paw-wave');
-              setTimeout(() => {
-                if (!isGadgetSequenceActive && doraemonWavePaw) doraemonWavePaw.classList.remove('dora-paw-wave');
-              }, 950);
+            if (!st.collected && currentAction === 1 && st.x <= heroCollectX) {
+              st.collected = true;
+              spawnSparkBurst(st.x, bobStarY, ['⭐', '✨', '💛'], 6);
+              incrementStarCounter(1);
+              st.el.remove();
+              collectibleStars.splice(i, 1);
+            } else if (st.x < -20) {
+              st.el.remove();
+              collectibleStars.splice(i, 1);
             }
           }
         }
 
-        // Sparkling sky trail dots behind Nobita
-        if (now >= stageAnim.pauseUntil && stageAnim.speedFactor > 0.25 && now - stageAnim.lastTrailTime > 78) {
-          stageAnim.lastTrailTime = now;
-          const isCyan = Math.random() > 0.38;
-          spawnStageDot(
-            stageAnim.x + nobitaW * 0.5 - stageAnim.facing * (nobitaW * 0.34),
-            baseY + nobitaH * 0.46 + sineY + (Math.random() - 0.5) * 14,
-            -stageAnim.facing * (14 + Math.random() * 16),
-            (Math.random() - 0.5) * 14,
-            isCyan ? '#7dd3fc' : '#fde047'
-          );
-        }
+        // State 3 FX: Turbo Broom sinuous flight + meteor trail
+        if (currentAction === 3 && broomState.active && adventureBroom) {
+          const p = Math.min(1, (now - broomState.startTime) / broomState.duration);
+          const broomW = stageW >= 640 ? 96 : 74;
+          const bx = -broomW + (stageW + broomW * 2) * p;
+          const baseSkyY = stageW >= 640 ? 34 : 26;
+          const waveY = Math.sin(p * Math.PI * 2.4) * (stageW >= 640 ? 22 : 16);
+          const slopeCos = Math.cos(p * Math.PI * 2.4) * 14;
 
-        // 2. Ground Walking Trio (Chaien, Shizuka, Xeko) pacing smoothly forward along moving road
-        if (friendsGroundTrio) {
-          const trioW = friendsGroundTrio.offsetWidth || (window.innerWidth >= 640 ? 178 : 138);
-          const maxG = Math.max(18, arenaW - trioW - 14);
-          const gSpeed = stageAnim.groundDir === 1 ? 22 : 14;
-          stageAnim.groundX += stageAnim.groundDir * gSpeed * (stageAnim.hovered ? 0.55 : 1) * dt;
-          if (stageAnim.groundX >= maxG) {
-            stageAnim.groundX = maxG;
-            stageAnim.groundDir = -1;
-          } else if (stageAnim.groundX <= 14) {
-            stageAnim.groundX = 14;
-            stageAnim.groundDir = 1;
+          adventureBroom.style.transform = `translate3d(${bx.toFixed(1)}px, ${(baseSkyY + waveY).toFixed(1)}px, 0) rotate(${slopeCos.toFixed(1)}deg)`;
+
+          if (!prefersReducedMotion.matches && now - parallaxState.lastBroomSparkAt > 42) {
+            parallaxState.lastBroomSparkAt = now;
+            spawnWindTrailSpark(bx + 8, baseSkyY + waveY + (stageW >= 640 ? 44 : 34), -36);
           }
-          friendsGroundTrio.style.transform = `translate3d(${stageAnim.groundX.toFixed(1)}px, 0, 0)`;
-        }
-
-        // Keep speech bubble inside horizontal sky bounds
-        if (nobitaSpeechBubble) {
-          const centerX = stageAnim.x + nobitaW * 0.5;
-          let shiftX = 0;
-          if (centerX < 84) shiftX = 84 - centerX;
-          else if (centerX > arenaW - 84) shiftX = arenaW - 84 - centerX;
-          nobitaSpeechBubble.style.setProperty('--bx', `${shiftX.toFixed(1)}px`);
         }
 
         if (!document.hidden) {
-          stageAnim.rafId = requestAnimationFrame(updateAdventureStage);
+          parallaxState.rafId = requestAnimationFrame(updateAdventureFrame);
         }
       }
 
-      function startStageLoop() {
-        if (stageAnim.rafId || document.hidden) return;
-        stageAnim.lastTime = performance.now();
-        stageAnim.rafId = requestAnimationFrame(updateAdventureStage);
+      function startAdventureLoop() {
+        if (parallaxState.rafId || document.hidden) return;
+        parallaxState.lastTime = performance.now();
+        parallaxState.rafId = requestAnimationFrame(updateAdventureFrame);
       }
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
-          if (stageAnim.rafId) {
-            cancelAnimationFrame(stageAnim.rafId);
-            stageAnim.rafId = 0;
+          if (parallaxState.rafId) {
+            cancelAnimationFrame(parallaxState.rafId);
+            parallaxState.rafId = 0;
           }
         } else {
-          startStageLoop();
+          startAdventureLoop();
         }
       });
-
-      nobitaCard.addEventListener('pointerenter', (e) => {
-        stageAnim.hovered = true;
-        clearTimeout(stageAnim.hoverTouchTimer);
-        if (e.pointerType !== 'mouse') {
-          stageAnim.hoverTouchTimer = setTimeout(() => { stageAnim.hovered = false; }, 1600);
-        }
-      });
-      nobitaCard.addEventListener('pointerleave', () => {
-        stageAnim.hovered = false;
-      });
-      startStageLoop();
 
       function syncNobitaModalVisuals() {
         const hasGif = nobitaGif && nobitaGif.dataset.gifLoaded === '1';
-        nobitaModalStatic.src = MEDIA_CONFIG.nobitaStaticUrl;
-        nobitaModalStatic.classList.toggle('hidden', nobitaAnimatedMode);
-        if (nobitaAnimatedMode) {
-          if (hasGif) {
-            nobitaModalGif.src = MEDIA_CONFIG.nobitaAnimatedUrl;
+        if (nobitaModalStatic) {
+          nobitaModalStatic.src = MEDIA_CONFIG.nobitaStaticUrl;
+          nobitaModalStatic.onerror = () => {
+            if (nobitaModalStatic.dataset.fb !== '1') {
+              nobitaModalStatic.dataset.fb = '1';
+              nobitaModalStatic.src = MEDIA_CONFIG.nobitaBannerPngUrl || FALLBACK_AVATAR;
+            }
+          };
+          nobitaModalStatic.classList.toggle('hidden', nobitaAnimatedMode);
+        }
+        if (nobitaModalGif) {
+          if (nobitaAnimatedMode) {
+            nobitaModalGif.src = hasGif ? MEDIA_CONFIG.nobitaAnimatedUrl : MEDIA_CONFIG.nobitaBannerPngUrl;
+            nobitaModalGif.onerror = () => { nobitaModalGif.src = MEDIA_CONFIG.nobitaBannerPngUrl || FALLBACK_AVATAR; };
             nobitaModalGif.classList.remove('hidden');
-            nobitaModalSvgWrap.classList.add('hidden');
+            if (nobitaModalToggleLabel) {
+              nobitaModalToggleLabel.textContent = state.lang === 'vi' ? 'Quay về Ảnh Tĩnh 🖼️' : 'Switch to Static 🖼️';
+            }
           } else {
             nobitaModalGif.classList.add('hidden');
-            nobitaModalSvgWrap.classList.remove('hidden');
-            if (!nobitaModalSvgWrap.innerHTML) {
-              nobitaModalSvgWrap.innerHTML = nobitaSvg.outerHTML.replace(new RegExp('id="nobita-[^"]+"', 'g'), '');
+            if (nobitaModalToggleLabel) {
+              nobitaModalToggleLabel.textContent = state.lang === 'vi' ? 'Chuyển sang Ảnh Động ✨' : 'Switch to Animated ✨';
             }
           }
-          nobitaModalToggleLabel.textContent = state.lang === 'vi' ? 'Quay về Ảnh Tĩnh 🖼️' : 'Switch to Static 🖼️';
-        } else {
-          nobitaModalGif.classList.add('hidden');
-          nobitaModalSvgWrap.classList.add('hidden');
-          nobitaModalToggleLabel.textContent = state.lang === 'vi' ? 'Chuyển sang Ảnh Động ✨' : 'Switch to Animated ✨';
         }
-      }
-
-      function showNobitaBubble(text) {
-        if (!nobitaSpeechBubble) return;
-        nobitaSpeechBubble.textContent = text;
-        nobitaSpeechBubble.classList.add('bubble-visible');
-        clearTimeout(stageAnim.bubbleTimer);
-        stageAnim.bubbleTimer = setTimeout(() => {
-          nobitaSpeechBubble.classList.remove('bubble-visible');
-        }, 1450);
-      }
-
-      function spawnPoofSmoke(cx, cy, showText = true) {
-        if (!nobitaFxLayer) return;
-        for (let i = 0; i < 6; i++) {
-          const puff = document.createElement('span');
-          puff.className = 'poof-smoke-puff';
-          puff.style.left = `${cx.toFixed(1)}px`;
-          puff.style.top = `${cy.toFixed(1)}px`;
-          const ang = (Math.PI * 2 * i) / 6;
-          puff.style.setProperty('--px', `${(Math.cos(ang) * 26).toFixed(1)}px`);
-          puff.style.setProperty('--py', `${(Math.sin(ang) * 22).toFixed(1)}px`);
-          nobitaFxLayer.appendChild(puff);
-          setTimeout(() => puff.remove(), 500);
-        }
-        const sparks = ['✨', '⭐', '💫'];
-        for (let i = 0; i < 6; i++) {
-          const sp = document.createElement('span');
-          sp.className = 'gadget-door-spark';
-          sp.textContent = sparks[i % sparks.length];
-          sp.style.left = `${cx.toFixed(1)}px`;
-          sp.style.top = `${cy.toFixed(1)}px`;
-          const ang = (Math.PI * 2 * i) / 6 + 0.3;
-          sp.style.setProperty('--dx', `${(Math.cos(ang) * 34).toFixed(1)}px`);
-          sp.style.setProperty('--dy', `${(Math.sin(ang) * 30).toFixed(1)}px`);
-          nobitaFxLayer.appendChild(sp);
-          setTimeout(() => sp.remove(), 820);
-        }
-        if (showText) {
-          const tag = document.createElement('span');
-          tag.className = 'poof-text-badge';
-          tag.textContent = 'Poof!';
-          tag.style.left = `${cx.toFixed(1)}px`;
-          tag.style.top = `${(cy - 22).toFixed(1)}px`;
-          tag.style.setProperty('--px', '0px');
-          tag.style.setProperty('--py', '-16px');
-          nobitaFxLayer.appendChild(tag);
-          setTimeout(() => tag.remove(), 540);
-        }
-      }
-
-      function animateGadgetRainbowArc(x0, y0, x1, y1, orbIcon) {
-        if (!nobitaFxLayer) return;
-        const orb = document.createElement('div');
-        orb.className = 'gadget-fly-orb';
-        orb.textContent = orbIcon;
-        orb.style.left = `${x0.toFixed(1)}px`;
-        orb.style.top = `${y0.toFixed(1)}px`;
-        nobitaFxLayer.appendChild(orb);
-
-        const start = performance.now();
-        const dur = 360;
-        let lastSparkStep = -1;
-        const rainbow = ['#fde047', '#f472b6', '#38bdf8', '#a855f7'];
-
-        function stepArc(now) {
-          const p = Math.min(1, (now - start) / dur);
-          const cx = x0 + (x1 - x0) * p;
-          const cy = y0 + (y1 - y0) * p - Math.sin(p * Math.PI) * 34;
-          orb.style.left = `${cx.toFixed(1)}px`;
-          orb.style.top = `${cy.toFixed(1)}px`;
-          orb.style.transform = `scale(${(0.85 + Math.sin(p * Math.PI) * 0.45).toFixed(2)}) rotate(${Math.round(p * 360)}deg)`;
-
-          const bucket = Math.floor(p * 5);
-          if (bucket > lastSparkStep && p < 0.95) {
-            lastSparkStep = bucket;
-            spawnStageDot(cx, cy, 0, -8, rainbow[bucket % rainbow.length]);
-          }
-          if (p < 1) requestAnimationFrame(stepArc);
-          else orb.remove();
-        }
-        requestAnimationFrame(stepArc);
-      }
-
-      function spawnPlusOneStar() {
-        if (!nobitaTapBadge) return;
-        const plus = document.createElement('span');
-        plus.className = 'float-plus-one';
-        plus.textContent = '+1 ★';
-        nobitaTapBadge.appendChild(plus);
-        setTimeout(() => plus.remove(), 800);
-      }
-
-      function setNobitaHappyFace(active) {
-        if (!nobitaEyesNormal || !nobitaEyesHappy || !nobitaMouth) return;
-        if (active) {
-          nobitaEyesNormal.classList.add('hidden');
-          nobitaEyesHappy.classList.remove('hidden');
-          nobitaMouth.setAttribute('d', 'M62 67 Q70 77 78 67 Z');
-          nobitaMouth.setAttribute('fill', '#f43f5e');
-        } else {
-          nobitaEyesHappy.classList.add('hidden');
-          nobitaEyesNormal.classList.remove('hidden');
-          nobitaMouth.setAttribute('d', 'M66 70.5 Q70 72.5 74 70.5');
-          nobitaMouth.setAttribute('fill', 'none');
-        }
-      }
-
-      function triggerBannerShake() {
-        if (!nobitaCard) return;
-        nobitaCard.classList.remove('banner-screen-shake');
-        void nobitaCard.offsetWidth;
-        nobitaCard.classList.add('banner-screen-shake');
-      }
-
-      function spawnWindStreak(x, y, dir = -1) {
-        if (!nobitaFxLayer || nobitaFxLayer.childElementCount > 40) return;
-        const st = document.createElement('span');
-        st.className = 'wind-speed-streak';
-        st.style.width = `${(32 + Math.random() * 34).toFixed(0)}px`;
-        st.style.left = `${x.toFixed(1)}px`;
-        st.style.top = `${y.toFixed(1)}px`;
-        st.style.setProperty('--wdir', String(dir));
-        nobitaFxLayer.appendChild(st);
-        setTimeout(() => st.remove(), 480);
-      }
-
-      function runBroomFlightShow() {
-        const arenaW = (nobitaFlightSky && nobitaFlightSky.clientWidth) || 320;
-        const { w: nobitaW, h: nobitaH, doraW, doraH, skyH, baseY } = getStageDims();
-        const broomW = (broomDuoActor && broomDuoActor.offsetWidth) || (window.innerWidth >= 640 ? 158 : 122);
-        const broomH = (broomDuoActor && broomDuoActor.offsetHeight) || (window.innerWidth >= 640 ? 118 : 92);
-
-        stageAnim.pauseUntil = performance.now() + 1580;
-        spawnPoofSmoke(stageAnim.x + nobitaW * 0.5, baseY + nobitaH * 0.45, true);
-        spawnPoofSmoke(stageAnim.doraX + doraW * 0.5, baseY + doraH * 0.48, false);
-
-        if (nobitaMover) nobitaMover.style.opacity = '0';
-        if (doraemonActor) doraemonActor.style.opacity = '0';
-
-        triggerBannerShake();
-        playNobitaChime();
-
-        if (!broomDuoActor || prefersReducedMotion.matches) {
-          setTimeout(() => {
-            if (nobitaMover) nobitaMover.style.opacity = '1';
-            if (doraemonActor) doraemonActor.style.opacity = '1';
-          }, 900);
-          return;
-        }
-
-        const dir = stageAnim.x > arenaW * 0.5 ? -1 : 1;
-        const startX = dir === 1 ? -broomW * 0.35 : arenaW - broomW * 0.65;
-        const endX = dir === 1 ? arenaW - broomW * 0.65 : -broomW * 0.35;
-        const midY = Math.max(8, skyH * 0.12);
-        const startTime = performance.now();
-        const dur = 1280;
-        let lastWindAt = 0;
-
-        broomDuoActor.style.opacity = '1';
-
-        function stepBroom(now) {
-          const p = Math.min(1, (now - startTime) / dur);
-          const ease = 0.5 - 0.5 * Math.cos(p * Math.PI);
-          const bx = startX + (endX - startX) * ease;
-          const by = midY + 34 * (1 - Math.sin(p * Math.PI)) - Math.sin(p * Math.PI * 2) * 10;
-          const zScale = 0.88 + Math.sin(p * Math.PI) * 0.30; // 2.5D depth pop in middle!
-          const tilt = (-10 + p * 18) * dir;
-          const flipX = dir === 1 ? -1 : 1; // Broom SVG bristles face right-down -> handle faces upper-left by default
-
-          broomDuoActor.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) scale(${zScale.toFixed(2)}) scaleX(${flipX}) rotate(${(tilt * flipX).toFixed(1)}deg)`;
-
-          if (now - lastWindAt > 58 && p < 0.94) {
-            lastWindAt = now;
-            spawnWindStreak(
-              bx + broomW * 0.5 - dir * (broomW * 0.25),
-              by + broomH * (0.35 + Math.random() * 0.35),
-              -dir
-            );
-            spawnStageDot(
-              bx + broomW * 0.5 - dir * (broomW * 0.28),
-              by + broomH * 0.5 + (Math.random() - 0.5) * 26,
-              -dir * 38,
-              (Math.random() - 0.5) * 18,
-              Math.random() > 0.45 ? '#fde047' : '#38bdf8'
-            );
-          }
-
-          if (p < 1) {
-            requestAnimationFrame(stepBroom);
-          } else {
-            broomDuoActor.style.opacity = '0';
-            stageAnim.x = Math.max(12, Math.min(arenaW - nobitaW - 12, endX + dir * (broomW * 0.1)));
-            stageAnim.doraX = Math.max(8, Math.min(arenaW - doraW - 8, stageAnim.x - dir * (doraW * 0.8)));
-            stageAnim.facing = -dir;
-            spawnPoofSmoke(stageAnim.x + nobitaW * 0.5, baseY + nobitaH * 0.45, false);
-            if (nobitaMover) nobitaMover.style.opacity = '1';
-            if (doraemonActor) doraemonActor.style.opacity = '1';
-            setNobitaHappyFace(true);
-            setTimeout(() => setNobitaHappyFace(false), 320);
-          }
-        }
-        requestAnimationFrame(stepBroom);
-      }
-
-      function spawnGadgetFx(gadgetId, shotDir) {
-        if (!nobitaFxLayer || prefersReducedMotion.matches) return;
-        const arenaW = (nobitaFlightSky && nobitaFlightSky.clientWidth) || 320;
-        const { w: nobitaW, h: nobitaH, baseY } = getStageDims();
-        const originX = stageAnim.x + nobitaW * 0.5 + shotDir * (nobitaW * 0.34);
-        const originY = baseY + nobitaH * 0.54;
-
-        if (gadgetId === 'air-cannon') {
-          stageAnim.recoilOffset = -shotDir * 14;
-          triggerBannerShake();
-          [0, 95, 190].forEach((delay) => {
-            setTimeout(() => {
-              const ring = document.createElement('span');
-              ring.className = 'gadget-air-ring';
-              ring.style.left = `${originX.toFixed(1)}px`;
-              ring.style.top = `${originY.toFixed(1)}px`;
-              ring.style.setProperty('--dir', String(shotDir));
-              nobitaFxLayer.appendChild(ring);
-              setTimeout(() => ring.remove(), 720);
-            }, delay);
-          });
-          for (let i = 0; i < 8; i++) {
-            const p = document.createElement('span');
-            p.className = 'gadget-gold-star';
-            p.textContent = '✦';
-            p.style.color = i % 2 === 0 ? '#38bdf8' : '#e0f2fe';
-            p.style.textShadow = '0 0 8px #38bdf8';
-            p.style.left = `${originX.toFixed(1)}px`;
-            p.style.top = `${originY.toFixed(1)}px`;
-            p.style.setProperty('--sx', `${(shotDir * (80 + Math.random() * 140)).toFixed(1)}px`);
-            p.style.setProperty('--sy', `${((Math.random() - 0.5) * 60).toFixed(1)}px`);
-            nobitaFxLayer.appendChild(p);
-            setTimeout(() => p.remove(), 820);
-          }
-        } else if (gadgetId === 'small-light') {
-          const beam = document.createElement('div');
-          beam.className = 'gadget-gold-beam';
-          beam.style.left = `${originX.toFixed(1)}px`;
-          beam.style.top = `${originY.toFixed(1)}px`;
-          beam.style.setProperty('--dir', String(shotDir));
-          nobitaFxLayer.appendChild(beam);
-          setTimeout(() => beam.remove(), 860);
-
-          const starSymbols = ['✦', '★', '✨'];
-          for (let i = 0; i < 14; i++) {
-            const st = document.createElement('span');
-            st.className = 'gadget-gold-star';
-            st.textContent = starSymbols[i % starSymbols.length];
-            st.style.left = `${(originX + shotDir * (16 + Math.random() * 60)).toFixed(1)}px`;
-            st.style.top = `${(originY - 26 + Math.random() * 34).toFixed(1)}px`;
-            st.style.setProperty('--sx', `${(shotDir * (35 + Math.random() * 140)).toFixed(1)}px`);
-            st.style.setProperty('--sy', `${(18 + Math.random() * 44).toFixed(1)}px`);
-            nobitaFxLayer.appendChild(st);
-            setTimeout(() => st.remove(), 840);
-          }
-        } else if (gadgetId === 'anywhere-door') {
-          const doorX = Math.max(30, Math.min(arenaW - 30, stageAnim.x + nobitaW * 0.5 + shotDir * 68));
-          const doorY = baseY + nobitaH * 0.52;
-
-          const door = document.createElement('div');
-          door.className = 'gadget-anywhere-door';
-          door.style.left = `${doorX.toFixed(1)}px`;
-          door.style.top = `${doorY.toFixed(1)}px`;
-          door.innerHTML = '<div class="gadget-anywhere-door-inner"><span class="gadget-anywhere-door-knob"></span></div>';
-          nobitaFxLayer.appendChild(door);
-          setTimeout(() => door.remove(), 1100);
-
-          const crystals = ['✨', '❄️', '⭐', '💎'];
-          for (let i = 0; i < 12; i++) {
-            const sp = document.createElement('span');
-            sp.className = 'gadget-door-spark';
-            sp.textContent = crystals[i % crystals.length];
-            sp.style.left = `${doorX.toFixed(1)}px`;
-            sp.style.top = `${doorY.toFixed(1)}px`;
-            const ang = (Math.PI * 2 * i) / 12;
-            const dist = 30 + Math.random() * 38;
-            sp.style.setProperty('--dx', `${(Math.cos(ang) * dist).toFixed(1)}px`);
-            sp.style.setProperty('--dy', `${(Math.sin(ang) * dist).toFixed(1)}px`);
-            nobitaFxLayer.appendChild(sp);
-            setTimeout(() => sp.remove(), 920);
-          }
-
-          // Smoothly transition adventure travel scene through the Anywhere Door!
-          const nextScene = switchTravelScene(state.sceneIdx + 1, false);
-          if (nobitaCaption) {
-            nobitaCaption.textContent = state.lang === 'vi'
-              ? `Cánh cửa thần kỳ: Du hành tới ${nextScene.nameVi}! 🚪✨`
-              : `Anywhere Door: Warped to ${nextScene.nameEn}! 🚪✨`;
-          }
-        }
-      }
-
-      function triggerNobitaGadget(e) {
-        if (e && e.target && e.target.closest('#nobita-zoom-btn, #nobita-scene-btn')) return;
-        // ~1.5s anti-spam lock while choreography plays smoothly
-        if (isGadgetSequenceActive) return;
-
-        const show = ADVENTURE_SHOWS[state.nobitaTaps % ADVENTURE_SHOWS.length];
-        isGadgetSequenceActive = true;
-
-        state.nobitaTaps += 1;
-        nobitaTapCount.textContent = String(state.nobitaTaps);
-        spawnPlusOneStar();
-
-        if (show.id === 'broom') {
-          showNobitaBubble(state.lang === 'vi' ? show.bubbleVi : show.bubbleEn);
-          nobitaCaption.textContent = state.lang === 'vi' ? show.vi : show.en;
-          runBroomFlightShow();
-          setTimeout(() => { isGadgetSequenceActive = false; }, 1550);
-          return;
-        }
-
-        // Doraemon beside Nobita flashes 4D pocket -> passes gadget orb -> fires gadget!
-        const arenaW = (nobitaFlightSky && nobitaFlightSky.clientWidth) || 320;
-        const { w: nobitaW, h: nobitaH, doraW, doraH, baseY } = getStageDims();
-        const doraOnLeft = stageAnim.doraX <= stageAnim.x;
-        const openShotDir = doraOnLeft ? 1 : (stageAnim.x > arenaW * 0.45 ? -1 : 1);
-
-        stageAnim.pauseUntil = performance.now() + 1480;
-        stageAnim.facing = doraOnLeft ? -1 : 1;
-
-        if (doraemonPocketPaw) doraemonPocketPaw.classList.add('dora-paw-reach');
-        if (doraemonPocketGlow) {
-          doraemonPocketGlow.classList.remove('dora-pocket-idle');
-          doraemonPocketGlow.classList.add('dora-pocket-glowing');
-        }
-
-        setTimeout(() => {
-          if (doraemonPocketPaw) doraemonPocketPaw.classList.remove('dora-paw-reach');
-          animateGadgetRainbowArc(
-            stageAnim.doraX + doraW * 0.5,
-            baseY + doraH * 0.56,
-            stageAnim.x + nobitaW * 0.5,
-            baseY + nobitaH * 0.48,
-            show.orb
-          );
-        }, 320);
-
-        setTimeout(() => {
-          if (doraemonPocketGlow) {
-            doraemonPocketGlow.classList.remove('dora-pocket-glowing');
-            doraemonPocketGlow.classList.add('dora-pocket-idle');
-          }
-          nobitaCaption.textContent = state.lang === 'vi' ? show.vi : show.en;
-          stageAnim.facing = openShotDir;
-          stageAnim.jumpVel = -220;
-
-          showNobitaBubble(state.lang === 'vi' ? show.bubbleVi : show.bubbleEn);
-          setNobitaHappyFace(true);
-          spawnGadgetFx(show.id, openShotDir);
-          playNobitaChime();
-          if (doraemonWavePaw) doraemonWavePaw.classList.add('dora-paw-wave');
-        }, 680);
-
-        setTimeout(() => {
-          if (doraemonWavePaw) doraemonWavePaw.classList.remove('dora-paw-wave');
-          if (doraemonPocketPaw) doraemonPocketPaw.classList.remove('dora-paw-reach');
-          setNobitaHappyFace(false);
-          isGadgetSequenceActive = false;
-        }, 1480);
       }
 
       function toggleNobitaModalMode() {
@@ -6037,29 +5993,44 @@
         syncNobitaModalVisuals();
       }
 
-      if (nobitaSceneBtn) {
-        nobitaSceneBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          switchTravelScene(state.sceneIdx + 1, true);
+      if (nobitaCard) {
+        nobitaCard.addEventListener('click', advanceAdventureState);
+        nobitaCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            advanceAdventureState();
+          }
         });
       }
 
-      nobitaCard.addEventListener('click', triggerNobitaGadget);
-      nobitaCard.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          triggerNobitaGadget();
-        }
-      });
+      if (biomeSwitchBtn) {
+        biomeSwitchBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyBiome(currentBiomeIdx + 1, true);
+          playNobitaChime();
+        });
+      }
 
-      nobitaZoomBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        syncNobitaModalVisuals();
-        nobitaModal.showModal();
-      });
+      if (broomQuickBtn) {
+        broomQuickBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          enterBroomTurboState();
+        });
+      }
 
-      nobitaModalToggleBtn.addEventListener('click', toggleNobitaModalMode);
-      nobitaModalStage.addEventListener('click', toggleNobitaModalMode);
+      if (nobitaZoomBtn) {
+        nobitaZoomBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          syncNobitaModalVisuals();
+          nobitaModal.showModal();
+        });
+      }
+
+      if (nobitaModalToggleBtn) nobitaModalToggleBtn.addEventListener('click', toggleNobitaModalMode);
+      if (nobitaModalStage) nobitaModalStage.addEventListener('click', toggleNobitaModalMode);
+
+      applyBiome(0, false);
+      startAdventureLoop();
 
       /* -------------------------------------------------------
          16. MODALS: VIETQR / BIO QR & PHOTO GALLERY
