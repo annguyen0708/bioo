@@ -271,12 +271,16 @@
         0 0 28px -12px var(--glow-2);
     }
 
-    /* 3D Tilt Specular Glare */
+    /* 3D Tilt + Parallax Depth + Specular Glare */
     [data-tilt] {
       position: relative;
       transform-style: preserve-3d;
       will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    [data-tilt].tilting {
+      transition: transform 0.08s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     [data-tilt]::before {
@@ -286,14 +290,62 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.15), transparent 62%);
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), rgba(56, 189, 248, 0.08) 38%, transparent 66%);
       transition: opacity 0.25s ease;
-      z-index: 2;
+      z-index: 5;
     }
 
     [data-tilt]:hover::before,
     [data-tilt].touch-active::before {
       opacity: 1;
+    }
+
+    .parallax-sm {
+      transform: translateZ(16px);
+      transform-style: preserve-3d;
+    }
+
+    .parallax-md {
+      transform: translateZ(28px);
+      transform-style: preserve-3d;
+    }
+
+    .parallax-lg {
+      transform: translateZ(42px);
+      transform-style: preserve-3d;
+    }
+
+    .glare-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glare-sweep::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -120%;
+      width: 60%;
+      height: 180%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%);
+      transform: rotate(18deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .glare-sweep:hover::after {
+      left: 145%;
+    }
+
+    @keyframes nobitaSwapPop {
+      0% { opacity: 0.35; transform: scale(0.84) rotate(-6deg); }
+      60% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .nobita-swap-pop {
+      animation: nobitaSwapPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Gradient Text & Liquid Shimmer CTA */
@@ -975,13 +1027,13 @@
 
             <div class="min-w-0 flex-1">
               <div class="text-xs font-bold text-white truncate flex items-center gap-1.5">
-                <span id="music-title">Chill With An</span>
+                <span id="music-title">Give Me Your Love</span>
                 <span id="music-mode-badge" class="hidden text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">SYNTH</span>
               </div>
               <div class="overflow-hidden w-full mt-0.5">
                 <div id="music-marquee" class="marquee-track paused text-[11px] text-sky-300/90">
-                  <span class="pr-6" id="music-artist-1">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
-                  <span class="pr-6" id="music-artist-2">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
+                  <span class="pr-6" id="music-artist-1">🎵 Give Me Your Love • @nobito_an vibes ✨</span>
+                  <span class="pr-6" id="music-artist-2">🎵 Give Me Your Love • @nobito_an vibes ✨</span>
                 </div>
               </div>
             </div>
@@ -1049,16 +1101,16 @@
           </div>
         </section>
 
-        <!-- GÓC NUÔI NGƯỜI (VietQR + Animated GIF Sticker Frame) -->
+        <!-- GÓC NUÔI NGƯỜI (QR Thanh Toán 3D + Parallax + Glare) -->
         <section
           id="donate-card"
           data-tilt
-          data-tilt-max="8"
-          class="glass-bento card-lift rounded-2xl p-3.5 border-amber-400/40 bg-gradient-to-br from-amber-500/15 via-[#12192d]/85 to-orange-500/10 relative overflow-hidden group cursor-pointer"
+          data-tilt-max="12"
+          class="glass-bento glare-sweep rounded-2xl p-3.5 border-amber-400/45 bg-gradient-to-br from-amber-500/16 via-[#12192d]/88 to-orange-500/12 relative group cursor-pointer shadow-[0_14px_38px_-10px_rgba(245,158,11,0.3)]"
         >
-          <div class="flex items-stretch gap-3">
-            <!-- QR Thumbnail -->
-            <div class="relative w-[94px] sm:w-[100px] rounded-xl overflow-hidden border border-amber-300/45 bg-white shrink-0 shadow-lg">
+          <div class="flex items-stretch gap-3" style="transform-style: preserve-3d;">
+            <!-- 3D QR Frame -->
+            <div class="parallax-md relative w-[96px] sm:w-[104px] rounded-xl overflow-hidden border-2 border-amber-300/65 bg-white shrink-0 shadow-[0_10px_24px_rgba(251,191,36,0.35)]">
               <img
                 id="donate-qr-thumb"
                 src="qr.jpg"
@@ -1067,12 +1119,12 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div class="qr-laser"></div>
-              <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-950/85 text-[9px] font-bold text-amber-300 whitespace-nowrap border border-amber-400/40">
-                VIETQR
+              <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-950/90 text-[9px] font-bold text-amber-300 whitespace-nowrap border border-amber-400/50">
+                3D QR
               </span>
             </div>
 
-            <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div class="parallax-sm flex-1 min-w-0 flex flex-col justify-between">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
@@ -1084,12 +1136,12 @@
                   </h3>
                 </div>
 
-                <!-- Animated GIF / WebP Sticker Slot inside Góc Nuôi Người -->
-                <div class="w-12 h-12 rounded-xl overflow-hidden border border-amber-300/40 bg-slate-950/60 shrink-0 shadow-md flex items-center justify-center group-hover:scale-110 transition-transform" title="Sticker động Góc Nuôi Người">
+                <!-- Sticker Nobita QR -->
+                <div class="parallax-lg w-12 h-12 rounded-xl overflow-hidden border border-amber-300/50 bg-white shrink-0 shadow-md flex items-center justify-center group-hover:scale-110 transition-transform" title="Nobita QR Sticker">
                   <img
                     id="donate-gif-img"
-                    src="donate.gif"
-                    alt="Sticker động ủng hộ Nguyễn An"
+                    src="nobita-qr.jpg"
+                    alt="Sticker Nobita ủng hộ Nguyễn An"
                     data-fallback="donateGif"
                     class="w-full h-full object-cover"
                   />
@@ -1479,31 +1531,34 @@
               id="mobile-qr-card-btn"
               type="button"
               data-tilt
-              data-tilt-max="8"
-              class="glass-bento card-lift rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+              data-tilt-max="10"
+              class="glass-bento glare-sweep card-lift rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
             >
-              <div id="mini-bio-qr-box" class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform"></div>
-              <div class="min-w-0 flex-1">
+              <div class="parallax-sm w-12 h-11 rounded-xl bg-white p-0.5 overflow-hidden flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform relative">
+                <img src="nobita-qr.jpg" alt="QR Nobita" data-fallback="qr" class="w-full h-full object-cover rounded-lg" />
+              </div>
+              <div id="mini-bio-qr-box" class="hidden"></div>
+              <div class="min-w-0 flex-1 parallax-sm">
                 <div class="text-xs font-extrabold text-white" data-i18n="scanMobileTitle">Quét trên điện thoại</div>
-                <p class="text-[11px] text-slate-400 truncate mt-0.5" data-i18n="scanMobileSub">Mở nhanh trang Bio</p>
+                <p class="text-[11px] text-slate-400 truncate mt-0.5" data-i18n="scanMobileSub">Mở nhanh trang Bio • Nobita QR</p>
               </div>
               <i class="fa-solid fa-qrcode text-xs text-slate-400 group-hover:text-sky-300 transition-colors"></i>
             </button>
           </div>
 
           <!-- ===================================================
-               ANIMATED NOBITA MASCOT BANNER (SUPPORTS CUSTOM .GIF)
+               3D PARALLAX NOBITA BANNER (STATIC <-> ANIMATED TOGGLE)
           ==================================================== -->
           <div
             id="nobita-card"
             role="button"
             tabindex="0"
             data-tilt
-            data-tilt-max="7"
-            aria-label="Nhân vật Nobita ảnh động tương tác, chạm vào để nhảy và tung sao"
-            class="glass-bento card-lift neon-rim rounded-2xl p-4 sm:p-5 relative overflow-hidden cursor-pointer select-none border-sky-400/40 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group"
+            data-tilt-max="11"
+            aria-label="Nhân vật Nobita 3D, bấm để chuyển đổi giữa ảnh tĩnh và ảnh động"
+            class="glass-bento glare-sweep neon-rim rounded-2xl p-4 sm:p-5 relative cursor-pointer select-none border-sky-400/45 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group shadow-[0_20px_50px_-14px_rgba(56,189,248,0.35)]"
           >
-            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none rounded-2xl" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
               <rect x="24" y="18" width="84" height="124" rx="10" fill="rgba(236, 72, 153, 0.14)" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
               <rect x="33" y="27" width="66" height="106" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#fbbf24" stroke-width="1"/>
               <circle cx="88" cy="82" r="4" fill="#fde047"/>
@@ -1511,10 +1566,18 @@
               <path d="M110 38 Q 360 120 630 36" fill="none" stroke="rgba(250,204,21,0.28)" stroke-width="1.2"/>
             </svg>
 
-            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border border-sky-300/35 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(56,189,248,0.35)] nobita-hover-shake overflow-hidden">
-                  <!-- Optional User GIF (Auto-shown if nobita.gif / link exists, else falls back to animated SVG Nobita) -->
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4" style="transform-style: preserve-3d;">
+              <div class="flex items-center gap-4" style="transform-style: preserve-3d;">
+                <div class="parallax-lg relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border-2 border-sky-300/45 flex items-center justify-center shrink-0 shadow-[0_12px_28px_rgba(56,189,248,0.4)] nobita-hover-shake overflow-hidden">
+                  <!-- 1. Static Nobita Image (Default initial view) -->
+                  <img
+                    id="nobita-static-img"
+                    src="nobita-static.jpg"
+                    alt="Nobita ảnh tĩnh"
+                    class="w-full h-full object-cover"
+                  />
+
+                  <!-- 2. Custom Nobita GIF (Shown when toggled to Animated & file exists) -->
                   <img
                     id="nobita-gif-img"
                     src="nobita.gif"
@@ -1522,7 +1585,8 @@
                     class="hidden w-full h-full object-cover"
                   />
 
-                  <!-- Default Full-Animated Nobita SVG -->
+                  <!-- 3. Built-in Full-Animated Nobita SVG (Shown when toggled to Animated if no nobita.gif) -->
+                  <svg id="nobita-svg" class="hidden w-20 h-20 nobita-idle-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" viewBox="0 0 140 140" aria-hidden="true">
                   <svg id="nobita-svg" class="w-20 h-20 nobita-idle-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" viewBox="0 0 140 140" aria-hidden="true">
                     <g>
                       <rect x="68.5" y="15" width="3" height="12" rx="1.5" fill="#fbbf24"/>
@@ -1576,22 +1640,31 @@
                   </span>
                 </div>
 
-                <div class="text-left">
+                <div class="text-left parallax-md">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/40 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider">
                     <span>🚁</span>
-                    <span>NOBITA ANIME • @NOBITO_AN</span>
+                    <span id="nobita-mode-badge">STATIC • BẤM BẬT ẢNH ĐỘNG</span>
                   </span>
                   <h4 class="text-sm sm:text-base font-extrabold text-white mt-1.5 flex items-center gap-2">
                     <span>Nobita Future Vibe</span>
-                    <span class="text-amber-300 text-xs font-semibold">• Chạm ngay!</span>
+                    <span class="text-amber-300 text-xs font-semibold">• 3D Parallax</span>
                   </h4>
                   <p id="nobita-caption" class="text-xs text-sky-100/90 mt-0.5 leading-relaxed" data-i18n="nobitaHint">
-                    Chạm vào Nobita để cất cánh chong chóng tre &amp; tung sao ✨🚁
+                    Bấm vào Nobita để đổi sang ảnh động / quay lại ✨🚁
                   </p>
                 </div>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-2 shrink-0 parallax-sm">
+                <button
+                  id="nobita-zoom-btn"
+                  type="button"
+                  title="Phóng to xem Nobita"
+                  class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold text-sky-200 hover:text-white hover:border-sky-400/60 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <i class="fa-solid fa-expand text-[11px]"></i>
+                  <span>Zoom</span>
+                </button>
                 <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1.5 border-amber-400/35">
                   <i class="fa-solid fa-star"></i>
                   <span id="nobita-tap-count">0</span>x
@@ -1711,36 +1784,50 @@
         </h3>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950/75 border border-white/10 mb-4" role="tablist">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950/75 border border-white/10 mb-4" role="tablist">
         <button
           id="tab-vietqr"
           type="button"
           role="tab"
           aria-selected="true"
-          class="py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer bg-amber-400 text-slate-950 shadow"
+          class="py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-amber-400 text-slate-950 shadow"
         >
-          🍚 VietQR MBBank
+          🍚 VietQR 3D
+        </button>
+        <button
+          id="tab-nobitaqr"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white"
+        >
+          💛 Nobita QR
         </button>
         <button
           id="tab-bioqr"
           type="button"
           role="tab"
           aria-selected="false"
-          class="py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white"
+          class="py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white"
           data-i18n="tabBioQr"
         >
-          🔗 QR Trang Bio
+          🔗 QR Bio
         </button>
       </div>
 
       <div id="panel-vietqr" class="space-y-4">
-        <div class="bg-white rounded-2xl p-3 max-w-[290px] mx-auto shadow-2xl shadow-amber-500/15">
+        <div
+          id="modal-vietqr-3d-wrap"
+          data-tilt
+          data-tilt-max="12"
+          class="glare-sweep bg-white rounded-2xl p-3 max-w-[290px] mx-auto shadow-[0_20px_50px_rgba(245,158,11,0.28)] border-2 border-amber-300/80 relative"
+        >
           <img
             id="modal-vietqr-img"
             src="qr.jpg"
             alt="Mã VietQR MBBank NGUYEN VAN AN 0333055067"
             data-fallback="qr"
-            class="w-full h-auto rounded-xl object-contain"
+            class="parallax-sm w-full h-auto rounded-xl object-contain"
           />
         </div>
 
@@ -1778,6 +1865,23 @@
             <span data-i18n="downloadQrBtn">Tải ảnh QR</span>
           </a>
         </div>
+      </div>
+
+      <div id="panel-nobitaqr" class="hidden space-y-4">
+        <div
+          data-tilt
+          data-tilt-max="12"
+          class="glare-sweep bg-white rounded-2xl p-2.5 max-w-[310px] mx-auto shadow-[0_20px_50px_rgba(56,189,248,0.28)] border-2 border-sky-300/80"
+        >
+          <img
+            id="modal-nobita-qr-img"
+            src="nobita-qr.jpg"
+            alt="Mã QR Nobita"
+            data-fallback="qr"
+            class="parallax-sm w-full h-auto rounded-xl object-contain"
+          />
+        </div>
+        <p class="text-center text-xs text-slate-300">Quét mã QR nhanh cùng Chibi Nobita ✨</p>
       </div>
 
       <div id="panel-bioqr" class="hidden space-y-4">
@@ -1849,6 +1953,61 @@
     </div>
   </dialog>
 
+  <!-- =========================================================
+       MODAL 3: NOBITA STATIC <-> ANIMATED VIEWER
+  ========================================================== -->
+  <dialog id="nobita-modal" class="bio-dialog" closedby="any" aria-labelledby="nobita-modal-title">
+    <div class="glass-bento neon-rim rounded-[28px] p-5 sm:p-6 relative border border-white/15">
+      <button
+        type="button"
+        data-close-dialog="nobita-modal"
+        aria-label="Đóng khung Nobita"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[11px] font-extrabold uppercase tracking-wider">
+          <span>🚁</span>
+          <span>NOBITA INTERACTIVE STAGE</span>
+        </span>
+        <h3 id="nobita-modal-title" class="text-lg font-extrabold text-white mt-2">
+          Nobita Ảnh Tĩnh ↔ Ảnh Động
+        </h3>
+      </div>
+
+      <div
+        id="nobita-modal-stage"
+        data-tilt
+        data-tilt-max="10"
+        class="glare-sweep rounded-2xl overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#2e1065] border-2 border-sky-300/40 p-4 flex items-center justify-center aspect-square max-w-[290px] mx-auto cursor-pointer shadow-2xl"
+      >
+        <img id="nobita-modal-static" src="nobita-static.jpg" alt="Nobita tĩnh" class="w-full h-full object-contain rounded-xl" />
+        <img id="nobita-modal-gif" src="nobita.gif" alt="Nobita động" class="hidden w-full h-full object-contain rounded-xl" />
+        <div id="nobita-modal-svg-wrap" class="hidden w-48 h-48 flex items-center justify-center"></div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-center gap-2.5">
+        <button
+          id="nobita-modal-toggle-btn"
+          type="button"
+          class="theme-btn-grad px-5 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span id="nobita-modal-toggle-label">Chuyển sang Ảnh Động ✨</span>
+        </button>
+        <button
+          type="button"
+          data-close-dialog="nobita-modal"
+          class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm cursor-pointer"
+        >
+          Đóng
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast Notification -->
   <div
     id="toast"
@@ -1876,22 +2035,25 @@
          -> Bạn chỉ cần thay đường dẫn file hoặc dán link URL vào đây!
       ======================================================== */
       const MEDIA_CONFIG = {
-        // 1. Link file nhạc nền (.mp3) — ví dụ: 'music.mp3' hoặc 'https://domain.com/nhac.mp3'
+        // 1. Link file nhạc nền "Give Me Your Love" (.mp3) — đặt file music.mp3 cùng thư mục hoặc dán URL .mp3 trực tiếp vào đây
         musicUrl: 'music.mp3',
-        musicTitle: 'Chill With An',
-        musicSubtitle: '🎵 Nhạc nền thư giãn • @nobito_an vibes ✨',
+        musicTitle: 'Give Me Your Love',
+        musicSubtitle: '🎵 Give Me Your Love • @nobito_an vibes ✨',
         musicCoverUrl: 'avatar.jpg',
 
-        // 2. Link ảnh động (.gif / .webp) ở mục "Góc Nuôi Người"
-        donateGifUrl: 'donate.gif',
+        // 2. Link ảnh / sticker ở mục "Góc Nuôi Người" (có thể đổi thành link .gif/.webp riêng của bạn)
+        donateGifUrl: 'nobita-qr.jpg',
 
-        // 3. Link ảnh nhân vật Nobita động (.gif) ở góc dưới bên phải (nếu chưa có sẽ dùng Nobita SVG động mặc định)
+        // 3. Ảnh Nobita tĩnh mặc định & link ảnh Nobita động (.gif) khi bấm vào Nobita
+        mascotStaticUrl: 'nobita-static.jpg',
         mascotGifUrl: 'nobita.gif',
 
-        // 4. Ảnh cá nhân & mã QR mặc định
+        // 4. Ảnh đại diện, ảnh bìa, ảnh gallery & mã QR thanh toán 3D
         avatarUrl: 'avatar.jpg',
         coverUrl: 'cover.jpg',
-        qrUrl: 'qr.jpg'
+        qrUrl: 'qr.jpg',
+        nobitaQrUrl: 'nobita-qr.jpg',
+        extraPhotoUrl: 'photo1.jpg'
       };
 
       /* -------------------------------------------------------
@@ -2053,18 +2215,21 @@
         const donateGifEl = document.getElementById('donate-gif-img');
         if (donateGifEl) donateGifEl.src = MEDIA_CONFIG.donateGifUrl;
 
+        const nobitaStaticEl = document.getElementById('nobita-static-img');
+        if (nobitaStaticEl) nobitaStaticEl.src = MEDIA_CONFIG.mascotStaticUrl;
+
+        const modalNobitaQr = document.getElementById('modal-nobita-qr-img');
+        if (modalNobitaQr) modalNobitaQr.src = MEDIA_CONFIG.nobitaQrUrl;
+
         const nobitaGifEl = document.getElementById('nobita-gif-img');
         const nobitaSvgEl = document.getElementById('nobita-svg');
         if (nobitaGifEl && nobitaSvgEl) {
+          nobitaGifEl.dataset.gifLoaded = '0';
           nobitaGifEl.onload = () => {
-            if (nobitaGifEl.naturalWidth > 0) {
-              nobitaGifEl.classList.remove('hidden');
-              nobitaSvgEl.classList.add('hidden');
-            }
+            if (nobitaGifEl.naturalWidth > 0) nobitaGifEl.dataset.gifLoaded = '1';
           };
           nobitaGifEl.onerror = () => {
-            nobitaGifEl.classList.add('hidden');
-            nobitaSvgEl.classList.remove('hidden');
+            nobitaGifEl.dataset.gifLoaded = '0';
           };
           nobitaGifEl.src = MEDIA_CONFIG.mascotGifUrl;
         }
@@ -2893,8 +3058,8 @@
       audioEl.addEventListener('error', () => {
         useSynthFallback = true;
         durationTimeEl.textContent = formatSec(SYNTH_DURATION);
-        musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
-        miniTitleEl.textContent = 'Cosmic Lo-Fi Chill';
+        musicTitleEl.textContent = MEDIA_CONFIG.musicTitle;
+        miniTitleEl.textContent = MEDIA_CONFIG.musicTitle;
         musicModeBadge.classList.remove('hidden');
       });
 
@@ -3006,8 +3171,8 @@
           } catch {
             useSynthFallback = true;
             durationTimeEl.textContent = formatSec(SYNTH_DURATION);
-            musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
-            miniTitleEl.textContent = 'Cosmic Lo-Fi Chill';
+            musicTitleEl.textContent = MEDIA_CONFIG.musicTitle;
+            miniTitleEl.textContent = MEDIA_CONFIG.musicTitle;
             musicModeBadge.classList.remove('hidden');
           }
         }
@@ -3135,7 +3300,10 @@
       document.getElementById('portal-nobita-peek').addEventListener('click', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['🚁', '🔔', '✨', '💛'], 10);
-        showToast('Nobita: Chong chóng tre sẵn sàng cất cánh! 🚁');
+        nobitaAnimatedMode = true;
+        syncNobitaVisuals();
+        nobitaModal.showModal();
+        playNobitaChime();
       });
 
       [document.getElementById('portal-avatar-tap'), document.getElementById('sidebar-avatar-tap')].forEach((el) => {
@@ -3433,81 +3601,141 @@
       });
 
       const nobitaCard = document.getElementById('nobita-card');
+      const nobitaStaticImg = document.getElementById('nobita-static-img');
       const nobitaSvg = document.getElementById('nobita-svg');
       const nobitaGif = document.getElementById('nobita-gif-img');
+      const nobitaModeBadge = document.getElementById('nobita-mode-badge');
+      const nobitaZoomBtn = document.getElementById('nobita-zoom-btn');
+      const nobitaModal = document.getElementById('nobita-modal');
+      const nobitaModalStatic = document.getElementById('nobita-modal-static');
+      const nobitaModalGif = document.getElementById('nobita-modal-gif');
+      const nobitaModalSvgWrap = document.getElementById('nobita-modal-svg-wrap');
+      const nobitaModalToggleBtn = document.getElementById('nobita-modal-toggle-btn');
+      const nobitaModalToggleLabel = document.getElementById('nobita-modal-toggle-label');
+      const nobitaModalStage = document.getElementById('nobita-modal-stage');
       const nobitaEyesNormal = document.getElementById('nobita-eyes-normal');
       const nobitaEyesHappy = document.getElementById('nobita-eyes-happy');
       const nobitaMouth = document.getElementById('nobita-mouth');
       const nobitaCaption = document.getElementById('nobita-caption');
       const nobitaTapCount = document.getElementById('nobita-tap-count');
+      let nobitaAnimatedMode = false;
       let nobitaMoodTimer = null;
 
       const NOBITA_LINES = {
         vi: [
-          'Chong chóng tre cất cánh! +1 năng lượng vũ trụ 🚁✨',
+          'Chong chóng tre cất cánh! Đang bật chế độ ảnh động 🚁✨',
           'Doraemon ơi! Cho tớ mượn bảo bối kết bạn với bạn này nha 🔔',
-          'Cánh cửa thần kỳ mở ra rồi! Bay lên nào 🚀💖',
-          'Cảm ơn bạn đã ghé Bio của Nguyễn An (@nobito_an) 💙',
-          'Bắn tim và ngôi sao may mắn tới bạn nè 🌟💛'
+          'Cánh cửa thần kỳ mở ra rồi! Bấm lại để đổi tĩnh/động 🚀💖',
+          'Cảm ơn bạn đã ghé Bio của Nguyễn An (@nobito_an) 💙'
         ],
         en: [
-          'Take-copter liftoff! +1 cosmic energy 🚁✨',
+          'Take-copter liftoff! Animated Nobita active 🚁✨',
           'Hey Doraemon! Let us make a new awesome friend 🔔',
-          'Anywhere Door is glowing! Let us fly 🚀💖',
-          'Thanks for visiting Nguyễn An (@nobito_an) Bio 💙',
-          'Sending lucky stars & cosmic hearts your way 🌟💛'
+          'Tap again anytime to switch static/animated 🚀💖',
+          'Thanks for visiting Nguyễn An (@nobito_an) Bio 💙'
         ]
       };
 
-      function triggerNobitaAction() {
+      function syncNobitaVisuals() {
+        const hasGif = nobitaGif.dataset.gifLoaded === '1';
+
+        // Banner Card state
+        [nobitaStaticImg, nobitaGif, nobitaSvg].forEach(el => el.classList.add('hidden'));
+        if (!nobitaAnimatedMode) {
+          nobitaStaticImg.classList.remove('hidden');
+          nobitaStaticImg.classList.remove('nobita-swap-pop');
+          requestAnimationFrame(() => nobitaStaticImg.classList.add('nobita-swap-pop'));
+          nobitaModeBadge.textContent = state.lang === 'vi' ? 'STATIC • BẤM BẬT ẢNH ĐỘNG' : 'STATIC • TAP FOR ANIMATION';
+          nobitaCaption.textContent = state.lang === 'vi'
+            ? 'Bấm vào Nobita để chuyển sang ảnh động / quay lại ✨🚁'
+            : 'Tap Nobita to switch between static & animated ✨🚁';
+        } else {
+          const targetEl = hasGif ? nobitaGif : nobitaSvg;
+          targetEl.classList.remove('hidden');
+          targetEl.classList.remove('nobita-swap-pop');
+          requestAnimationFrame(() => targetEl.classList.add('nobita-swap-pop'));
+          nobitaModeBadge.textContent = state.lang === 'vi' ? 'ANIMATED • BẤM ĐỂ QUAY LẠI' : 'ANIMATED • TAP TO RESET';
+          const lines = NOBITA_LINES[state.lang];
+          nobitaCaption.textContent = lines[state.nobitaTaps % lines.length];
+        }
+
+        // Modal Viewer state
+        nobitaModalStatic.classList.toggle('hidden', nobitaAnimatedMode);
+        if (nobitaAnimatedMode) {
+          if (hasGif) {
+            nobitaModalGif.src = MEDIA_CONFIG.mascotGifUrl;
+            nobitaModalGif.classList.remove('hidden');
+            nobitaModalSvgWrap.classList.add('hidden');
+          } else {
+            nobitaModalGif.classList.add('hidden');
+            nobitaModalSvgWrap.classList.remove('hidden');
+            if (!nobitaModalSvgWrap.innerHTML) {
+              nobitaModalSvgWrap.innerHTML = nobitaSvg.outerHTML.replace('id="nobita-svg"', '').replace('hidden', '');
+            }
+          }
+          nobitaModalToggleLabel.textContent = state.lang === 'vi' ? 'Quay về Ảnh Tĩnh 🖼️' : 'Switch to Static 🖼️';
+        } else {
+          nobitaModalGif.classList.add('hidden');
+          nobitaModalSvgWrap.classList.add('hidden');
+          nobitaModalToggleLabel.textContent = state.lang === 'vi' ? 'Chuyển sang Ảnh Động ✨' : 'Switch to Animated ✨';
+        }
+      }
+
+      function toggleNobitaMode(e) {
+        if (e && e.target && e.target.closest('#nobita-zoom-btn')) return;
+        nobitaAnimatedMode = !nobitaAnimatedMode;
         state.nobitaTaps += 1;
         nobitaTapCount.textContent = String(state.nobitaTaps);
+        syncNobitaVisuals();
 
-        const activeVisual = !nobitaGif.classList.contains('hidden') ? nobitaGif : nobitaSvg;
-        activeVisual.classList.remove('nobita-cheering');
-        requestAnimationFrame(() => activeVisual.classList.add('nobita-cheering'));
-
-        if (activeVisual === nobitaSvg) {
+        if (nobitaAnimatedMode && nobitaGif.dataset.gifLoaded !== '1') {
           nobitaEyesNormal.classList.add('hidden');
           nobitaEyesHappy.classList.remove('hidden');
           nobitaMouth.setAttribute('d', 'M62 67 Q70 77 78 67 Z');
           nobitaMouth.setAttribute('fill', '#f43f5e');
-
           clearTimeout(nobitaMoodTimer);
           nobitaMoodTimer = setTimeout(() => {
             nobitaEyesHappy.classList.add('hidden');
             nobitaEyesNormal.classList.remove('hidden');
             nobitaMouth.setAttribute('d', 'M64 69 Q70 74 76 69');
             nobitaMouth.setAttribute('fill', 'none');
-          }, 1250);
+          }, 1400);
         }
 
-        const lines = NOBITA_LINES[state.lang];
-        nobitaCaption.textContent = lines[state.nobitaTaps % lines.length];
-
-        const rect = activeVisual.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        spawnShockwave(cx, cy, 120);
-        spawnParticles(cx, cy, ['🚁', '🔔', '✨', '💖', '⭐', '🚀'], 12);
+        const box = nobitaCard.getBoundingClientRect();
+        const cx = box.left + 70;
+        const cy = box.top + box.height / 2;
+        spawnShockwave(cx, cy, 115);
+        spawnParticles(cx, cy, nobitaAnimatedMode ? ['🚁', '🔔', '✨', '💖', '⭐'] : ['🖼️', '✨', '💙'], 10);
         playNobitaChime();
       }
 
-      nobitaCard.addEventListener('click', triggerNobitaAction);
+      nobitaCard.addEventListener('click', toggleNobitaMode);
       nobitaCard.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          triggerNobitaAction();
+          toggleNobitaMode();
         }
       });
+
+      nobitaZoomBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        syncNobitaVisuals();
+        nobitaModal.showModal();
+      });
+
+      nobitaModalToggleBtn.addEventListener('click', () => toggleNobitaMode());
+      nobitaModalStage.addEventListener('click', () => toggleNobitaMode());
 
       /* -------------------------------------------------------
          16. MODALS: VIETQR / BIO QR & PHOTO GALLERY
       -------------------------------------------------------- */
       const qrModal = document.getElementById('qr-modal');
       const tabVietqr = document.getElementById('tab-vietqr');
+      const tabNobitaqr = document.getElementById('tab-nobitaqr');
       const tabBioqr = document.getElementById('tab-bioqr');
       const panelVietqr = document.getElementById('panel-vietqr');
+      const panelNobitaqr = document.getElementById('panel-nobitaqr');
       const panelBioqr = document.getElementById('panel-bioqr');
       const modalBioQrContainer = document.getElementById('modal-bio-qr-container');
       const modalBioUrlText = document.getElementById('modal-bio-url-text');
@@ -3524,24 +3752,24 @@
       }
 
       function switchQrTab(mode) {
-        const isViet = mode === 'vietqr';
         const qrTitle = document.getElementById('qr-modal-title');
         if (qrTitle) {
-          qrTitle.textContent = isViet ? I18N[state.lang].donateTitle : I18N[state.lang].bioQrModalTitle;
+          qrTitle.textContent = mode === 'vietqr'
+            ? I18N[state.lang].donateTitle
+            : (mode === 'nobitaqr' ? 'Chibi Nobita QR Code 💛' : I18N[state.lang].bioQrModalTitle);
         }
-        tabVietqr.setAttribute('aria-selected', String(isViet));
-        tabBioqr.setAttribute('aria-selected', String(!isViet));
-        if (isViet) {
-          tabVietqr.className = 'py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer bg-amber-400 text-slate-950 shadow';
-          tabBioqr.className = 'py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white';
-          panelVietqr.classList.remove('hidden');
-          panelBioqr.classList.add('hidden');
-        } else {
-          tabBioqr.className = 'py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer bg-sky-400 text-slate-950 shadow';
-          tabVietqr.className = 'py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white';
-          panelBioqr.classList.remove('hidden');
-          panelVietqr.classList.add('hidden');
-        }
+        const inactiveCls = 'py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-300 hover:text-white';
+        tabVietqr.className = mode === 'vietqr' ? 'py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-amber-400 text-slate-950 shadow' : inactiveCls;
+        tabNobitaqr.className = mode === 'nobitaqr' ? 'py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-pink-400 text-slate-950 shadow' : inactiveCls;
+        tabBioqr.className = mode === 'bioqr' ? 'py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-sky-400 text-slate-950 shadow' : inactiveCls;
+
+        tabVietqr.setAttribute('aria-selected', String(mode === 'vietqr'));
+        tabNobitaqr.setAttribute('aria-selected', String(mode === 'nobitaqr'));
+        tabBioqr.setAttribute('aria-selected', String(mode === 'bioqr'));
+
+        panelVietqr.classList.toggle('hidden', mode !== 'vietqr');
+        panelNobitaqr.classList.toggle('hidden', mode !== 'nobitaqr');
+        panelBioqr.classList.toggle('hidden', mode !== 'bioqr');
       }
 
       function openQrModal(defaultTab = 'vietqr') {
@@ -3556,9 +3784,10 @@
       });
       document.getElementById('quick-donate-card').addEventListener('click', () => openQrModal('vietqr'));
       document.getElementById('top-qr-btn').addEventListener('click', () => openQrModal('vietqr'));
-      document.getElementById('mobile-qr-card-btn').addEventListener('click', () => openQrModal('bioqr'));
+      document.getElementById('mobile-qr-card-btn').addEventListener('click', () => openQrModal('nobitaqr'));
 
       tabVietqr.addEventListener('click', () => switchQrTab('vietqr'));
+      tabNobitaqr.addEventListener('click', () => switchQrTab('nobitaqr'));
       tabBioqr.addEventListener('click', () => switchQrTab('bioqr'));
 
       document.getElementById('copy-stk-btn').addEventListener('click', () => {
@@ -3576,10 +3805,10 @@
       const galleryThumbs = document.getElementById('gallery-thumbs');
 
       const GALLERY_ITEMS = [
-        { src: MEDIA_CONFIG.coverUrl, fallback: FALLBACK_COVER, captionVi: 'Đêm vũ trụ & Bình yên ✨', captionEn: 'Cosmic Night & Peace ✨' },
-        { src: MEDIA_CONFIG.avatarUrl, fallback: FALLBACK_AVATAR, captionVi: 'Nguyễn An • @nobito_an', captionEn: 'Nguyễn An • @nobito_an' },
-        { src: 'photo1.jpg', fallback: FALLBACK_GALLERY_NEON, captionVi: 'Midnight City Vibes 🌃', captionEn: 'Midnight City Vibes 🌃' },
-        { src: 'photo2.jpg', fallback: FALLBACK_GALLERY_LOFI, captionVi: 'Code & Lo-Fi Chill 🎧', captionEn: 'Code & Lo-Fi Chill 🎧' }
+        { src: MEDIA_CONFIG.avatarUrl, fallback: FALLBACK_AVATAR, captionVi: 'Nguyễn An • @nobito_an 📸', captionEn: 'Nguyễn An • @nobito_an 📸' },
+        { src: MEDIA_CONFIG.coverUrl, fallback: FALLBACK_COVER, captionVi: 'Chiều bình yên & Cối xay gió 🌾', captionEn: 'Peaceful Dusk & Windmill 🌾' },
+        { src: MEDIA_CONFIG.extraPhotoUrl, fallback: FALLBACK_GALLERY_NEON, captionVi: 'Chill Corner • Street Vibe ✨', captionEn: 'Chill Corner • Street Vibe ✨' },
+        { src: MEDIA_CONFIG.nobitaQrUrl, fallback: FALLBACK_GALLERY_LOFI, captionVi: 'Nobita QR & Quà tặng nhỏ 💛', captionEn: 'Nobita QR & Little Gift 💛' }
       ];
 
       function renderGallery() {
@@ -3649,14 +3878,14 @@
         });
       });
 
-      [qrModal, galleryModal].forEach((dlg) => {
+      [qrModal, galleryModal, nobitaModal].forEach((dlg) => {
         dlg.addEventListener('click', (e) => {
           if (e.target === dlg) dlg.close();
         });
       });
 
       /* -------------------------------------------------------
-         17. 60FPS rAF-THROTTLED 3D TILT ENGINE
+         17. 60FPS rAF-THROTTLED 3D TILT + PARALLAX ENGINE
       -------------------------------------------------------- */
       function initInteractiveTilt() {
         document.querySelectorAll('[data-tilt]').forEach((card) => {
@@ -3664,7 +3893,7 @@
           let rafPending = false;
           let lastX = 0;
           let lastY = 0;
-          let lastScale = 1.015;
+          let lastScale = 1.018;
 
           const updateTilt = () => {
             rafPending = false;
@@ -3681,9 +3910,10 @@
 
           card.addEventListener('pointermove', (e) => {
             if (e.pointerType !== 'mouse') return;
+            card.classList.add('tilting');
             lastX = e.clientX;
             lastY = e.clientY;
-            lastScale = 1.015;
+            lastScale = 1.018;
             if (!rafPending) {
               rafPending = true;
               requestAnimationFrame(updateTilt);
@@ -3691,7 +3921,7 @@
           }, { passive: true });
 
           card.addEventListener('pointerdown', (e) => {
-            card.classList.add('touch-active');
+            card.classList.add('touch-active', 'tilting');
             lastX = e.clientX;
             lastY = e.clientY;
             lastScale = 0.985;
@@ -3702,7 +3932,7 @@
           }, { passive: true });
 
           const resetTilt = () => {
-            card.classList.remove('touch-active');
+            card.classList.remove('touch-active', 'tilting');
             card.style.transform = '';
           };
 
