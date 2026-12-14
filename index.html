@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn An (@nobito_an) • Official 3D Bio</title>
-  <meta name="description" content="Trang Bio cá nhân chính thức của Nguyễn An (@nobito_an) — Kết nối mạng xã hội, nghe nhạc chill, nhắn tin ẩn danh và VietQR." />
-  <meta name="theme-color" content="#060914" />
+  <title>Nguyễn An (@nobito_an) • Spatial 3D Bio</title>
+  <meta name="description" content="Trang Bio cá nhân của Nguyễn An (@nobito_an) — Giao diện Spatial Aurora tương tác toàn màn hình cùng Nobita, trình phát nhạc và VietQR." />
+  <meta name="theme-color" content="#050816" />
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1021'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800' font-size='26'%3ENA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23080d1f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800' font-size='26'%3ENA%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,55 +37,50 @@
   <style>
     :root,
     html[data-theme="purple-pink"] {
-      --bg-base: #060914;
+      --bg-base: #050816;
       --accent-1: #6366f1;
       --accent-2: #ec4899;
       --accent-3: #38bdf8;
-      --glow-1: rgba(99, 102, 241, 0.34);
-      --glow-2: rgba(236, 72, 153, 0.28);
-      --glow-3: rgba(56, 189, 248, 0.22);
-      --border-accent: rgba(129, 140, 248, 0.38);
-      --btn-grad: linear-gradient(95deg, #4f7cff 0%, #8b5cf6 48%, #ec4899 100%);
-      --name-grad: linear-gradient(90deg, #fde68a 0%, #93c5fd 52%, #f472b6 100%);
-      --ring-grad: conic-gradient(from 0deg, #38bdf8, #818cf8, #ec4899, #fbbf24, #38bdf8);
-      --theme-label-vi: "Tím - Hồng";
-      --theme-label-en: "Purple - Pink";
+      --glow-1: rgba(99, 102, 241, 0.36);
+      --glow-2: rgba(236, 72, 153, 0.30);
+      --glow-3: rgba(56, 189, 248, 0.24);
+      --border-accent: rgba(129, 140, 248, 0.45);
+      --btn-grad: linear-gradient(95deg, #38bdf8 0%, #6366f1 46%, #ec4899 100%);
+      --name-grad: linear-gradient(95deg, #fef08a 0%, #93c5fd 48%, #f472b6 100%);
+      --ring-grad: conic-gradient(from 0deg, #38bdf8, #818cf8, #ec4899, #fde047, #38bdf8);
     }
 
     html[data-theme="gold-orange"] {
-      --bg-base: #0a0806;
+      --bg-base: #090604;
       --accent-1: #f59e0b;
       --accent-2: #f97316;
       --accent-3: #fde047;
-      --glow-1: rgba(245, 158, 11, 0.34);
-      --glow-2: rgba(249, 115, 22, 0.28);
-      --glow-3: rgba(253, 224, 71, 0.2);
-      --border-accent: rgba(251, 191, 36, 0.42);
-      --btn-grad: linear-gradient(95deg, #f59e0b 0%, #f97316 55%, #ef4444 100%);
-      --name-grad: linear-gradient(90deg, #fef08a 0%, #fbbf24 52%, #fb923c 100%);
-      --ring-grad: conic-gradient(from 0deg, #fde047, #f59e0b, #f97316, #fb7185, #fde047);
-      --theme-label-vi: "Vàng - Cam";
-      --theme-label-en: "Gold - Orange";
+      --glow-1: rgba(245, 158, 11, 0.36);
+      --glow-2: rgba(249, 115, 22, 0.30);
+      --glow-3: rgba(253, 224, 71, 0.22);
+      --border-accent: rgba(251, 191, 36, 0.48);
+      --btn-grad: linear-gradient(95deg, #fde047 0%, #f59e0b 48%, #ef4444 100%);
+      --name-grad: linear-gradient(95deg, #fef9c3 0%, #fbbf24 50%, #fb923c 100%);
+      --ring-grad: conic-gradient(from 0deg, #fef08a, #f59e0b, #f97316, #fb7185, #fef08a);
     }
 
     html[data-theme="cyan-emerald"] {
-      --bg-base: #050c12;
+      --bg-base: #040b11;
       --accent-1: #06b6d4;
       --accent-2: #10b981;
       --accent-3: #67e8f9;
-      --glow-1: rgba(6, 182, 212, 0.34);
-      --glow-2: rgba(16, 185, 129, 0.28);
-      --glow-3: rgba(103, 232, 249, 0.2);
-      --border-accent: rgba(34, 211, 238, 0.4);
-      --btn-grad: linear-gradient(95deg, #0ea5e9 0%, #06b6d4 48%, #10b981 100%);
-      --name-grad: linear-gradient(90deg, #a5f3fc 0%, #34d399 52%, #38bdf8 100%);
-      --ring-grad: conic-gradient(from 0deg, #38bdf8, #06b6d4, #10b981, #a7f3d0, #38bdf8);
-      --theme-label-vi: "Xanh Ngọc";
-      --theme-label-en: "Cyan - Emerald";
+      --glow-1: rgba(6, 182, 212, 0.36);
+      --glow-2: rgba(16, 185, 129, 0.30);
+      --glow-3: rgba(103, 232, 249, 0.22);
+      --border-accent: rgba(34, 211, 238, 0.45);
+      --btn-grad: linear-gradient(95deg, #38bdf8 0%, #06b6d4 48%, #10b981 100%);
+      --name-grad: linear-gradient(95deg, #cffafe 0%, #34d399 50%, #38bdf8 100%);
+      --ring-grad: conic-gradient(from 0deg, #67e8f9, #06b6d4, #10b981, #fde047, #67e8f9);
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -97,94 +92,201 @@
       margin: 0;
       min-height: 100vh;
       background-color: var(--bg-base);
-      color: #f1f5f9;
+      color: #f8fafc;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.5s ease;
+      transition: background-color 0.55s ease;
     }
 
-    /* Cosmic Nebula & Perspective Grid Floor */
-    .cosmic-backdrop {
+    /* Animated Aurora Mesh Background */
+    .aurora-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 65% 48% at 22% 18%, var(--glow-1), transparent 70%),
-        radial-gradient(ellipse 58% 46% at 82% 24%, var(--glow-2), transparent 70%),
-        radial-gradient(ellipse 60% 45% at 50% 92%, var(--glow-3), transparent 72%),
-        var(--bg-base);
-      transition: background 0.6s ease;
+      background: var(--bg-base);
     }
 
-    .cosmic-grid {
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.65;
+      will-change: transform;
+    }
+
+    .aurora-orb-1 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -14%;
+      left: -8%;
+      background: radial-gradient(circle, var(--glow-1), transparent 70%);
+      animation: orbDrift1 16s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 640px;
+      max-height: 640px;
+      top: 12%;
+      right: -10%;
+      background: radial-gradient(circle, var(--glow-2), transparent 70%);
+      animation: orbDrift2 19s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-3 {
+      width: 55vw;
+      height: 42vw;
+      max-width: 720px;
+      max-height: 540px;
+      bottom: -16%;
+      left: 22%;
+      background: radial-gradient(circle, var(--glow-3), transparent 72%);
+      animation: orbDrift3 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDrift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(7vw, 6vh) scale(1.14); }
+    }
+    @keyframes orbDrift2 {
+      0% { transform: translate(0, 0) scale(1.06); }
+      100% { transform: translate(-8vw, 9vh) scale(0.94); }
+    }
+    @keyframes orbDrift3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5vw, -7vh) scale(1.1); }
+    }
+
+    .spatial-grid {
       position: fixed;
-      left: -20%;
-      right: -20%;
-      bottom: -120px;
-      height: 420px;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 46px 46px;
-      transform: perspective(500px) rotateX(64deg);
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 90%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 90%);
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.065) 1px, transparent 0);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
     }
 
+    /* Full Interactive Touch & Stardust Canvas */
     #cosmic-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
     }
 
-    /* Glassmorphism Cards */
-    .glass-card {
-      background: rgba(12, 17, 31, 0.74);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.095);
+    /* Spatial Glassmorphism & Holographic Rim */
+    .glass-bento {
+      background: linear-gradient(155deg, rgba(16, 23, 42, 0.78) 0%, rgba(10, 15, 30, 0.86) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow:
-        0 25px 60px -18px rgba(0, 0, 0, 0.75),
-        0 0 40px -16px var(--glow-1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    }
-
-    .glass-subcard {
-      background: rgba(16, 23, 40, 0.66);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.085);
-      box-shadow:
-        0 10px 30px -12px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
-    }
-
-    .glass-subcard:hover {
-      border-color: var(--border-accent);
-      background: rgba(21, 30, 52, 0.78);
-      box-shadow:
-        0 16px 36px -12px rgba(0, 0, 0, 0.65),
-        0 0 24px -8px var(--glow-1),
+        0 20px 50px -18px rgba(0, 0, 0, 0.78),
+        0 0 36px -18px var(--glow-1),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-bento:hover {
+      border-color: var(--border-accent);
+      box-shadow:
+        0 24px 55px -16px rgba(0, 0, 0, 0.82),
+        0 0 34px -10px var(--glow-1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .glass-pill {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Gradient Text & Theme Buttons */
+    /* Holographic Animated Border Wrapper */
+    .holo-frame {
+      position: relative;
+    }
+
+    .holo-frame::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(from var(--holo-angle, 0deg), rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.55), rgba(236, 72, 153, 0.7), rgba(250, 204, 21, 0.55), rgba(56, 189, 248, 0.7));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.45;
+      pointer-events: none;
+      animation: holoRotate 8s linear infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    .holo-frame:hover::after {
+      opacity: 0.9;
+    }
+
+    @property --holo-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes holoRotate {
+      to { --holo-angle: 360deg; }
+    }
+
+    /* Interactive 3D Tilt & Touch Spring */
+    [data-tilt] {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    [data-tilt]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 62%);
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    [data-tilt]:hover::before,
+    [data-tilt].touch-active::before {
+      opacity: 1;
+    }
+
+    /* Touch Pulse Animation for any card clicked/tapped */
+    @keyframes tapSpring {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.965); }
+      70% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .tap-spring {
+      animation: tapSpring 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gradient Name & Liquid Shimmer CTA */
     .gradient-name {
       background: var(--name-grad);
       -webkit-background-clip: text;
@@ -196,83 +298,67 @@
       background: var(--btn-grad);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 28px -6px var(--glow-1), 0 6px 18px -6px var(--glow-2);
+      box-shadow: 0 12px 30px -6px var(--glow-1), 0 6px 20px -6px var(--glow-2);
     }
 
     .theme-btn-grad::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
-      transform: translateX(-120%);
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.35) 50%, transparent 78%);
+      transform: translateX(-125%);
       transition: transform 0.65s ease;
     }
 
     .theme-btn-grad:hover::after {
-      transform: translateX(120%);
+      transform: translateX(125%);
     }
 
     /* Avatar Glowing Ring */
     .avatar-ring-wrap {
       position: relative;
-      padding: 3px;
+      padding: 3.5px;
       border-radius: 9999px;
       background: var(--ring-grad);
-      box-shadow: 0 0 28px -4px var(--glow-1), 0 0 18px -4px var(--glow-2);
+      box-shadow: 0 0 30px -3px var(--glow-1), 0 0 22px -4px var(--glow-2);
     }
 
     .avatar-ring-glow {
       position: absolute;
-      inset: -6px;
+      inset: -7px;
       border-radius: 9999px;
       background: var(--ring-grad);
-      filter: blur(12px);
-      opacity: 0.45;
+      filter: blur(14px);
+      opacity: 0.5;
       z-index: -1;
-      animation: spinSlow 10s linear infinite;
+      animation: spinSlow 9s linear infinite;
     }
 
-    /* 3D Tilt Specular Glare */
-    [data-tilt] {
-      position: relative;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    /* QR Live Scan Laser */
+    @keyframes qrScanLine {
+      0%, 100% { top: 8%; opacity: 0.75; }
+      50% { top: 88%; opacity: 1; }
     }
 
-    [data-tilt]::before {
-      content: "";
+    .qr-laser {
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), transparent 60%);
-      transition: opacity 0.25s ease;
-      z-index: 2;
-    }
-
-    [data-tilt]:hover::before {
-      opacity: 1;
-    }
-
-    /* Diagonal Light Glare on Portal Cover */
-    .cover-glare::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, transparent 36%, rgba(255, 255, 255, 0.18) 48%, rgba(255, 255, 255, 0.05) 54%, transparent 62%);
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f59e0b, #fde047, #f59e0b, transparent);
+      box-shadow: 0 0 8px #fbbf24;
+      animation: qrScanLine 2.4s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* Animations */
+    /* Core Animations */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
     .animate-vinyl {
-      animation: spinSlow 7s linear infinite;
+      animation: spinSlow 6s linear infinite;
       animation-play-state: paused;
     }
 
@@ -295,15 +381,6 @@
       animation: caretBlink 0.9s steps(1) infinite;
     }
 
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-
-    .float-soft {
-      animation: floatSoft 3.6s ease-in-out infinite;
-    }
-
     @keyframes marqueeSlide {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -313,45 +390,101 @@
       display: inline-flex;
       white-space: nowrap;
       will-change: transform;
-      animation: marqueeSlide 14s linear infinite;
+      animation: marqueeSlide 13s linear infinite;
     }
 
     .marquee-track.paused {
       animation-play-state: paused;
     }
 
-    /* Chibi Flip & Jump */
-    @keyframes chibiJumpFlip {
+    /* =======================================================
+       NOBITA FULL-ANIMATED CHARACTER ANIMATIONS
+    ======================================================== */
+    @keyframes nobitaHover {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .nobita-idle-float {
+      animation: nobitaHover 2.8s ease-in-out infinite;
+      transform-origin: center center;
+    }
+
+    @keyframes copterSpin {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.15); }
+    }
+
+    .takecopter-blade {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: copterSpin 0.16s linear infinite;
+    }
+
+    @keyframes nobitaBlink {
+      0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+      48%, 98% { transform: scaleY(0.08); }
+    }
+
+    .nobita-eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nobitaBlink 4.2s ease-in-out infinite;
+    }
+
+    @keyframes nobitaWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    .nobita-wave-arm {
+      transform-box: fill-box;
+      transform-origin: 20% 80%;
+      animation: nobitaWave 1.6s ease-in-out infinite;
+    }
+
+    @keyframes nobitaCheerJump {
       0% { transform: translateY(0) rotate(0deg) scale(1); }
-      25% { transform: translateY(-22px) rotate(110deg) scale(1.12); }
-      55% { transform: translateY(-28px) rotate(250deg) scale(1.15); }
-      80% { transform: translateY(3px) rotate(360deg) scale(0.95); }
+      20% { transform: translateY(-20px) rotate(-12deg) scale(1.1); }
+      50% { transform: translateY(-28px) rotate(360deg) scale(1.16); }
+      80% { transform: translateY(4px) rotate(360deg) scale(0.95); }
       100% { transform: translateY(0) rotate(360deg) scale(1); }
     }
 
-    .chibi-flipping {
-      animation: chibiJumpFlip 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    .nobita-cheering {
+      animation: nobitaCheerJump 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Floating Mini Heart / Sparkle Particles */
+    @keyframes doorPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    .anywhere-door-aura {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: doorPulse 3s ease-in-out infinite;
+    }
+
+    /* Floating Pop Particles */
     @keyframes popFloat {
-      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
-      100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -46px)) scale(1.35); }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -65px))) scale(1.4) rotate(var(--rot, 25deg)); }
     }
 
     .pop-particle {
       position: fixed;
       pointer-events: none;
-      z-index: 90;
-      animation: popFloat 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 95;
+      animation: popFloat 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Audio Spectrum Bars */
     .eq-bar {
-      width: 3px;
+      width: 3.5px;
       border-radius: 9999px;
-      background: linear-gradient(to top, var(--accent-1), var(--accent-3));
-      transition: height 0.12s ease;
+      background: linear-gradient(to top, var(--accent-1), var(--accent-3), var(--accent-2));
+      transition: height 0.1s ease;
     }
 
     /* Custom Range Slider */
@@ -369,8 +502,8 @@
     input[type="range"].music-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background: #ffffff;
       box-shadow: 0 0 10px var(--accent-3);
@@ -383,8 +516,8 @@
     }
 
     input[type="range"].music-range::-moz-range-thumb {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border: 0;
       border-radius: 999px;
       background: #ffffff;
@@ -392,7 +525,7 @@
       cursor: pointer;
     }
 
-    /* Native Dialog Modern Entrance & Backdrop */
+    /* Native Dialog Transitions */
     dialog.bio-dialog {
       border: none;
       padding: 0;
@@ -403,7 +536,7 @@
       margin: auto;
       overflow: visible;
       opacity: 0;
-      transform: translateY(14px) scale(0.96);
+      transform: translateY(16px) scale(0.95);
       transition:
         opacity 0.25s ease,
         transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -428,9 +561,9 @@
     }
 
     dialog.bio-dialog::backdrop {
-      background: rgba(3, 6, 16, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(3, 6, 16, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
     }
@@ -457,7 +590,7 @@
     @keyframes screenReveal {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.98);
+        transform: translateY(18px) scale(0.975);
       }
       to {
         opacity: 1;
@@ -465,7 +598,12 @@
       }
     }
 
-    /* Reduced Motion Support */
+    /* Focus Visible Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--accent-3);
+      outline-offset: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -478,58 +616,56 @@
       }
     }
 
-    /* Focus Visible Accessibility */
-    :focus-visible {
-      outline: 2px solid var(--accent-3);
-      outline-offset: 2px;
-    }
-
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(8, 12, 24, 0.8);
+      background: rgba(5, 8, 22, 0.85);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.28);
+      background: rgba(148, 163, 184, 0.3);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.5);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500/40 selection:text-white">
-  <!-- Background Visual Layers -->
-  <div class="cosmic-backdrop" aria-hidden="true"></div>
-  <div class="cosmic-grid" aria-hidden="true"></div>
+<body class="antialiased selection:bg-sky-500/35 selection:text-white">
+  <!-- Aurora Mesh & Interactive Touch Canvas -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+  <div class="spatial-grid" aria-hidden="true"></div>
   <canvas id="cosmic-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
-       SCREEN 1: PORTAL CARD (MÀN HÌNH CHÀO)
+       SCREEN 1: SPATIAL HOLOGRAPHIC PORTAL CARD
   ========================================================== -->
   <div id="portal-screen" class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
     <section
       id="portal-card"
       data-tilt
-      data-tilt-max="10"
+      data-tilt-max="11"
       aria-label="Cổng thông tin 3D của Nguyễn An"
-      class="glass-card w-full max-w-[420px] rounded-[28px] overflow-hidden relative transition-all duration-300"
+      class="glass-bento holo-frame w-full max-w-[440px] rounded-[32px] overflow-hidden relative"
     >
-      <!-- Cover Header -->
-      <div class="relative h-36 sm:h-40 overflow-hidden cover-glare">
+      <!-- Dynamic Cover with Light Beam -->
+      <div class="relative h-40 overflow-hidden">
         <img
           src="cover.jpg"
           alt="Ảnh bìa Nguyễn An"
           data-fallback="cover"
-          class="w-full h-full object-cover object-center opacity-85 scale-105"
+          class="w-full h-full object-cover object-center opacity-85 scale-105 transition-transform duration-700 hover:scale-110"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/20 to-[#0c111f]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/25 to-[#0c1122]"></div>
+        <div class="absolute inset-0 bg-gradient-to-tr from-sky-500/15 via-transparent to-pink-500/20 pointer-events-none"></div>
 
-        <!-- Portal Top Badges -->
-        <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-10">
+        <!-- Portal Top Pills -->
+        <div class="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2 z-10">
           <span class="glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold text-emerald-300">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -538,18 +674,29 @@
             <span data-i18n="portalOnline">Online 24/7</span>
           </span>
 
-          <span class="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-sky-200 border-sky-400/30 bg-sky-500/15">
-            <i class="fa-solid fa-gem text-sky-400 text-[10px]"></i>
+          <span class="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-sky-200 border-sky-400/35 bg-sky-500/15">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-[10px]"></i>
             <span>VIP 3D PORTAL</span>
           </span>
         </div>
+
+        <!-- Mini Animated Take-copter Nobita Badge peeking on Cover -->
+        <button
+          id="portal-nobita-peek"
+          type="button"
+          title="Chạm vào Nobita!"
+          class="absolute right-4 bottom-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold backdrop-blur-md hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+        >
+          <span class="inline-block animate-bounce">🚁</span>
+          <span>Nobita Mode</span>
+        </button>
       </div>
 
-      <!-- Avatar & Identity -->
-      <div class="px-6 pb-6 -mt-14 relative z-10 flex flex-col items-center text-center">
-        <div class="relative mb-3">
+      <!-- Profile Center -->
+      <div class="px-6 pb-6 -mt-14 relative z-10 flex flex-col items-center text-center" style="transform: translateZ(24px);">
+        <div class="relative mb-3 cursor-pointer group" id="portal-avatar-tap">
           <div class="avatar-ring-glow"></div>
-          <div class="avatar-ring-wrap w-24 h-24 sm:w-[104px] sm:h-[104px]">
+          <div class="avatar-ring-wrap w-24 h-24 sm:w-[106px] sm:h-[106px] group-hover:scale-105 transition-transform">
             <img
               src="avatar.jpg"
               alt="Ảnh đại diện Nguyễn An"
@@ -557,961 +704,964 @@
               class="w-full h-full rounded-full object-cover bg-slate-900 border-2 border-slate-950"
             />
           </div>
-          <!-- Crown Accent -->
-          <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.85)] text-sm pointer-events-none" aria-hidden="true">
+          <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)] text-sm pointer-events-none" aria-hidden="true">
             <i class="fa-solid fa-crown"></i>
           </span>
-          <!-- Avatar Verified Check -->
           <span
             title="Verified Official"
-            class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px] border-2 border-[#0c111f] shadow-lg"
+            class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px] border-2 border-[#0c1122] shadow-lg"
           >
             <i class="fa-solid fa-check"></i>
           </span>
         </div>
 
-        <!-- Name + Verified Badge -->
-        <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight flex items-center justify-center gap-2">
+        <h1 class="text-2xl sm:text-[29px] font-extrabold tracking-tight flex items-center justify-center gap-2">
           <span class="gradient-name">Nguyễn An</span>
-          <i class="fa-solid fa-circle-check text-sky-400 text-lg drop-shadow-[0_0_10px_rgba(56,189,248,0.6)]" title="Đã xác minh"></i>
+          <i class="fa-solid fa-circle-check text-sky-400 text-lg drop-shadow-[0_0_10px_rgba(56,189,248,0.65)]" title="Đã xác minh"></i>
         </h1>
 
-        <p class="mt-1 text-sm font-medium text-sky-300/90">
-          @nobito_an <span class="text-slate-500 mx-1">•</span> <span class="text-slate-200">Vietnam 🇻🇳</span>
+        <p class="mt-1 text-sm font-medium text-sky-300/95">
+          @nobito_an <span class="text-slate-500 mx-1">•</span> <span class="text-slate-100">Vietnam 🇻🇳</span>
         </p>
 
-        <!-- Portal Info Pill -->
         <div class="mt-3 glass-pill px-3.5 py-1.5 rounded-full inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-slate-300">
-          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-shield-halved text-indigo-400"></i> ID: NA-2026-VN</span>
+          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-shield-halved text-sky-400"></i> ID: NA-2026-VN</span>
           <span class="text-slate-600">•</span>
           <span class="inline-flex items-center gap-1"><i class="fa-solid fa-layer-group text-pink-400"></i> <span data-i18n="portalChannels">6 Channels</span></span>
           <span class="text-slate-600">•</span>
           <span class="inline-flex items-center gap-1"><i class="fa-solid fa-bolt text-amber-400"></i> 3D Bio</span>
         </div>
 
-        <!-- Short Quote -->
-        <p class="mt-3.5 text-[13px] italic text-slate-300/90 leading-relaxed max-w-[320px]" data-i18n="portalBio">
+        <p class="mt-3.5 text-[13px] italic text-slate-300/95 leading-relaxed max-w-[330px]" data-i18n="portalBio">
           "Kết nối đam mê, chia sẻ năng lượng tích cực ✨🚀"
         </p>
 
-        <!-- 6 Social Icons Row -->
-        <div class="mt-5 flex items-center justify-center gap-2.5 flex-wrap" aria-label="6 kênh kết nối nhanh">
-          <!-- TikTok -->
+        <!-- VisionOS / Mac Dock Style 6 Social Icons -->
+        <div class="mt-5 glass-pill px-3 py-2.5 rounded-2xl flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap" aria-label="6 kênh kết nối nhanh">
           <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" title="TikTok • @nobito_an" aria-label="TikTok"
-             class="w-10 h-10 rounded-xl bg-slate-900/95 border border-white/15 flex items-center justify-center text-white shadow-md hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-[0_0_18px_rgba(34,211,238,0.4)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-slate-950 border border-white/15 flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:border-cyan-400/70 hover:shadow-[0_8px_20px_rgba(34,211,238,0.45)] transition-all duration-200">
             <i class="fa-brands fa-tiktok text-base"></i>
           </a>
-          <!-- Facebook -->
           <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Facebook • Nguyễn An" aria-label="Facebook"
-             class="w-10 h-10 rounded-xl bg-[#1877F2] flex items-center justify-center text-white shadow-md hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(24,119,242,0.6)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-[#1877F2] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(24,119,242,0.6)] transition-all duration-200">
             <i class="fa-brands fa-facebook-f text-base"></i>
           </a>
-          <!-- Zalo -->
           <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" title="Zalo • 0777788572" aria-label="Zalo"
-             class="w-10 h-10 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shadow-md hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(0,104,255,0.65)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(0,104,255,0.65)] transition-all duration-200">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.73 1.44 5.17 3.7 6.77-.16 1.38-.73 2.71-1.36 3.63-.21.31.06.72.43.62 1.62-.43 3.24-1.2 4.24-1.78.95.28 1.96.43 2.99.43 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm3.26 11.42H9.07a.55.55 0 0 1-.44-.88l4.08-5.32H9.2a.62.62 0 1 1 0-1.24h5.13a.55.55 0 0 1 .44.88l-4.09 5.32h4.58a.62.62 0 1 1 0 1.24z"/>
             </svg>
           </a>
-          <!-- Instagram -->
           <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Instagram • @nobito_an" aria-label="Instagram"
-             class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-md hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(220,39,67,0.55)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(220,39,67,0.6)] transition-all duration-200">
             <i class="fa-brands fa-instagram text-lg"></i>
           </a>
-          <!-- Locket Widget -->
           <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" title="Locket Widget • @anbeocuti" aria-label="Locket Widget"
-             class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 shadow-md hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(251,191,36,0.6)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(251,191,36,0.65)] transition-all duration-200">
             <i class="fa-solid fa-heart text-base"></i>
           </a>
-          <!-- Gmail -->
           <a href="mailto:nguyenvanan070826@gmail.com" title="Gmail • nguyenvanan070826@gmail.com" aria-label="Gmail"
-             class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white shadow-md hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(239,68,68,0.6)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(239,68,68,0.6)] transition-all duration-200">
             <i class="fa-solid fa-envelope text-base"></i>
           </a>
         </div>
 
-        <!-- Big Gradient CTA Button -->
         <button
           id="enter-bio-btn"
           type="button"
-          class="theme-btn-grad mt-6 w-full py-3.5 px-6 rounded-2xl text-white font-bold text-base tracking-wide flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer"
+          class="theme-btn-grad mt-5 w-full py-3.5 px-6 rounded-2xl text-white font-bold text-base tracking-wide flex items-center justify-center gap-2.5 hover:scale-[1.025] active:scale-[0.97] transition-transform cursor-pointer"
         >
           <span data-i18n="enterBioBtn">Vào Bio ✨</span>
           <i class="fa-solid fa-arrow-right text-sm"></i>
         </button>
 
-        <p class="mt-3.5 text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-bolt text-amber-400"></i>
-          <span data-i18n="portalHint">Chạm vào cổng 3D để mở hồ sơ cá nhân</span>
+        <p class="mt-3 text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-hand-pointer text-sky-400"></i>
+          <span data-i18n="portalHint">Chạm bất kỳ đâu để tạo hiệu ứng &amp; mở hồ sơ</span>
         </p>
       </div>
     </section>
   </div>
 
   <!-- =========================================================
-       SCREEN 2: MAIN 2-COLUMN BIO INTERFACE
+       SCREEN 2: SPATIAL AURORA BENTO DASHBOARD
   ========================================================== -->
-  <div id="main-bio-screen" class="screen-hidden relative z-10 min-h-screen py-3 sm:py-6 px-2.5 sm:px-5 flex flex-col items-center">
-    <div class="glass-card w-full max-w-[1160px] rounded-[28px] overflow-hidden relative">
+  <div id="main-bio-screen" class="screen-hidden relative z-10 min-h-screen py-3 sm:py-5 px-2.5 sm:px-5 flex flex-col items-center gap-4">
 
-      <!-- Cover Banner & Top Bar -->
-      <header class="relative">
-        <!-- Cover Image -->
-        <div class="relative h-52 sm:h-56 w-full overflow-hidden">
-          <img
-            src="cover.jpg"
-            alt="Ảnh bìa Nguyễn An"
-            data-fallback="cover"
-            class="w-full h-full object-cover object-center opacity-75"
-          />
-          <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-[#0c111f]/50 to-[#0c111f]"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#0c111f]/60 via-transparent to-[#0c111f]/60"></div>
+    <!-- Floating Top Command Dock -->
+    <header class="sticky top-3 z-30 w-full max-w-[1200px]">
+      <div class="glass-bento rounded-2xl sm:rounded-full px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <!-- Left Status Cluster -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="statusOnline">Trực tuyến</span>
+          </div>
 
-          <!-- Top-right floating ambient sparkle toggle on cover -->
+          <div class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-200">
+            <i class="fa-regular fa-clock text-sky-400"></i>
+            <span id="vn-clock">--:--:--</span>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-sans font-bold">VN</span>
+          </div>
+
           <button
-            id="sparkle-burst-btn"
+            id="heart-btn"
             type="button"
-            title="Hiệu ứng ngôi sao ✨"
-            aria-label="Hiệu ứng ngôi sao"
-            class="hidden sm:flex absolute right-5 bottom-5 w-10 h-10 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-300 items-center justify-center hover:scale-110 hover:bg-amber-400/25 transition-all cursor-pointer shadow-[0_0_20px_rgba(251,191,36,0.3)] z-10"
+            title="Thả tim cho Nguyễn An"
+            class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-bold text-rose-300 hover:border-rose-400/60 hover:bg-rose-500/15 active:scale-95 transition-all cursor-pointer"
           >
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <i class="fa-solid fa-heart text-rose-400 animate-pulse"></i>
+            <span id="heart-count" class="font-mono">3,698</span>
           </button>
         </div>
 
-        <!-- Top Tool Bar -->
-        <div class="absolute top-0 inset-x-0 z-20 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
-          <!-- Top Bar Left -->
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Status Online -->
-            <div class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span data-i18n="statusOnline">Trực tuyến</span>
-            </div>
-
-            <!-- Real-Time VN Clock -->
-            <div class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-200">
-              <i class="fa-regular fa-clock text-sky-400"></i>
-              <span id="vn-clock">--:--:--</span>
-              <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-sans font-bold">VN</span>
-            </div>
-
-            <!-- Interactive Heart Counter -->
+        <!-- Right Tools Cluster -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1 text-amber-200">
+              <i id="weather-icon" class="fa-solid fa-cloud-sun text-amber-300"></i>
+              <span>23°C</span>
+            </span>
+            <span class="w-px h-3.5 bg-white/15"></span>
             <button
-              id="heart-btn"
+              id="theme-btn"
               type="button"
-              title="Thả tim cho Nguyễn An"
-              class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-bold text-rose-300 hover:border-rose-400/50 hover:bg-rose-500/15 active:scale-95 transition-all cursor-pointer"
+              class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors cursor-pointer"
             >
-              <i class="fa-solid fa-heart text-rose-400 animate-pulse"></i>
-              <span id="heart-count" class="font-mono">3,698</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-sky-400 via-pink-500 to-amber-400 inline-block ring-1 ring-white/40"></span>
+              <span data-i18n="changeTheme">Đổi màu</span>
             </button>
           </div>
 
-          <!-- Top Bar Right -->
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <!-- Weather + Theme Cycle -->
-            <div class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold">
-              <span class="inline-flex items-center gap-1 text-amber-200">
-                <i id="weather-icon" class="fa-solid fa-cloud-sun text-amber-300"></i>
-                <span>23°C</span>
-              </span>
-              <span class="w-px h-3.5 bg-white/15"></span>
-              <button
-                id="theme-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors cursor-pointer"
-              >
-                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-indigo-500 via-pink-500 to-amber-400 inline-block ring-1 ring-white/40"></span>
-                <span data-i18n="changeTheme">Đổi màu</span>
-              </button>
-            </div>
+          <button
+            id="lang-btn"
+            type="button"
+            class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold tracking-wide hover:border-sky-400/60 transition-colors cursor-pointer"
+            title="Chuyển ngôn ngữ VI / EN"
+          >
+            <span id="lang-vi-pill" class="text-sky-400">VI</span>
+            <span class="text-slate-500 mx-0.5">/</span>
+            <span id="lang-en-pill" class="text-slate-400">EN</span>
+          </button>
 
-            <!-- Language VI / EN -->
-            <button
-              id="lang-btn"
-              type="button"
-              class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold tracking-wide hover:border-sky-400/50 transition-colors cursor-pointer"
-              title="Chuyển ngôn ngữ VI / EN"
-            >
-              <span id="lang-vi-pill" class="text-sky-400">VI</span>
-              <span class="text-slate-500 mx-0.5">/</span>
-              <span id="lang-en-pill" class="text-slate-400">EN</span>
-            </button>
+          <button
+            id="top-qr-btn"
+            type="button"
+            class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:border-amber-400/50 transition-colors cursor-pointer"
+          >
+            <i class="fa-solid fa-qrcode text-amber-300"></i>
+            <span data-i18n="btnQr">Mã QR</span>
+          </button>
 
-            <!-- QR Modal Button -->
-            <button
-              id="top-qr-btn"
-              type="button"
-              class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:border-indigo-400/50 transition-colors cursor-pointer"
-            >
-              <i class="fa-solid fa-qrcode text-indigo-300"></i>
-              <span data-i18n="btnQr">Mã QR</span>
-            </button>
-
-            <!-- Share Button -->
-            <button
-              id="share-btn"
-              type="button"
-              class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:border-emerald-400/50 transition-colors cursor-pointer"
-            >
-              <i class="fa-solid fa-share-nodes text-emerald-300"></i>
-              <span data-i18n="btnShare">Chia sẻ</span>
-            </button>
-          </div>
+          <button
+            id="share-btn"
+            type="button"
+            class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:border-emerald-400/50 transition-colors cursor-pointer"
+          >
+            <i class="fa-solid fa-share-nodes text-emerald-300"></i>
+            <span data-i18n="btnShare">Chia sẻ</span>
+          </button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- Main 2-Column Body -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 px-4 sm:px-6 pb-6">
+    <!-- Main Spatial Bento Grid -->
+    <div class="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
-        <!-- =======================================================
-             LEFT COLUMN: SIDEBAR PROFILE & UTILITIES
-        ======================================================== -->
-        <aside class="lg:col-span-4 space-y-4 -mt-14 sm:-mt-16 relative z-10">
+      <!-- =======================================================
+           LEFT SIDEBAR COLUMN
+      ======================================================== -->
+      <aside class="lg:col-span-4 space-y-4">
 
-          <!-- Profile Info Block -->
-          <div class="flex flex-col items-center text-center px-2">
-            <div class="relative mb-2.5">
+        <!-- Bento Card 1: Profile Hero Card -->
+        <section data-tilt data-tilt-max="6" class="glass-bento holo-frame rounded-[26px] overflow-hidden">
+          <!-- Cover Strip -->
+          <div class="relative h-32 sm:h-36 overflow-hidden">
+            <img
+              src="cover.jpg"
+              alt="Ảnh bìa Nguyễn An"
+              data-fallback="cover"
+              class="w-full h-full object-cover object-center opacity-80"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-[#0d1427]/55 to-[#0d1427]"></div>
+            <button
+              id="sparkle-burst-btn"
+              type="button"
+              title="Bắn pháo hoa ngôi sao ✨"
+              aria-label="Hiệu ứng ngôi sao"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center text-xs hover:scale-110 active:scale-95 transition-transform cursor-pointer z-10"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+          </div>
+
+          <div class="px-5 pb-5 -mt-12 relative z-10 flex flex-col items-center text-center">
+            <div class="relative mb-2.5 cursor-pointer group" id="sidebar-avatar-tap">
               <div class="avatar-ring-glow"></div>
-              <div class="avatar-ring-wrap w-24 h-24 sm:w-28 sm:h-28">
+              <div class="avatar-ring-wrap w-24 h-24 group-hover:scale-105 transition-transform">
                 <img
                   src="avatar.jpg"
                   alt="Nguyễn An"
                   data-fallback="avatar"
-                  class="w-full h-full rounded-full object-cover bg-slate-900 border-2 border-[#0c111f]"
+                  class="w-full h-full rounded-full object-cover bg-slate-900 border-2 border-[#0d1427]"
                 />
               </div>
-              <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.85)] text-sm pointer-events-none" aria-hidden="true">
+              <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)] text-sm pointer-events-none" aria-hidden="true">
                 <i class="fa-solid fa-crown"></i>
               </span>
-              <span
-                class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px] border-2 border-[#0c111f] shadow-lg"
-                title="Verified"
-              >
+              <span class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px] border-2 border-[#0d1427] shadow-lg" title="Verified">
                 <i class="fa-solid fa-check"></i>
               </span>
             </div>
 
             <h2 class="text-2xl font-extrabold tracking-tight flex items-center justify-center gap-2">
-              <span class="text-pink-300 text-sm" aria-hidden="true">✨</span>
               <span class="gradient-name">Nguyễn An</span>
               <i class="fa-solid fa-circle-check text-sky-400 text-base" title="Tích xanh xác minh"></i>
             </h2>
 
             <p class="text-xs font-semibold text-sky-300/90 mt-0.5">@nobito_an</p>
 
-            <!-- Typewriter Line -->
+            <!-- Typewriter Bio -->
             <div class="mt-2.5 min-h-[24px] flex items-center justify-center text-[13px] font-medium text-slate-200">
               <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xs mr-1.5"></i>
               <span id="typewriter-text"></span><span class="typewriter-caret" aria-hidden="true"></span>
             </div>
 
-            <!-- 4 Small Profile Tags -->
-            <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-              <span class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
+            <!-- 4 Tags -->
+            <div class="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+              <span class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-location-dot text-rose-400"></i> Vietnam 🇻🇳
               </span>
-              <span class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
+              <span class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-star text-amber-300"></i> Lifestyle
               </span>
-              <span class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
+              <span class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-headphones text-sky-300"></i> Music &amp; Chill
               </span>
-              <span class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-amber-200 border-amber-400/30 bg-amber-500/10 inline-flex items-center gap-1.5">
+              <span class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold text-amber-200 border-amber-400/35 bg-amber-500/10 inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-code text-amber-300"></i> Code &amp; Art
               </span>
             </div>
-          </div>
 
-          <!-- Verified Creator ID Box -->
-          <div class="glass-subcard rounded-2xl p-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 shrink-0">
-                <i class="fa-solid fa-shield-halved"></i>
+            <!-- Verified ID Strip -->
+            <div class="mt-4 w-full rounded-2xl bg-slate-950/55 border border-white/10 p-2.5 flex items-center justify-between gap-2 text-left">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-shield-halved text-xs"></i>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400" data-i18n="creatorIdLabel">VERIFIED CREATOR ID</div>
+                  <div class="text-[11px] font-mono font-bold text-slate-100 truncate">NA-2026-VN • OFFICIAL</div>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="creatorIdLabel">VERIFIED CREATOR ID</div>
-                <div class="text-xs font-mono font-bold text-slate-100 truncate">NA-2026-VN • OFFICIAL</div>
-              </div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono font-bold inline-flex items-center gap-1 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                18ms
+              </span>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono font-bold inline-flex items-center gap-1.5 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              18ms
+          </div>
+        </section>
+
+        <!-- Bento Card 2: Mini Music Player + Live Spectrum -->
+        <section class="glass-bento rounded-2xl p-4 space-y-3" aria-label="Trình phát nhạc nền">
+          <div class="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
+            <span class="text-sky-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-music"></i>
+              <span data-i18n="musicNowPlaying">ĐANG PHÁT NHẠC NỀN</span>
+            </span>
+            <span class="font-mono text-slate-400">
+              <span id="music-current">0:00</span> / <span id="music-duration">1:00</span>
             </span>
           </div>
 
-          <!-- Mini Background Music Player -->
-          <div class="glass-subcard rounded-2xl p-3.5 space-y-2.5" aria-label="Trình phát nhạc nền">
-            <div class="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
-              <span class="text-sky-400 flex items-center gap-1.5">
-                <i class="fa-solid fa-music"></i>
-                <span data-i18n="musicNowPlaying">ĐANG PHÁT NHẠC NỀN</span>
-              </span>
-              <span class="font-mono text-slate-400">
-                <span id="music-current">0:00</span> / <span id="music-duration">1:00</span>
-              </span>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <!-- Spinning Vinyl Disc -->
-              <div id="vinyl-disc" class="animate-vinyl w-11 h-11 rounded-full bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-800 border border-white/20 flex items-center justify-center relative shrink-0 shadow-inner">
-                <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-sky-400 to-pink-500 flex items-center justify-center">
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>
-                </div>
-              </div>
-
-              <!-- Title + Marquee -->
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-bold text-white truncate flex items-center gap-1.5">
-                  <span id="music-title">Chill With An</span>
-                  <span id="music-mode-badge" class="hidden text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">SYNTH</span>
-                </div>
-                <div class="overflow-hidden w-full mt-0.5">
-                  <div id="music-marquee" class="marquee-track paused text-[11px] text-sky-300/90">
-                    <span class="pr-6">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
-                    <span class="pr-6">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Controls -->
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button
-                  id="mute-btn"
-                  type="button"
-                  title="Bật / Tắt tiếng"
-                  aria-label="Bật hoặc tắt tiếng"
-                  class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-colors cursor-pointer"
-                >
-                  <i id="mute-icon" class="fa-solid fa-volume-high"></i>
-                </button>
-                <button
-                  id="play-pause-btn"
-                  type="button"
-                  title="Phát / Tạm dừng nhạc"
-                  aria-label="Phát hoặc tạm dừng nhạc"
-                  class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500 hover:brightness-110 text-white flex items-center justify-center text-xs shadow-lg shadow-sky-500/30 active:scale-95 transition-all cursor-pointer"
-                >
-                  <i id="play-icon" class="fa-solid fa-play ml-0.5"></i>
-                </button>
+          <div class="flex items-center gap-3">
+            <div id="vinyl-disc" class="animate-vinyl w-12 h-12 rounded-full bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-800 border border-white/25 flex items-center justify-center relative shrink-0 shadow-lg">
+              <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-sky-400 to-pink-500 flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>
               </div>
             </div>
 
-            <!-- Progress Bar -->
-            <div class="flex items-center gap-2 pt-0.5">
-              <input
-                id="music-progress"
-                type="range"
-                min="0"
-                max="100"
-                value="0"
-                step="0.1"
-                aria-label="Thanh tiến trình nhạc"
-                class="music-range"
-              />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-white truncate flex items-center gap-1.5">
+                <span id="music-title">Chill With An</span>
+                <span id="music-mode-badge" class="hidden text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">SYNTH</span>
+              </div>
+              <div class="overflow-hidden w-full mt-0.5">
+                <div id="music-marquee" class="marquee-track paused text-[11px] text-sky-300/90">
+                  <span class="pr-6">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
+                  <span class="pr-6">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
+                </div>
+              </div>
             </div>
 
-            <audio id="bg-audio" src="music.mp3" preload="metadata" loop></audio>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                id="mute-btn"
+                type="button"
+                title="Bật / Tắt tiếng"
+                aria-label="Bật hoặc tắt tiếng"
+                class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-colors cursor-pointer"
+              >
+                <i id="mute-icon" class="fa-solid fa-volume-high"></i>
+              </button>
+              <button
+                id="play-pause-btn"
+                type="button"
+                title="Phát / Tạm dừng nhạc"
+                aria-label="Phát hoặc tạm dừng nhạc"
+                class="w-9 h-9 rounded-full theme-btn-grad text-white flex items-center justify-center text-xs active:scale-95 transition-transform cursor-pointer"
+              >
+                <i id="play-icon" class="fa-solid fa-play ml-0.5"></i>
+              </button>
+            </div>
           </div>
 
-          <!-- 3-Column Stats Bar -->
-          <div class="glass-subcard rounded-2xl p-3.5 grid grid-cols-3 divide-x divide-white/10 text-center">
-            <div class="px-1">
-              <div class="text-sm sm:text-base font-extrabold font-mono text-white flex items-center justify-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                <span id="visitor-count">1,440</span>
+          <input
+            id="music-progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Thanh tiến trình nhạc"
+            class="music-range"
+          />
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-wave-square"></i>
+              <span>AUDIO SPECTRUM</span>
+            </span>
+            <div id="audio-spectrum" class="h-6 flex items-end gap-[3px]" aria-hidden="true"></div>
+          </div>
+
+          <audio id="bg-audio" src="music.mp3" preload="metadata" loop></audio>
+        </section>
+
+        <!-- Bento Card 3: 3-Column Stats -->
+        <section class="glass-bento rounded-2xl p-3.5 grid grid-cols-3 divide-x divide-white/10 text-center">
+          <div class="px-1">
+            <div class="text-sm sm:text-base font-extrabold font-mono text-white flex items-center justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span id="visitor-count">1,440</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="statVisits">Lượt ghé thăm</div>
+          </div>
+          <div class="px-1">
+            <div class="text-sm sm:text-base font-extrabold font-mono text-white">6</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="statChannels">Kênh kết nối</div>
+          </div>
+          <div class="px-1">
+            <div class="text-sm sm:text-base font-extrabold font-mono text-white">24/7</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="statOnline">Trực tuyến</div>
+          </div>
+        </section>
+
+        <!-- Bento Card 4: GÓC NUÔI NGƯỜI (VietQR MBBank with Laser Scan) -->
+        <section
+          id="donate-card"
+          data-tilt
+          data-tilt-max="8"
+          class="glass-bento rounded-2xl p-3.5 border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-[#12192d]/85 to-orange-500/10 relative overflow-hidden group cursor-pointer"
+        >
+          <div class="flex items-stretch gap-3">
+            <div class="relative w-[96px] sm:w-[104px] rounded-xl overflow-hidden border border-amber-300/45 bg-white shrink-0 shadow-lg">
+              <img
+                src="qr.jpg"
+                alt="Mã VietQR MBBank NGUYEN VAN AN 0333055067"
+                data-fallback="qr"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="qr-laser"></div>
+              <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-950/85 text-[9px] font-bold text-amber-300 whitespace-nowrap border border-amber-400/40">
+                VIETQR
+              </span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
+                  <span>🍚</span>
+                  <span data-i18n="donateBadge">GÓC NUÔI NGƯỜI</span>
+                </span>
+                <h3 class="mt-1.5 text-[13px] font-extrabold text-white leading-snug" data-i18n="donateTitle">
+                  Ủng hộ cho Nguyễn An ít lúa 🍚
+                </h3>
+                <p class="mt-1 text-[11px] text-slate-300 leading-snug" data-i18n="donateDesc">
+                  Chạm vào để phóng to mã VietQR / MBBank
+                </p>
               </div>
-              <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="statVisits">Lượt ghé thăm</div>
+
+              <button
+                id="open-vietqr-btn"
+                type="button"
+                class="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
+              >
+                <span data-i18n="openQrBtn">Mở mã QR</span>
+                <span>💛</span>
+              </button>
             </div>
-            <div class="px-1">
-              <div class="text-sm sm:text-base font-extrabold font-mono text-white">6</div>
-              <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="statChannels">Kênh kết nối</div>
+          </div>
+        </section>
+
+        <!-- Bento Card 5: Quick Connect Pro -->
+        <section class="glass-bento rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-satellite-dish text-sky-400"></i>
+              <span>QUICK CONNECT</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">1-TAP</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              id="save-vcard-btn"
+              type="button"
+              class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-sky-400/50 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
+            >
+              <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-address-card text-sm"></i>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-bold text-white truncate" data-i18n="saveContact">Lưu Danh Bạ</span>
+                <span class="block text-[10px] text-slate-400 truncate" data-i18n="saveContactSub">Tải vCard (.vcf)</span>
+              </span>
+            </button>
+
+            <button
+              id="copy-bio-link-btn"
+              type="button"
+              class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-pink-400/50 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
+            >
+              <span class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-link text-sm"></i>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-bold text-white truncate" data-i18n="copyLink">Copy Link</span>
+                <span class="block text-[10px] text-slate-400 truncate">@nobito_an</span>
+              </span>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- =======================================================
+           RIGHT MAIN CONTENT COLUMN
+      ======================================================== -->
+      <main class="lg:col-span-8 space-y-4">
+
+        <!-- Bento Card A: Anonymous Direct Message -->
+        <section class="glass-bento rounded-2xl p-4 sm:p-5 border-sky-400/30 bg-gradient-to-r from-sky-500/12 via-[#10182e]/85 to-indigo-500/12" aria-labelledby="dm-heading">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+                <i class="fa-regular fa-paper-plane"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="dm-heading" class="text-sm sm:text-base font-extrabold text-white" data-i18n="dmTitle">
+                    Gửi tin nhắn cho Nguyễn An
+                  </h3>
+                  <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[10px] font-bold tracking-wide uppercase">
+                    DIRECT / ẨN DANH
+                  </span>
+                </div>
+                <p class="text-xs text-slate-300/90 mt-0.5" data-i18n="dmSubtitle">
+                  Để lại câu hỏi, lời nhắn hoặc kết nối công việc ⚡
+                </p>
+              </div>
             </div>
-            <div class="px-1">
-              <div class="text-sm sm:text-base font-extrabold font-mono text-white">24/7</div>
-              <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="statOnline">Trực tuyến</div>
+            <span id="dm-sent-counter" class="hidden text-[11px] font-mono text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 rounded-full"></span>
+          </div>
+
+          <form id="dm-form" class="flex flex-col sm:flex-row gap-2.5">
+            <label for="dm-input" class="sr-only">Nhập tin nhắn ẩn danh gửi cho Nguyễn An</label>
+            <input
+              id="dm-input"
+              type="text"
+              maxlength="280"
+              autocomplete="off"
+              placeholder="Nhập lời nhắn ẩn danh của bạn cho Nguyễn An..."
+              class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950/75 border border-white/15 focus:border-sky-400/80 focus:outline-none focus:ring-2 focus:ring-sky-400/25 text-sm text-white placeholder:text-slate-400 transition-all"
+            />
+            <button
+              type="submit"
+              class="theme-btn-grad px-5 py-2.5 rounded-xl text-white font-bold text-sm inline-flex items-center justify-center gap-2 shrink-0 hover:scale-[1.03] active:scale-[0.97] transition-transform cursor-pointer"
+            >
+              <span data-i18n="dmSendBtn">Gửi ngay</span>
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+
+          <div id="dm-feedback" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2 min-w-0">
+              <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+              <span id="dm-feedback-text" class="truncate"></span>
+            </span>
+            <span class="text-[10px] font-mono text-emerald-300 shrink-0">SENT ✓</span>
+          </div>
+        </section>
+
+        <!-- Bento Card B: 6 Social Channels (2 Columns) -->
+        <section class="glass-bento rounded-2xl p-4 sm:p-5" aria-labelledby="social-heading">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <h3 id="social-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-300" data-i18n="socialHeading">
+                KẾT NỐI MẠNG XÃ HỘI
+              </h3>
+              <span id="time-greeting-pill" class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-sky-300">
+                🌙 Buổi tối thư giãn nhé!
+              </span>
             </div>
+            <span class="text-[11px] text-slate-400 font-mono">6 CHANNELS</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+            <!-- 1. TikTok -->
+            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(34,211,238,0.22)]">
+              <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-12 h-12 rounded-xl bg-slate-950 border border-white/20 flex items-center justify-center text-white text-xl shrink-0 shadow-md group-hover:scale-105 group-hover:border-cyan-400/60 transition-all">
+                  <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">TikTok</span>
+                    <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-bold">VIDEOS</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate mt-0.5">@nobito_an • Follow me...</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+                <button type="button" data-copy="@nobito_an" data-copy-label="TikTok ID" title="Copy @nobito_an" aria-label="Sao chép TikTok ID"
+                        class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" title="Mở TikTok" aria-label="Mở TikTok"
+                   class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 2. Facebook -->
+            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(24,119,242,0.28)]">
+              <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-12 h-12 rounded-xl bg-[#1877F2] flex items-center justify-center text-white text-xl shrink-0 shadow-md shadow-blue-600/35 group-hover:scale-105 transition-transform">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">Facebook</span>
+                    <span class="px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-bold">PERSONAL</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate mt-0.5" data-i18n="fbDesc">Kết bạn &amp; nhắn tin cho mình...</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+                <button type="button" data-copy="https://www.facebook.com/vna.anz/" data-copy-label="Facebook Link" title="Copy link Facebook" aria-label="Sao chép link Facebook"
+                        class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Mở Facebook" aria-label="Mở Facebook"
+                   class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. Zalo -->
+            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(0,104,255,0.28)]">
+              <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-12 h-12 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shrink-0 shadow-md shadow-sky-600/35 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.73 1.44 5.17 3.7 6.77-.16 1.38-.73 2.71-1.36 3.63-.21.31.06.72.43.62 1.62-.43 3.24-1.2 4.24-1.78.95.28 1.96.43 2.99.43 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm3.26 11.42H9.07a.55.55 0 0 1-.44-.88l4.08-5.32H9.2a.62.62 0 1 1 0-1.24h5.13a.55.55 0 0 1 .44.88l-4.09 5.32h4.58a.62.62 0 1 1 0 1.24z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">Zalo</span>
+                    <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-bold">CHAT 24/7</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate mt-0.5" data-i18n="zaloDesc">SĐT: 0777788572 • Nhắn tin trực tiếp...</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+                <button type="button" data-copy="0777788572" data-copy-label="SĐT Zalo" title="Copy SĐT 0777788572" aria-label="Sao chép số điện thoại Zalo"
+                        class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" title="Mở Zalo" aria-label="Mở Zalo"
+                   class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. Instagram -->
+            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(220,39,67,0.28)]">
+              <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white text-2xl shrink-0 shadow-md shadow-pink-600/35 group-hover:scale-105 transition-transform">
+                  <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">Instagram</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-300 text-[10px] font-bold">PHOTOS</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate mt-0.5" data-i18n="igDesc">@nobito_an • Stories mỗi ngày...</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+                <button type="button" data-copy="@nobito_an" data-copy-label="Instagram" title="Copy @nobito_an" aria-label="Sao chép Instagram username"
+                        class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Mở Instagram" aria-label="Mở Instagram"
+                   class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 5. Locket Widget -->
+            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(245,158,11,0.28)]">
+              <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 text-xl shrink-0 shadow-md shadow-amber-500/35 group-hover:scale-105 transition-transform">
+                  <i class="fa-solid fa-heart"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">Locket Widget</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">HOT 🔥</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate mt-0.5">@anbeocuti • Add Locket...</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+                <button type="button" data-copy="@anbeocuti" data-copy-label="Locket ID" title="Copy @anbeocuti" aria-label="Sao chép Locket ID"
+                        class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" title="Mở Locket Widget" aria-label="Mở Locket Widget"
+                   class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 6. Gmail -->
+            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(239,68,68,0.28)]">
+              <a href="mailto:nguyenvanan070826@gmail.com" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white text-xl shrink-0 shadow-md shadow-red-600/35 group-hover:scale-105 transition-transform">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">Gmail</span>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[10px] font-bold">CONTACT</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate mt-0.5">nguyenvanan070826@gmail.com</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-1.5 shrink-0 relative z-10">
+                <button type="button" data-copy="nguyenvanan070826@gmail.com" data-copy-label="Gmail" title="Copy email" aria-label="Sao chép địa chỉ email"
+                        class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <a href="mailto:nguyenvanan070826@gmail.com" title="Gửi Gmail" aria-label="Gửi Gmail"
+                   class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Bento Card C: CÁC MỤC KHÁC + NOBITA ANIMATED STAGE -->
+        <section class="glass-bento rounded-2xl p-4 sm:p-5 space-y-4" aria-labelledby="others-heading">
+          <div class="flex items-center gap-2.5">
+            <h3 id="others-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-300" data-i18n="othersHeading">
+              CÁC MỤC KHÁC
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-semibold">
+              ✨ <span data-i18n="othersTag">Tiện ích &amp; Dịch vụ</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Utility 1: Quick Donate -->
+            <button
+              id="quick-donate-card"
+              type="button"
+              data-tilt
+              data-tilt-max="8"
+              class="glass-bento rounded-2xl p-3.5 border-amber-400/35 bg-gradient-to-r from-amber-500/12 to-orange-500/5 flex items-center gap-3 text-left cursor-pointer group"
+            >
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-lg shrink-0 shadow-md shadow-amber-500/25 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-bowl-rice"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wide text-amber-300" data-i18n="quickDonateLabel">NUÔI NGUYỄN AN</span>
+                  <span class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-extrabold">HOT</span>
+                </div>
+                <p class="text-xs font-bold text-white truncate mt-0.5" data-i18n="quickDonateSub">
+                  MBBank • STK 0333055067 • Mở VietQR
+                </p>
+              </div>
+              <i class="fa-solid fa-chevron-right text-xs text-amber-300/70 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+            <!-- Utility 2: Photo Gallery -->
+            <button
+              id="gallery-card-btn"
+              type="button"
+              data-tilt
+              data-tilt-max="8"
+              class="glass-bento rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+            >
+              <div class="relative w-12 h-11 rounded-xl overflow-hidden border border-white/20 shrink-0">
+                <img
+                  src="cover.jpg"
+                  alt="Xem bộ sưu tập ảnh"
+                  data-fallback="cover"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+                <span class="absolute bottom-0.5 right-0.5 px-1.5 py-[1px] rounded bg-slate-950/85 text-[9px] font-bold text-sky-300 border border-white/15">
+                  4
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wide text-sky-300 flex items-center gap-1.5">
+                  <i class="fa-regular fa-images"></i>
+                  <span>PHOTO GALLERY</span>
+                </div>
+                <p class="text-xs font-bold text-white truncate mt-0.5" data-i18n="gallerySub">
+                  Khoảnh khắc &amp; Vibe ⚡
+                </p>
+              </div>
+              <i class="fa-solid fa-expand text-xs text-slate-400 group-hover:text-white transition-colors"></i>
+            </button>
+
+            <!-- Utility 3: Current Mood -->
+            <button
+              id="mood-card-btn"
+              type="button"
+              data-tilt
+              data-tilt-max="8"
+              class="glass-bento rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+            >
+              <div id="mood-icon-box" class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-400/35 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                🔥
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-400 flex items-center gap-1">
+                  <i class="fa-solid fa-bolt text-amber-400"></i>
+                  <span>CURRENT MOOD</span>
+                </div>
+                <p id="mood-text" class="text-xs font-bold text-white truncate mt-0.5">
+                  Full năng lượng • Bấm đổi
+                </p>
+              </div>
+              <i class="fa-solid fa-arrows-rotate text-xs text-slate-400 group-hover:rotate-90 transition-transform duration-300"></i>
+            </button>
+
+            <!-- Utility 4: Mobile QR -->
+            <button
+              id="mobile-qr-card-btn"
+              type="button"
+              data-tilt
+              data-tilt-max="8"
+              class="glass-bento rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+            >
+              <div id="mini-bio-qr-box" class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform"></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-extrabold text-white" data-i18n="scanMobileTitle">Quét trên điện thoại</div>
+                <p class="text-[11px] text-slate-400 truncate mt-0.5" data-i18n="scanMobileSub">Mở nhanh trang Bio</p>
+              </div>
+              <i class="fa-solid fa-qrcode text-xs text-slate-400 group-hover:text-sky-300 transition-colors"></i>
+            </button>
           </div>
 
           <!-- ===================================================
-               MỤC 2: GÓC NUÔI NGƯỜI (DONATE / VIETQR)
+               FULL-ANIMATED NOBITA INTERACTIVE STAGE
+               (Thay thế Spider-Man bằng Nobita ảnh động!)
           ==================================================== -->
           <div
-            id="donate-card"
+            id="nobita-card"
+            role="button"
+            tabindex="0"
             data-tilt
             data-tilt-max="7"
-            class="glass-subcard rounded-2xl p-3.5 border-amber-400/30 bg-gradient-to-br from-amber-500/10 via-[#12192b]/85 to-orange-500/10 relative overflow-hidden group cursor-pointer"
+            aria-label="Nhân vật Nobita ảnh động tương tác, chạm vào để bay lên và bắn sao"
+            class="glass-bento holo-frame rounded-2xl p-4 sm:p-5 relative overflow-hidden cursor-pointer select-none border-sky-400/40 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group"
           >
-            <div class="flex items-stretch gap-3">
-              <!-- QR Thumbnail -->
-              <div class="relative w-[96px] sm:w-[104px] rounded-xl overflow-hidden border border-amber-300/35 bg-white shrink-0 shadow-md">
-                <img
-                  src="qr.jpg"
-                  alt="Mã VietQR MBBank NGUYEN VAN AN 0333055067"
-                  data-fallback="qr"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-950/85 text-[9px] font-bold text-amber-300 whitespace-nowrap border border-amber-400/40">
-                  3D QR
-                </span>
-              </div>
+            <!-- Animated Sky Clouds, Anywhere Door Glow & Stars Backdrop -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Soft Glowing Anywhere Door Frame on Left -->
+              <g class="anywhere-door-aura">
+                <rect x="24" y="18" width="84" height="124" rx="10" fill="rgba(236, 72, 153, 0.14)" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="33" y="27" width="66" height="106" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#fbbf24" stroke-width="1"/>
+                <circle cx="88" cy="82" r="4" fill="#fde047"/>
+              </g>
+              <!-- Decorative Orbit & Clouds -->
+              <path d="M140 132 Q 330 35 630 105" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.4" stroke-dasharray="5 5"/>
+              <path d="M110 38 Q 360 120 630 36" fill="none" stroke="rgba(250,204,21,0.28)" stroke-width="1.2"/>
+              <circle cx="520" cy="34" r="2.5" fill="#fde047" opacity="0.85"/>
+              <circle cx="585" cy="70" r="2" fill="#7dd3fc" opacity="0.85"/>
+              <circle cx="460" cy="128" r="2.2" fill="#f9a8d4" opacity="0.85"/>
+            </svg>
 
-              <!-- Donate Text & Action -->
-              <div class="flex-1 min-w-0 flex flex-col justify-between">
-                <div>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
-                    <span>🍚</span>
-                    <span data-i18n="donateBadge">GÓC NUÔI NGƯỜI</span>
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <!-- Animated Nobita Stage Box -->
+                <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border border-sky-300/35 flex items-center justify-center shrink-0 shadow-[0_0_28px_rgba(56,189,248,0.35)]">
+                  <!-- Custom Full-Animated Chibi Nobita SVG (Spinning Take-copter, Blinking Eyes, Waving Arm) -->
+                  <svg id="nobita-svg" class="w-20 h-20 nobita-idle-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" viewBox="0 0 140 140" aria-hidden="true">
+                    <!-- Take-Copter (Chong chóng tre) -->
+                    <g>
+                      <rect x="68.5" y="15" width="3" height="12" rx="1.5" fill="#fbbf24"/>
+                      <ellipse cx="70" cy="15" rx="22" ry="3.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" class="takecopter-blade"/>
+                      <circle cx="70" cy="15" r="3" fill="#f59e0b"/>
+                    </g>
+
+                    <!-- Hair Back & Head -->
+                    <circle cx="70" cy="54" r="27" fill="#1e293b"/>
+                    <circle cx="70" cy="57" r="24.5" fill="#ffe0bd"/>
+
+                    <!-- Hair Front Bangs -->
+                    <path d="M45 50 C48 29, 92 29, 95 50 C88 39, 77 45, 70 39 C63 45, 52 39, 45 50 Z" fill="#0f172a"/>
+
+                    <!-- Cute Ears -->
+                    <circle cx="44" cy="59" r="5" fill="#ffd5a6"/>
+                    <circle cx="96" cy="59" r="5" fill="#ffd5a6"/>
+
+                    <!-- Normal Blinking Eyes (Hidden when cheering) -->
+                    <g id="nobita-eyes-normal" class="nobita-eye-blink">
+                      <ellipse cx="59" cy="57" rx="4.5" ry="5.5" fill="#ffffff"/>
+                      <ellipse cx="81" cy="57" rx="4.5" ry="5.5" fill="#ffffff"/>
+                      <circle cx="60" cy="57.5" r="2.7" fill="#0f172a"/>
+                      <circle cx="82" cy="57.5" r="2.7" fill="#0f172a"/>
+                      <circle cx="61" cy="56" r="1.1" fill="#ffffff"/>
+                      <circle cx="83" cy="56" r="1.1" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Happy Cheering Crescent Eyes (^ ^) shown on tap -->
+                    <g id="nobita-eyes-happy" class="hidden">
+                      <path d="M54 58 Q59 52 64 58" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M76 58 Q81 52 86 58" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Nobita Iconic Round Glasses -->
+                    <g fill="none" stroke="#0f172a" stroke-width="2.6">
+                      <circle cx="59" cy="57" r="9.5" fill="rgba(255,255,255,0.14)"/>
+                      <circle cx="81" cy="57" r="9.5" fill="rgba(255,255,255,0.14)"/>
+                      <line x1="68.5" y1="57" x2="71.5" y2="57"/>
+                      <line x1="46" y1="56" x2="49.5" y2="57"/>
+                      <line x1="90.5" y1="57" x2="94" y2="56"/>
+                    </g>
+                    <!-- Lens Glint -->
+                    <line x1="54" y1="52" x2="57" y2="55" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+                    <line x1="76" y1="52" x2="79" y2="55" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+                    <!-- Rosy Cheeks & Smile -->
+                    <ellipse cx="51" cy="65" rx="3.8" ry="2" fill="#fda4af" opacity="0.75"/>
+                    <ellipse cx="89" cy="65" rx="3.8" ry="2" fill="#fda4af" opacity="0.75"/>
+                    <path id="nobita-mouth" d="M64 69 Q70 74 76 69" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+
+                    <!-- Yellow Polo Shirt Body -->
+                    <path d="M50 82 C48 97, 50 107, 52 108 L88 108 C90 107, 92 97, 90 82 Z" fill="#facc15" stroke="#eab308" stroke-width="1.2"/>
+                    <!-- White Collar -->
+                    <path d="M58 81 L70 88 L82 81 L76 78 L70 83 L64 78 Z" fill="#ffffff"/>
+
+                    <!-- Waving Right Arm -->
+                    <g class="nobita-wave-arm">
+                      <path d="M89 85 L106 72 L102 66 L86 78 Z" fill="#facc15"/>
+                      <circle cx="106" cy="67" r="5" fill="#ffe0bd"/>
+                    </g>
+
+                    <!-- Left Arm -->
+                    <path d="M51 85 L38 97 L43 102 L54 91 Z" fill="#facc15"/>
+                    <circle cx="40" cy="100" r="5" fill="#ffe0bd"/>
+
+                    <!-- Navy Shorts & Shoes -->
+                    <rect x="52" y="106" width="36" height="14" rx="4" fill="#1e3a8a"/>
+                    <rect x="56" y="120" width="8" height="7" fill="#ffe0bd"/>
+                    <rect x="76" y="120" width="8" height="7" fill="#ffe0bd"/>
+                    <ellipse cx="59" cy="129" rx="8" ry="4.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
+                    <ellipse cx="81" cy="129" rx="8" ry="4.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
+                  </svg>
+
+                  <!-- Floating Doraemon Bell Sparkle -->
+                  <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-amber-400 border-2 border-slate-950 flex items-center justify-center text-xs shadow-lg animate-bounce">
+                    🔔
                   </span>
-                  <h3 class="mt-1.5 text-[13px] font-extrabold text-white leading-snug" data-i18n="donateTitle">
-                    Ủng hộ cho Nguyễn An ít lúa 🍚
-                  </h3>
-                  <p class="mt-1 text-[11px] text-slate-300 leading-snug" data-i18n="donateDesc">
-                    Chạm vào để phóng to mã VietQR / MBBank
-                  </p>
                 </div>
 
-                <button
-                  id="open-vietqr-btn"
-                  type="button"
-                  class="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
-                >
-                  <span data-i18n="openQrBtn">Mở mã QR</span>
-                  <span>💛</span>
-                </button>
+                <!-- Nobita Dialogue & Info -->
+                <div class="text-left">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/40 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider">
+                    <span>🚁</span>
+                    <span>NOBITA ANIME • @NOBITO_AN</span>
+                  </span>
+                  <h4 class="text-sm sm:text-base font-extrabold text-white mt-1.5 flex items-center gap-2">
+                    <span>Nobita Future Vibe</span>
+                    <span class="text-amber-300 text-xs font-semibold">• Chạm ngay!</span>
+                  </h4>
+                  <p id="nobita-caption" class="text-xs text-sky-100/90 mt-0.5 leading-relaxed" data-i18n="nobitaHint">
+                    Chạm vào Nobita để cất cánh chong chóng tre &amp; tung sao ✨🚁
+                  </p>
+                </div>
+              </div>
+
+              <!-- Combo Counter -->
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1.5 border-amber-400/35">
+                  <i class="fa-solid fa-star"></i>
+                  <span id="nobita-tap-count">0</span>x
+                </span>
               </div>
             </div>
           </div>
+        </section>
 
-          <!-- QUICK CONNECT & LIVE RADAR + AUDIO SPECTRUM -->
-          <div class="glass-subcard rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-satellite-dish text-sky-400"></i>
-                <span>QUICK CONNECT &amp; LIVE RADAR</span>
-              </span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">PRO</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <!-- Save Contact (.vcf) -->
-              <button
-                id="save-vcard-btn"
-                type="button"
-                class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-sky-400/40 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
-              >
-                <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <i class="fa-solid fa-address-card text-sm"></i>
-                </span>
-                <span class="min-w-0">
-                  <span class="block text-xs font-bold text-white truncate" data-i18n="saveContact">Lưu Danh Bạ</span>
-                  <span class="block text-[10px] text-slate-400 truncate" data-i18n="saveContactSub">Tải vCard 1 chạm</span>
-                </span>
-              </button>
-
-              <!-- Copy Bio Link -->
-              <button
-                id="copy-bio-link-btn"
-                type="button"
-                class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-pink-400/40 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
-              >
-                <span class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <i class="fa-solid fa-link text-sm"></i>
-                </span>
-                <span class="min-w-0">
-                  <span class="block text-xs font-bold text-white truncate" data-i18n="copyLink">Copy Link</span>
-                  <span class="block text-[10px] text-slate-400 truncate">@nobito_an</span>
-                </span>
-              </button>
-            </div>
-
-            <!-- Audio Spectrum Visualizer Strip -->
-            <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-sliders"></i>
-                  <span>AUDIO SPECTRUM</span>
-                </div>
-                <div class="text-[10px] text-slate-400 font-mono mt-0.5">60 FPS • 3D Engine Ready</div>
-              </div>
-              <div id="audio-spectrum" class="h-7 flex items-end gap-[3px]" aria-hidden="true"></div>
-            </div>
-          </div>
-        </aside>
-
-        <!-- =======================================================
-             RIGHT COLUMN: MAIN CONTENT
-        ======================================================== -->
-        <main class="lg:col-span-8 space-y-5 lg:pt-2">
-
-          <!-- Direct / Anonymous Message Card -->
-          <section class="glass-subcard rounded-2xl p-4 sm:p-5 border-sky-400/25 bg-gradient-to-r from-sky-500/10 via-[#10182d]/85 to-indigo-500/10" aria-labelledby="dm-heading">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(56,189,248,0.25)]">
-                  <i class="fa-regular fa-paper-plane"></i>
-                </div>
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 id="dm-heading" class="text-sm sm:text-base font-extrabold text-white" data-i18n="dmTitle">
-                      Gửi tin nhắn cho Nguyễn An
-                    </h3>
-                    <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[10px] font-bold tracking-wide uppercase">
-                      DIRECT / ẨN DANH
-                    </span>
-                  </div>
-                  <p class="text-xs text-slate-300/90 mt-0.5" data-i18n="dmSubtitle">
-                    Để lại câu hỏi, lời nhắn hoặc kết nối công việc ⚡
-                  </p>
-                </div>
-              </div>
-              <span id="dm-sent-counter" class="hidden text-[11px] font-mono text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 rounded-full"></span>
-            </div>
-
-            <form id="dm-form" class="flex flex-col sm:flex-row gap-2.5">
-              <label for="dm-input" class="sr-only">Nhập tin nhắn ẩn danh gửi cho Nguyễn An</label>
-              <input
-                id="dm-input"
-                type="text"
-                maxlength="280"
-                autocomplete="off"
-                placeholder="Nhập lời nhắn ẩn danh của bạn cho Nguyễn An..."
-                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/15 focus:border-sky-400/70 focus:outline-none focus:ring-2 focus:ring-sky-400/25 text-sm text-white placeholder:text-slate-400 transition-all"
-              />
-              <button
-                type="submit"
-                class="theme-btn-grad px-5 py-2.5 rounded-xl text-white font-bold text-sm inline-flex items-center justify-center gap-2 shrink-0 hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer"
-              >
-                <span data-i18n="dmSendBtn">Gửi ngay</span>
-                <i class="fa-solid fa-paper-plane text-xs"></i>
-              </button>
-            </form>
-
-            <!-- Recent Sent Confirmation Pill -->
-            <div id="dm-feedback" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2 min-w-0">
-                <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
-                <span id="dm-feedback-text" class="truncate"></span>
-              </span>
-              <span class="text-[10px] font-mono text-emerald-300 shrink-0">SENT ✓</span>
-            </div>
-          </section>
-
-          <!-- Social Connections Grid (6 Channels in 2 Columns) -->
-          <section aria-labelledby="social-heading">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <div class="flex items-center gap-2.5">
-                <h3 id="social-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-300" data-i18n="socialHeading">
-                  KẾT NỐI MẠNG XÃ HỘI
-                </h3>
-                <span id="time-greeting-pill" class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-sky-300">
-                  🌙 Buổi tối thư giãn nhé!
-                </span>
-              </div>
-              <span class="text-[11px] text-slate-400 font-mono">6 / 6 ACTIVE</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-
-              <!-- 1. TikTok -->
-              <article data-tilt data-tilt-max="8" class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 group">
-                <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-xl bg-slate-950 border border-white/15 flex items-center justify-center text-white text-xl shrink-0 shadow-md group-hover:border-cyan-400/50 transition-colors">
-                    <i class="fa-brands fa-tiktok"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white">TikTok</span>
-                      <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-bold">VIDEOS</span>
-                    </div>
-                    <p class="text-xs text-slate-400 truncate mt-0.5">@nobito_an • Follow me...</p>
-                  </div>
-                </a>
-                <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-                  <button type="button" data-copy="@nobito_an" data-copy-label="TikTok ID" title="Copy @nobito_an" aria-label="Sao chép TikTok ID"
-                          class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                  <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" title="Mở TikTok" aria-label="Mở TikTok"
-                     class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 2. Facebook -->
-              <article data-tilt data-tilt-max="8" class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 group">
-                <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-xl bg-[#1877F2] flex items-center justify-center text-white text-xl shrink-0 shadow-md shadow-blue-600/30">
-                    <i class="fa-brands fa-facebook-f"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white">Facebook</span>
-                      <span class="px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-bold">PERSONAL</span>
-                    </div>
-                    <p class="text-xs text-slate-400 truncate mt-0.5" data-i18n="fbDesc">Kết bạn &amp; nhắn tin cho mình...</p>
-                  </div>
-                </a>
-                <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-                  <button type="button" data-copy="https://www.facebook.com/vna.anz/" data-copy-label="Facebook Link" title="Copy link Facebook" aria-label="Sao chép link Facebook"
-                          class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                  <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Mở Facebook" aria-label="Mở Facebook"
-                     class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 3. Zalo -->
-              <article data-tilt data-tilt-max="8" class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 group">
-                <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shrink-0 shadow-md shadow-sky-600/30">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.73 1.44 5.17 3.7 6.77-.16 1.38-.73 2.71-1.36 3.63-.21.31.06.72.43.62 1.62-.43 3.24-1.2 4.24-1.78.95.28 1.96.43 2.99.43 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm3.26 11.42H9.07a.55.55 0 0 1-.44-.88l4.08-5.32H9.2a.62.62 0 1 1 0-1.24h5.13a.55.55 0 0 1 .44.88l-4.09 5.32h4.58a.62.62 0 1 1 0 1.24z"/>
-                    </svg>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white">Zalo</span>
-                      <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-bold">CHAT 24/7</span>
-                    </div>
-                    <p class="text-xs text-slate-400 truncate mt-0.5" data-i18n="zaloDesc">SĐT: 0777788572 • Nhắn tin trực tiếp...</p>
-                  </div>
-                </a>
-                <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-                  <button type="button" data-copy="0777788572" data-copy-label="SĐT Zalo" title="Copy SĐT 0777788572" aria-label="Sao chép số điện thoại Zalo"
-                          class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                  <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" title="Mở Zalo" aria-label="Mở Zalo"
-                     class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 4. Instagram -->
-              <article data-tilt data-tilt-max="8" class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 group">
-                <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white text-2xl shrink-0 shadow-md shadow-pink-600/30">
-                    <i class="fa-brands fa-instagram"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white">Instagram</span>
-                      <span class="px-2 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-300 text-[10px] font-bold">PHOTOS</span>
-                    </div>
-                    <p class="text-xs text-slate-400 truncate mt-0.5" data-i18n="igDesc">@nobito_an • Stories mỗi ngày...</p>
-                  </div>
-                </a>
-                <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-                  <button type="button" data-copy="@nobito_an" data-copy-label="Instagram" title="Copy @nobito_an" aria-label="Sao chép Instagram username"
-                          class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                  <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Mở Instagram" aria-label="Mở Instagram"
-                     class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 5. Locket Widget -->
-              <article data-tilt data-tilt-max="8" class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 group">
-                <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 text-xl shrink-0 shadow-md shadow-amber-500/30">
-                    <i class="fa-solid fa-heart"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white">Locket Widget</span>
-                      <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">HOT 🔥</span>
-                    </div>
-                    <p class="text-xs text-slate-400 truncate mt-0.5">@anbeocuti • Add Locket...</p>
-                  </div>
-                </a>
-                <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-                  <button type="button" data-copy="@anbeocuti" data-copy-label="Locket ID" title="Copy @anbeocuti" aria-label="Sao chép Locket ID"
-                          class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                  <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" title="Mở Locket Widget" aria-label="Mở Locket Widget"
-                     class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 6. Gmail -->
-              <article data-tilt data-tilt-max="8" class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 group">
-                <a href="mailto:nguyenvanan070826@gmail.com" class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white text-xl shrink-0 shadow-md shadow-red-600/30">
-                    <i class="fa-solid fa-envelope"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white">Gmail</span>
-                      <span class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[10px] font-bold">CONTACT</span>
-                    </div>
-                    <p class="text-xs text-slate-400 truncate mt-0.5">nguyenvanan070826@gmail.com</p>
-                  </div>
-                </a>
-                <div class="flex items-center gap-1.5 shrink-0 relative z-10">
-                  <button type="button" data-copy="nguyenvanan070826@gmail.com" data-copy-label="Gmail" title="Copy email" aria-label="Sao chép địa chỉ email"
-                          class="copy-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                  <a href="mailto:nguyenvanan070826@gmail.com" title="Gửi Gmail" aria-label="Gửi Gmail"
-                     class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white hover:text-slate-950 border border-white/10 text-slate-300 flex items-center justify-center text-xs transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </article>
-
-            </div>
-          </section>
-
-          <!-- ===================================================
-               OTHER FEATURES: CÁC MỤC KHÁC
-          ==================================================== -->
-          <section aria-labelledby="others-heading">
-            <div class="flex items-center gap-2.5 mb-3.5">
-              <h3 id="others-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-300" data-i18n="othersHeading">
-                CÁC MỤC KHÁC
-              </h3>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-semibold">
-                ✨ <span data-i18n="othersTag">Tiện ích &amp; Dịch vụ</span>
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- Card 1: Quick VietQR Donate Shortcut -->
-              <button
-                id="quick-donate-card"
-                type="button"
-                data-tilt
-                data-tilt-max="8"
-                class="glass-subcard rounded-2xl p-3.5 border-amber-400/30 bg-gradient-to-r from-amber-500/10 to-orange-500/5 flex items-center gap-3 text-left cursor-pointer group"
-              >
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-lg shrink-0 shadow-md shadow-amber-500/25 group-hover:scale-105 transition-transform">
-                  <i class="fa-solid fa-bowl-rice"></i>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wide text-amber-300" data-i18n="quickDonateLabel">NUÔI NGUYỄN AN</span>
-                    <span class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-extrabold">HOT</span>
-                  </div>
-                  <p class="text-xs font-bold text-white truncate mt-0.5" data-i18n="quickDonateSub">
-                    MBBank • STK 0333055067 • Mở VietQR
-                  </p>
-                </div>
-                <i class="fa-solid fa-chevron-right text-xs text-amber-300/70 group-hover:translate-x-0.5 transition-transform"></i>
-              </button>
-
-              <!-- Card 2: Photo Gallery Popup -->
-              <button
-                id="gallery-card-btn"
-                type="button"
-                data-tilt
-                data-tilt-max="8"
-                class="glass-subcard rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
-              >
-                <div class="relative w-12 h-11 rounded-xl overflow-hidden border border-white/15 shrink-0">
-                  <img
-                    src="cover.jpg"
-                    alt="Xem bộ sưu tập ảnh"
-                    data-fallback="cover"
-                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <span class="absolute bottom-0.5 right-0.5 px-1.5 py-[1px] rounded bg-slate-950/85 text-[9px] font-bold text-sky-300 border border-white/15">
-                    4
-                  </span>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="text-[11px] font-extrabold uppercase tracking-wide text-sky-300 flex items-center gap-1.5">
-                    <i class="fa-regular fa-images"></i>
-                    <span>PHOTO GALLERY</span>
-                  </div>
-                  <p class="text-xs font-bold text-white truncate mt-0.5" data-i18n="gallerySub">
-                    Khoảnh khắc &amp; Vibe ⚡
-                  </p>
-                </div>
-                <i class="fa-solid fa-expand text-xs text-slate-400 group-hover:text-white transition-colors"></i>
-              </button>
-
-              <!-- Card 3: Current Mood (Click to Cycle) -->
-              <button
-                id="mood-card-btn"
-                type="button"
-                data-tilt
-                data-tilt-max="8"
-                class="glass-subcard rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
-              >
-                <div id="mood-icon-box" class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
-                  🔥
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-400 flex items-center gap-1">
-                    <i class="fa-solid fa-bolt text-amber-400"></i>
-                    <span>CURRENT MOOD</span>
-                  </div>
-                  <p id="mood-text" class="text-xs font-bold text-white truncate mt-0.5">
-                    Full năng lượng • Bấm đổi
-                  </p>
-                </div>
-                <i class="fa-solid fa-arrows-rotate text-xs text-slate-400 group-hover:rotate-90 transition-transform duration-300"></i>
-              </button>
-
-              <!-- Card 4: Quick Scan on Mobile (Bio QR) -->
-              <button
-                id="mobile-qr-card-btn"
-                type="button"
-                data-tilt
-                data-tilt-max="8"
-                class="glass-subcard rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
-              >
-                <div id="mini-bio-qr-box" class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform"></div>
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-extrabold text-white" data-i18n="scanMobileTitle">Quét trên điện thoại</div>
-                  <p class="text-[11px] text-slate-400 truncate mt-0.5" data-i18n="scanMobileSub">Mở nhanh trang Bio</p>
-                </div>
-                <i class="fa-solid fa-qrcode text-xs text-slate-400 group-hover:text-sky-300 transition-colors"></i>
-              </button>
-            </div>
-
-            <!-- Interactive Chibi Character Card (Bottom Banner) -->
-            <div
-              id="chibi-card"
-              role="button"
-              tabindex="0"
-              data-tilt
-              data-tilt-max="6"
-              aria-label="Nhân vật Chibi tương tác vui nhộn, chạm để nhảy nhào lộn"
-              class="glass-subcard mt-3.5 rounded-2xl p-4 relative overflow-hidden cursor-pointer select-none border-indigo-400/25 bg-gradient-to-r from-[#0d1326]/90 via-[#151530]/85 to-[#211028]/90 group"
-            >
-              <!-- Decorative Orbit & Glow Lines -->
-              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
-                <circle cx="85" cy="60" r="64" fill="none" stroke="rgba(99,102,241,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
-                <circle cx="85" cy="60" r="95" fill="none" stroke="rgba(236,72,153,0.2)" stroke-width="1"/>
-                <path d="M0 95 Q 240 20 600 75" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.2"/>
-                <path d="M0 30 Q 280 110 600 28" fill="none" stroke="rgba(244,114,182,0.25)" stroke-width="1.2"/>
-              </svg>
-
-              <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <!-- Left Chibi Avatar + Energy Aura -->
-                <div class="flex items-center gap-4">
-                  <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500/25 via-purple-500/20 to-pink-500/25 border border-white/15 flex items-center justify-center shrink-0 shadow-[0_0_26px_rgba(99,102,241,0.3)]">
-                    <!-- Custom Cute Cosmic Chibi SVG -->
-                    <svg id="chibi-svg" class="w-16 h-16 float-soft drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]" viewBox="0 0 120 120" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="hoodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#38bdf8"/>
-                          <stop offset="50%" stop-color="#6366f1"/>
-                          <stop offset="100%" stop-color="#ec4899"/>
-                        </linearGradient>
-                        <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#0f172a"/>
-                          <stop offset="100%" stop-color="#1e1b4b"/>
-                        </linearGradient>
-                      </defs>
-                      <!-- Cat-ear Hoodie Silhouette -->
-                      <path d="M32 42 L24 18 L48 28 Z" fill="url(#hoodGrad)"/>
-                      <path d="M88 42 L96 18 L72 28 Z" fill="url(#hoodGrad)"/>
-                      <!-- Body -->
-                      <path d="M38 76 C36 96, 44 106, 60 106 C76 106, 84 96, 82 76 Z" fill="url(#hoodGrad)"/>
-                      <rect x="48" y="84" width="24" height="14" rx="6" fill="#0f172a" opacity="0.45"/>
-                      <!-- Little Hands + Glowing Star -->
-                      <circle cx="34" cy="86" r="7" fill="#fde68a"/>
-                      <circle cx="86" cy="84" r="7" fill="#fde68a"/>
-                      <path d="M86 67 L89 74 L96 76 L89 79 L86 86 L83 79 L76 76 L83 74 Z" fill="#fde047"/>
-                      <!-- Head -->
-                      <circle cx="60" cy="52" r="29" fill="url(#hoodGrad)"/>
-                      <!-- Face Mask / Visor -->
-                      <rect x="37" y="34" width="46" height="36" rx="18" fill="#fef3c7"/>
-                      <!-- Cute Bangs -->
-                      <path d="M37 46 C42 32, 78 32, 83 46 C76 38, 66 43, 60 39 C54 43, 44 38, 37 46 Z" fill="#1e293b"/>
-                      <!-- Sparkling Eyes -->
-                      <ellipse cx="49" cy="52" rx="4.2" ry="5.2" fill="#0f172a"/>
-                      <ellipse cx="71" cy="52" rx="4.2" ry="5.2" fill="#0f172a"/>
-                      <circle cx="50.5" cy="50" r="1.6" fill="#ffffff"/>
-                      <circle cx="72.5" cy="50" r="1.6" fill="#ffffff"/>
-                      <!-- Rosy Cheeks & Happy Mouth -->
-                      <ellipse cx="42" cy="57" rx="3.5" ry="2" fill="#fda4af" opacity="0.8"/>
-                      <ellipse cx="78" cy="57" rx="3.5" ry="2" fill="#fda4af" opacity="0.8"/>
-                      <path d="M56 58 Q60 62 64 58" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                      <!-- Headphones -->
-                      <path d="M30 52 C30 28, 90 28, 90 52" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
-                      <rect x="25" y="45" width="8" height="16" rx="4" fill="#ec4899"/>
-                      <rect x="87" y="45" width="8" height="16" rx="4" fill="#ec4899"/>
-                    </svg>
-                  </div>
-
-                  <!-- Speech Bubble on mobile/desktop -->
-                  <div class="text-left">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/35 text-pink-200 text-[10px] font-extrabold uppercase tracking-wider">
-                      <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-                      <span>CHIBI AN-VERSE • CUTE VIBE</span>
-                    </span>
-                    <h4 class="text-sm sm:text-base font-extrabold text-white mt-1.5">
-                      Nguyễn An Chibi <span class="text-sky-300 font-normal">• Cute Mode</span>
-                    </h4>
-                    <p id="chibi-caption" class="text-xs text-slate-300 mt-0.5" data-i18n="chibiHint">
-                      Chạm để nhảy nhào lộn &amp; bắn tim ✨⚡
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Right Counter Pill -->
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="glass-pill px-3 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span id="chibi-tap-count">0</span>x
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-        </main>
-      </div>
-
-      <!-- Footer -->
-      <footer class="border-t border-white/10 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs text-slate-400 bg-slate-950/35">
-        <p class="flex items-center gap-1.5 flex-wrap justify-center">
-          <span>© 2026 <strong class="text-slate-200">Nguyễn An</strong></span>
-          <span>•</span>
-          <span data-i18n="footerDesign">Thiết kế với ✨</span>
-          <span>•</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-semibold">
-            💎 @nobito_an • NA-2026-VN
-          </span>
-        </p>
-
-        <button
-          id="back-portal-btn"
-          type="button"
-          class="text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-        >
-          <i class="fa-solid fa-cube"></i>
-          <span data-i18n="backPortalBtn">Xem lại cổng 3D</span>
-        </button>
-      </footer>
+      </main>
     </div>
+
+    <!-- Floating Footer -->
+    <footer class="w-full max-w-[1200px] glass-bento rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs text-slate-400">
+      <p class="flex items-center gap-1.5 flex-wrap justify-center">
+        <span>© 2026 <strong class="text-slate-100">Nguyễn An</strong></span>
+        <span>•</span>
+        <span data-i18n="footerDesign">Thiết kế với ✨</span>
+        <span>•</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-semibold">
+          🚁 @nobito_an • NA-2026-VN
+        </span>
+      </p>
+
+      <button
+        id="back-portal-btn"
+        type="button"
+        class="text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-cube"></i>
+        <span data-i18n="backPortalBtn">Xem lại cổng 3D</span>
+      </button>
+    </footer>
   </div>
 
   <!-- =========================================================
        MODAL 1: VIETQR DONATE & BIO QR (NATIVE <dialog>)
   ========================================================== -->
   <dialog id="qr-modal" class="bio-dialog" closedby="any" aria-labelledby="qr-modal-title">
-    <div class="glass-card rounded-[26px] p-5 sm:p-6 relative border border-white/15">
-      <!-- Close Button -->
+    <div class="glass-bento holo-frame rounded-[28px] p-5 sm:p-6 relative border border-white/15">
       <button
         type="button"
         data-close-dialog="qr-modal"
@@ -1531,7 +1681,6 @@
         </h3>
       </div>
 
-      <!-- Modal Tabs -->
       <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950/75 border border-white/10 mb-4" role="tablist">
         <button
           id="tab-vietqr"
@@ -1556,7 +1705,7 @@
 
       <!-- Tab Panel 1: VietQR MBBank -->
       <div id="panel-vietqr" class="space-y-4">
-        <div class="bg-white rounded-2xl p-3 max-w-[290px] mx-auto shadow-2xl shadow-amber-500/15">
+        <div class="bg-white rounded-2xl p-3 max-w-[290px] mx-auto shadow-2xl shadow-amber-500/15 relative overflow-hidden">
           <img
             id="modal-vietqr-img"
             src="qr.jpg"
@@ -1566,7 +1715,7 @@
           />
         </div>
 
-        <div class="glass-subcard rounded-2xl p-3.5 space-y-2 text-sm">
+        <div class="glass-bento rounded-2xl p-3.5 space-y-2 text-sm">
           <div class="flex items-center justify-between gap-2">
             <span class="text-slate-400 text-xs" data-i18n="bankLabel">Ngân hàng</span>
             <span class="font-bold text-rose-300">MBBank (Quân Đội)</span>
@@ -1620,10 +1769,10 @@
   </dialog>
 
   <!-- =========================================================
-       MODAL 2: PHOTO GALLERY LIGHTBOX (NATIVE <dialog>)
+       MODAL 2: PHOTO GALLERY LIGHTBOX
   ========================================================== -->
   <dialog id="gallery-modal" class="bio-dialog gallery-dialog" closedby="any" aria-labelledby="gallery-modal-title">
-    <div class="glass-card rounded-[26px] p-4 sm:p-6 relative border border-white/15">
+    <div class="glass-bento holo-frame rounded-[28px] p-4 sm:p-6 relative border border-white/15">
       <div class="flex items-center justify-between gap-3 mb-3.5">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">✨ PHOTO GALLERY</span>
@@ -1641,7 +1790,6 @@
         </button>
       </div>
 
-      <!-- Main Lightbox Image -->
       <div class="relative rounded-2xl overflow-hidden bg-slate-950/90 border border-white/10 aspect-[16/10] flex items-center justify-center">
         <img id="gallery-main-img" src="" alt="" class="w-full h-full object-contain transition-opacity duration-200" />
 
@@ -1668,7 +1816,6 @@
         </div>
       </div>
 
-      <!-- Thumbnail Strip -->
       <div id="gallery-thumbs" class="mt-3 grid grid-cols-4 gap-2.5"></div>
     </div>
   </dialog>
@@ -1682,7 +1829,7 @@
     aria-live="polite"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
   >
-    <div class="glass-card px-4 py-2.5 rounded-full border border-white/20 shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
+    <div class="glass-bento px-4 py-2.5 rounded-full border border-white/20 shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
       <span id="toast-icon" class="w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center text-xs">
         <i class="fa-solid fa-check"></i>
       </span>
@@ -1698,7 +1845,7 @@
       'use strict';
 
       /* -------------------------------------------------------
-         1. EMBEDDED SVG FALLBACKS (AVATAR, COVER, QR, GALLERY)
+         1. EMBEDDED SVG FALLBACKS
       -------------------------------------------------------- */
       const svgToUri = (svg) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
 
@@ -1706,9 +1853,9 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
           <defs>
             <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1e1b4b"/>
-              <stop offset="50%" stop-color="#312e81"/>
-              <stop offset="100%" stop-color="#831843"/>
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="50%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#701a75"/>
             </linearGradient>
             <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#38bdf8"/>
@@ -1716,19 +1863,22 @@
             </linearGradient>
           </defs>
           <rect width="320" height="320" fill="url(#bg)"/>
-          <circle cx="65" cy="75" r="2.5" fill="#fde047" opacity="0.8"/>
-          <circle cx="255" cy="60" r="3" fill="#7dd3fc" opacity="0.8"/>
-          <circle cx="245" cy="240" r="2" fill="#f9a8d4" opacity="0.8"/>
-          <circle cx="160" cy="135" r="68" fill="url(#accent)" opacity="0.22"/>
-          <circle cx="160" cy="126" r="46" fill="#fde68a"/>
-          <path d="M114 122 C122 86, 198 86, 206 122 C192 104, 174 114, 160 104 C146 114, 128 104, 114 122 Z" fill="#0f172a"/>
-          <circle cx="143" cy="128" r="5" fill="#0f172a"/>
-          <circle cx="177" cy="128" r="5" fill="#0f172a"/>
-          <circle cx="145" cy="126" r="1.8" fill="#ffffff"/>
-          <circle cx="179" cy="126" r="1.8" fill="#ffffff"/>
-          <path d="M150 145 Q160 154 170 145" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
-          <path d="M84 290 C84 220, 236 220, 236 290 Z" fill="url(#accent)"/>
-          <text x="160" y="274" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="800" font-size="22">@nobito_an</text>
+          <circle cx="65" cy="75" r="3" fill="#fde047" opacity="0.85"/>
+          <circle cx="255" cy="60" r="3.5" fill="#7dd3fc" opacity="0.85"/>
+          <circle cx="245" cy="240" r="2.5" fill="#f9a8d4" opacity="0.85"/>
+          <rect x="157" y="44" width="6" height="22" rx="3" fill="#fbbf24"/>
+          <ellipse cx="160" cy="44" rx="40" ry="7" fill="#fde047"/>
+          <circle cx="160" cy="126" r="52" fill="#ffe0bd"/>
+          <path d="M108 118 C118 76, 202 76, 212 118 C196 98, 174 108, 160 98 C146 108, 124 98, 108 118 Z" fill="#0f172a"/>
+          <circle cx="140" cy="126" r="16" fill="rgba(255,255,255,0.2)" stroke="#0f172a" stroke-width="5"/>
+          <circle cx="180" cy="126" r="16" fill="rgba(255,255,255,0.2)" stroke="#0f172a" stroke-width="5"/>
+          <line x1="156" y1="126" x2="164" y2="126" stroke="#0f172a" stroke-width="5"/>
+          <circle cx="141" cy="126" r="4.5" fill="#0f172a"/>
+          <circle cx="181" cy="126" r="4.5" fill="#0f172a"/>
+          <path d="M148 150 Q160 160 172 150" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M84 295 C84 218, 236 218, 236 295 Z" fill="#facc15"/>
+          <path d="M132 225 L160 245 L188 225 Z" fill="#ffffff"/>
+          <text x="160" y="280" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-weight="800" font-size="22">@nobito_an</text>
         </svg>
       `);
 
@@ -1737,26 +1887,26 @@
           <defs>
             <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#050816"/>
-              <stop offset="48%" stop-color="#17153b"/>
-              <stop offset="100%" stop-color="#2e1065"/>
+              <stop offset="48%" stop-color="#172554"/>
+              <stop offset="100%" stop-color="#4a044e"/>
             </linearGradient>
-            <radialGradient id="aurora" cx="70%" cy="28%" r="55%">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-              <stop offset="50%" stop-color="#ec4899" stop-opacity="0.2"/>
+            <radialGradient id="aurora" cx="72%" cy="30%" r="58%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+              <stop offset="50%" stop-color="#ec4899" stop-opacity="0.25"/>
               <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
             </radialGradient>
           </defs>
           <rect width="1200" height="500" fill="url(#sky)"/>
           <rect width="1200" height="500" fill="url(#aurora)"/>
-          <circle cx="180" cy="110" r="2" fill="#fff" opacity="0.8"/>
-          <circle cx="340" cy="70" r="2.5" fill="#fde047" opacity="0.9"/>
-          <circle cx="520" cy="130" r="1.8" fill="#7dd3fc" opacity="0.7"/>
-          <circle cx="760" cy="90" r="2.2" fill="#fff" opacity="0.8"/>
-          <circle cx="980" cy="145" r="2.5" fill="#f9a8d4" opacity="0.8"/>
-          <circle cx="940" cy="115" r="46" fill="#fde68a" opacity="0.16"/>
-          <circle cx="940" cy="115" r="28" fill="#fef3c7" opacity="0.3"/>
+          <circle cx="180" cy="110" r="2.5" fill="#fff" opacity="0.85"/>
+          <circle cx="340" cy="70" r="3" fill="#fde047" opacity="0.9"/>
+          <circle cx="520" cy="130" r="2" fill="#7dd3fc" opacity="0.8"/>
+          <circle cx="760" cy="90" r="2.5" fill="#fff" opacity="0.85"/>
+          <circle cx="980" cy="145" r="3" fill="#f9a8d4" opacity="0.85"/>
+          <circle cx="940" cy="115" r="52" fill="#fde68a" opacity="0.18"/>
+          <circle cx="940" cy="115" r="30" fill="#fef3c7" opacity="0.35"/>
           <path d="M0 390 L190 250 L360 340 L570 205 L780 330 L980 230 L1200 360 L1200 500 L0 500 Z" fill="#0b1120" opacity="0.85"/>
-          <path d="M0 430 L260 300 L480 410 L710 280 L940 395 L1200 315 L1200 500 L0 500 Z" fill="#060914"/>
+          <path d="M0 430 L260 300 L480 410 L710 280 L940 395 L1200 315 L1200 500 L0 500 Z" fill="#050816"/>
         </svg>
       `);
 
@@ -1769,8 +1919,8 @@
             </linearGradient>
           </defs>
           <rect width="800" height="500" fill="url(#g1)"/>
-          <circle cx="400" cy="210" r="115" fill="#ec4899" opacity="0.25"/>
-          <circle cx="400" cy="210" r="80" fill="#38bdf8" opacity="0.32"/>
+          <circle cx="400" cy="210" r="115" fill="#ec4899" opacity="0.28"/>
+          <circle cx="400" cy="210" r="80" fill="#38bdf8" opacity="0.35"/>
           <path d="M0 360 L800 360 L800 500 L0 500 Z" fill="#050814"/>
           <path d="M120 360 L120 230 L190 230 L190 360 M220 360 L220 180 L300 180 L300 360 M490 360 L490 190 L570 190 L570 360 M600 360 L600 245 L680 245 L680 360" fill="#111827"/>
           <text x="400" y="435" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-weight="700" font-size="24">Midnight Vibes • Vietnam 🇻🇳</text>
@@ -1881,7 +2031,6 @@
           return buf.slice(data.length);
         }
 
-        // Versions 1..6 ECC Level L: [totalDataBytes, ecBytesPerBlock, numBlocks, alignCenters]
         const VERSIONS = {
           1: { dataBytes: 19, ecPerBlock: 7, blocks: 1, align: [] },
           2: { dataBytes: 34, ecPerBlock: 10, blocks: 1, align: [6, 18] },
@@ -1908,11 +2057,9 @@
             for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
           };
 
-          // Mode 0100 (Byte), 8-bit length (for ver 1..9)
           pushBits(0b0100, 4);
           pushBits(maxPayload, 8);
           for (let i = 0; i < maxPayload; i++) pushBits(utf8[i], 8);
-          // Terminator
           const totalBits = spec.dataBytes * 8;
           for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
           while (bits.length % 8 !== 0) bits.push(0);
@@ -1928,7 +2075,6 @@
             dataBytes[i] = pad[p % 2];
           }
 
-          // Split into blocks & compute ECC
           const blockSize = Math.floor(spec.dataBytes / spec.blocks);
           const dataBlocks = [];
           const ecBlocks = [];
@@ -1978,14 +2124,12 @@
           drawFinder(0, size - 7);
           drawFinder(size - 7, 0);
 
-          // Timing patterns
           for (let i = 8; i < size - 8; i++) {
             const v = i % 2 === 0 ? 1 : 0;
             setFunc(6, i, v);
             setFunc(i, 6, v);
           }
 
-          // Alignment patterns
           if (spec.align.length) {
             for (const r of spec.align) {
               for (const c of spec.align) {
@@ -2000,7 +2144,6 @@
             }
           }
 
-          // Reserve format areas + dark module
           for (let i = 0; i < 9; i++) {
             if (!isFunc[8][i]) setFunc(8, i, 0);
             if (!isFunc[i][8]) setFunc(i, 8, 0);
@@ -2011,7 +2154,6 @@
           }
           setFunc(size - 8, 8, 1);
 
-          // Place data bits (mask 0: (r + c) % 2 === 0)
           const allBits = [];
           for (const cw of codewords) {
             for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1);
@@ -2034,7 +2176,6 @@
             up = !up;
           }
 
-          // Format info for ECC L (01) + Mask 0 (000) -> 15 bits precomputed BCH + mask 101010000010010 = 0x77C4 (111011111000100)
           const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
           for (let i = 0; i < 6; i++) setFunc(8, i, fmtBits[i]);
           setFunc(8, 7, fmtBits[6]);
@@ -2074,7 +2215,7 @@
           portalChannels: '6 Kênh',
           portalBio: '"Kết nối đam mê, chia sẻ năng lượng tích cực ✨🚀"',
           enterBioBtn: 'Vào Bio ✨',
-          portalHint: 'Chạm vào cổng 3D để mở hồ sơ cá nhân',
+          portalHint: 'Chạm bất kỳ đâu để tạo hiệu ứng & mở hồ sơ',
           statusOnline: 'Trực tuyến',
           changeTheme: 'Đổi màu',
           btnQr: 'Mã QR',
@@ -2089,7 +2230,7 @@
           donateDesc: 'Chạm vào để phóng to mã VietQR / MBBank',
           openQrBtn: 'Mở mã QR',
           saveContact: 'Lưu Danh Bạ',
-          saveContactSub: 'Tải vCard 1 chạm',
+          saveContactSub: 'Tải vCard (.vcf)',
           copyLink: 'Copy Link',
           dmTitle: 'Gửi tin nhắn cho Nguyễn An',
           dmSubtitle: 'Để lại câu hỏi, lời nhắn hoặc kết nối công việc ⚡',
@@ -2106,7 +2247,7 @@
           gallerySub: 'Khoảnh khắc & Vibe ⚡',
           scanMobileTitle: 'Quét trên điện thoại',
           scanMobileSub: 'Mở nhanh trang Bio',
-          chibiHint: 'Chạm để nhảy nhào lộn & bắn tim ✨⚡',
+          nobitaHint: 'Chạm vào Nobita để cất cánh chong chóng tre & tung sao ✨🚁',
           footerDesign: 'Thiết kế với ✨',
           backPortalBtn: 'Xem lại cổng 3D',
           bankLabel: 'Ngân hàng',
@@ -2128,14 +2269,14 @@
             'Chia sẻ năng lượng & đam mê mỗi ngày ✨',
             'Kết nối bạn bè • Giao lưu & Học hỏi 🌍',
             'Yêu thích công nghệ, code & âm nhạc 🎧',
-            'Luôn sẵn sàng trò chuyện cùng bạn 💬'
+            'Bay cùng chong chóng tre @nobito_an 🚁'
           ],
           moods: [
             { icon: '🔥', text: 'Full năng lượng • Bấm đổi' },
             { icon: '☕', text: 'Chill cùng cà phê • Bấm đổi' },
             { icon: '🎧', text: 'Đang nghe Lo-Fi • Bấm đổi' },
             { icon: '💻', text: 'Đang code xuyên đêm • Bấm đổi' },
-            { icon: '🎮', text: 'Sẵn sàng leo rank • Bấm đổi' },
+            { icon: '🚁', text: 'Đang bay cùng Nobita • Bấm đổi' },
             { icon: '🌙', text: 'Thư giãn ngắm sao • Bấm đổi' }
           ],
           greetings: {
@@ -2149,7 +2290,7 @@
           portalChannels: '6 Channels',
           portalBio: '"Connecting passions, sharing positive cosmic vibes ✨🚀"',
           enterBioBtn: 'Enter Bio ✨',
-          portalHint: 'Tap the 3D portal to open personal profile',
+          portalHint: 'Tap anywhere for live touch effects & open profile',
           statusOnline: 'Online',
           changeTheme: 'Theme',
           btnQr: 'QR Code',
@@ -2181,7 +2322,7 @@
           gallerySub: 'Moments & Vibes ⚡',
           scanMobileTitle: 'Scan on Mobile',
           scanMobileSub: 'Quick open Bio page',
-          chibiHint: 'Tap to flip & shoot cosmic hearts ✨⚡',
+          nobitaHint: 'Tap Nobita to spin the Take-copter & launch stars ✨🚁',
           footerDesign: 'Crafted with ✨',
           backPortalBtn: 'Back to 3D Portal',
           bankLabel: 'Bank',
@@ -2203,14 +2344,14 @@
             'Sharing positive energy & vibes every day ✨',
             'Connecting friends • Explore & Learn 🌍',
             'Passionate about tech, code & music 🎧',
-            'Always happy to chat with you 💬'
+            'Flying high with @nobito_an Take-copter 🚁'
           ],
           moods: [
             { icon: '🔥', text: 'Full Energy • Tap to switch' },
             { icon: '☕', text: 'Chilling with coffee • Tap to switch' },
             { icon: '🎧', text: 'Listening to Lo-Fi • Tap to switch' },
             { icon: '💻', text: 'Late night coding • Tap to switch' },
-            { icon: '🎮', text: 'Gaming mode on • Tap to switch' },
+            { icon: '🚁', text: 'Flying with Nobita • Tap to switch' },
             { icon: '🌙', text: 'Stargazing & relaxing • Tap to switch' }
           ],
           greetings: {
@@ -2225,9 +2366,9 @@
          4. STATE & PERSISTENCE
       -------------------------------------------------------- */
       const THEMES = [
-        { id: 'purple-pink', vi: 'Tím - Hồng', en: 'Purple - Pink' },
-        { id: 'gold-orange', vi: 'Vàng - Cam', en: 'Gold - Orange' },
-        { id: 'cyan-emerald', vi: 'Xanh Ngọc', en: 'Cyan - Emerald' }
+        { id: 'purple-pink', vi: 'Tím - Hồng', en: 'Purple - Pink', rgb: '129, 140, 248' },
+        { id: 'gold-orange', vi: 'Vàng - Cam', en: 'Gold - Orange', rgb: '251, 191, 36' },
+        { id: 'cyan-emerald', vi: 'Xanh Ngọc', en: 'Cyan - Emerald', rgb: '34, 211, 238' }
       ];
 
       const state = {
@@ -2237,11 +2378,10 @@
         visits: parseInt(localStorage.getItem('na_bio_visits') || '1440', 10) || 1440,
         moodIdx: parseInt(localStorage.getItem('na_bio_mood') || '0', 10) || 0,
         dmSentCount: parseInt(localStorage.getItem('na_bio_dm_count') || '0', 10) || 0,
-        chibiTaps: 0,
+        nobitaTaps: 0,
         galleryIdx: 0
       };
 
-      // Increment visit once per session
       if (!sessionStorage.getItem('na_bio_visited')) {
         state.visits += 1;
         localStorage.setItem('na_bio_visits', String(state.visits));
@@ -2249,7 +2389,7 @@
       }
 
       /* -------------------------------------------------------
-         5. TOAST HELPER & CLIPBOARD
+         5. TOAST & CLIPBOARD
       -------------------------------------------------------- */
       let toastTimer = null;
       const toastEl = document.getElementById('toast');
@@ -2298,26 +2438,203 @@
       }
 
       /* -------------------------------------------------------
-         6. PARTICLE BURST HELPER (HEARTS / SPARKLES)
+         6. GLOBAL FULL-TOUCH CANVAS ENGINE
+            (Shockwaves + Trail + Floating Cosmic & Nobita Motifs)
       -------------------------------------------------------- */
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const canvas = document.getElementById('cosmic-canvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let shockwaves = [];
+      let trailParticles = [];
+      let cw = 0;
+      let ch = 0;
 
-      function spawnParticles(x, y, symbols = ['✨', '💖', '⭐'], count = 8) {
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const targetCount = Math.min(72, Math.max(30, Math.floor((cw * ch) / 22000)));
+        stars = Array.from({ length: targetCount }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: 1 + Math.random() * 2.2,
+          vy: -(0.14 + Math.random() * 0.36),
+          vx: (Math.random() - 0.5) * 0.2,
+          phase: Math.random() * Math.PI * 2,
+          kind: Math.random() > 0.72 ? 'sparkle' : (Math.random() > 0.88 ? 'ring' : 'dot'),
+          hue: Math.random() > 0.5 ? '253, 224, 71' : (Math.random() > 0.45 ? '56, 189, 248' : '244, 114, 182')
+        }));
+      }
+
+      function spawnShockwave(x, y, maxR = 85) {
+        if (prefersReducedMotion.matches) return;
+        const themeRgb = THEMES[state.themeIdx].rgb;
+        shockwaves.push({ x, y, r: 4, maxR, alpha: 0.9, rgb: themeRgb });
+        shockwaves.push({ x, y, r: 2, maxR: maxR * 0.65, alpha: 0.7, rgb: '253, 224, 71' });
+        for (let i = 0; i < 14; i++) {
+          const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+          const spd = 1.6 + Math.random() * 3.4;
+          trailParticles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.6 + Math.random() * 2.4,
+            alpha: 1,
+            decay: 0.024 + Math.random() * 0.015,
+            hue: i % 3 === 0 ? '253, 224, 71' : (i % 3 === 1 ? '56, 189, 248' : '244, 114, 182'),
+            star: i % 2 === 0
+          });
+        }
+      }
+
+      function spawnTrail(x, y) {
+        if (prefersReducedMotion.matches || trailParticles.length > 140) return;
+        trailParticles.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -0.4 - Math.random() * 0.8,
+          r: 1.4 + Math.random() * 1.8,
+          alpha: 0.85,
+          decay: 0.032,
+          hue: Math.random() > 0.5 ? '56, 189, 248' : '253, 224, 71',
+          star: Math.random() > 0.6
+        });
+      }
+
+      function spawnParticles(x, y, symbols = ['✨', '💖', '⭐'], count = 9) {
         if (prefersReducedMotion.matches) return;
         for (let i = 0; i < count; i++) {
           const el = document.createElement('span');
           el.className = 'pop-particle text-sm sm:text-base';
           el.textContent = symbols[i % symbols.length];
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-          const dist = 34 + Math.random() * 48;
+          const dist = 42 + Math.random() * 58;
           el.style.left = `${x}px`;
           el.style.top = `${y}px`;
           el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 22}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 26}px`);
+          el.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 70)}deg`);
           document.body.appendChild(el);
-          setTimeout(() => el.remove(), 900);
+          setTimeout(() => el.remove(), 950);
         }
       }
+
+      function drawSparkle(x, y, size, alpha, rgb) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(size * 0.25, size * 0.25, 0, size * 2.5);
+          ctx.quadraticCurveTo(-size * 0.25, size * 0.25, 0, 0);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderCosmicFrame() {
+        ctx.clearRect(0, 0, cw, ch);
+        const now = performance.now() * 0.0022;
+
+        // Ambient Stars & Sparkles
+        for (const s of stars) {
+          if (!prefersReducedMotion.matches) {
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.y < -16) s.y = ch + 16;
+            if (s.x < -16) s.x = cw + 16;
+            if (s.x > cw + 16) s.x = -16;
+          }
+          const alpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(now + s.phase));
+          if (s.kind === 'sparkle') {
+            drawSparkle(s.x, s.y, s.r * 2.0, alpha, s.hue);
+          } else if (s.kind === 'ring') {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 2.2, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${s.hue}, ${alpha * 0.65})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${s.hue}, ${alpha})`;
+            ctx.fill();
+          }
+        }
+
+        // Touch/Click Shockwaves
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const w = shockwaves[i];
+          w.r += (w.maxR - w.r) * 0.14 + 1.4;
+          w.alpha -= 0.032;
+          if (w.alpha <= 0.02) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${w.rgb}, ${w.alpha})`;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+        }
+
+        // Cursor/Touch Stardust Particles
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const p = trailParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.97;
+          p.vy *= 0.97;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0.02) {
+            trailParticles.splice(i, 1);
+            continue;
+          }
+          if (p.star) {
+            drawSparkle(p.x, p.y, p.r * 1.4, p.alpha, p.hue);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+            ctx.fill();
+          }
+        }
+
+        if (!prefersReducedMotion.matches) {
+          requestAnimationFrame(renderCosmicFrame);
+        }
+      }
+
+      // Global Touch & Click Reactivity Everywhere on Screen
+      let lastTrailTime = 0;
+      window.addEventListener('pointerdown', (e) => {
+        spawnShockwave(e.clientX, e.clientY, 88);
+        // Subtle sparkle pop on tap anywhere
+        if (Math.random() > 0.35) {
+          spawnParticles(e.clientX, e.clientY, ['✦', '✨', '⭐'], 4);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        if (now - lastTrailTime > 24) {
+          lastTrailTime = now;
+          spawnTrail(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (prefersReducedMotion.matches) renderCosmicFrame();
+      });
 
       /* -------------------------------------------------------
          7. PORTAL <-> MAIN TRANSITION
@@ -2353,13 +2670,27 @@
         }
       }
 
-      enterBioBtn.addEventListener('click', (e) => {
+      enterBioBtn.addEventListener('click', () => {
         const rect = enterBioBtn.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '🚀', '💫'], 10);
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '🚁', '🚀', '💫'], 12);
         switchScreen(true);
       });
 
       backPortalBtn.addEventListener('click', () => switchScreen(false));
+
+      document.getElementById('portal-nobita-peek').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['🚁', '🔔', '✨', '💛'], 10);
+        showToast('Nobita: Chong chóng tre sẵn sàng cất cánh! 🚁');
+      });
+
+      [document.getElementById('portal-avatar-tap'), document.getElementById('sidebar-avatar-tap')].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('click', () => {
+          const rect = el.getBoundingClientRect();
+          spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '👑', '💙', '⭐'], 10);
+        });
+      });
 
       /* -------------------------------------------------------
          8. THEME & LANGUAGE SWITCHING
@@ -2452,7 +2783,6 @@
           weatherIconEl.className = 'fa-solid fa-moon text-indigo-300';
         }
       }
-
       setInterval(updateClockAndGreeting, 1000);
 
       /* -------------------------------------------------------
@@ -2489,17 +2819,17 @@
             twTimer = setTimeout(tickTypewriter, 1900);
             return;
           }
-          twTimer = setTimeout(tickTypewriter, 52);
+          twTimer = setTimeout(tickTypewriter, 50);
         } else {
           twCharIdx--;
           typewriterEl.textContent = current.slice(0, twCharIdx);
           if (twCharIdx <= 0) {
             twDeleting = false;
             twPhraseIdx = (twPhraseIdx + 1) % phrases.length;
-            twTimer = setTimeout(tickTypewriter, 360);
+            twTimer = setTimeout(tickTypewriter, 350);
             return;
           }
-          twTimer = setTimeout(tickTypewriter, 26);
+          twTimer = setTimeout(tickTypewriter, 25);
         }
       }
 
@@ -2515,17 +2845,17 @@
         visitorCountEl.textContent = state.visits.toLocaleString('en-US');
       }
 
-      heartBtn.addEventListener('click', (e) => {
+      heartBtn.addEventListener('click', () => {
         state.hearts += 1;
         localStorage.setItem('na_bio_hearts', String(state.hearts));
         renderCounts();
         const rect = heartBtn.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['❤️', '💖', '✨'], 7);
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['❤️', '💖', '✨', '💛'], 9);
       });
 
       document.getElementById('sparkle-burst-btn').addEventListener('click', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '⭐', '🌟', '💫'], 12);
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '⭐', '🌟', '💫'], 14);
       });
 
       /* -------------------------------------------------------
@@ -2545,7 +2875,7 @@
       const musicTitleEl = document.getElementById('music-title');
       const musicModeBadge = document.getElementById('music-mode-badge');
 
-      const BAR_COUNT = 14;
+      const BAR_COUNT = 16;
       const eqBars = [];
       for (let i = 0; i < BAR_COUNT; i++) {
         const bar = document.createElement('span');
@@ -2651,6 +2981,27 @@
         });
       }
 
+      function playNobitaChime() {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const now = ctx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.04, now + idx * 0.055 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.055 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.24);
+        });
+      }
+
       function setPlayingUI(playing) {
         isPlaying = playing;
         playIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play ml-0.5';
@@ -2673,7 +3024,6 @@
             await audioEl.play();
             return;
           } catch {
-            // Switch smoothly to ambient synth if music.mp3 missing
             useSynthFallback = true;
             durationTimeEl.textContent = formatSec(SYNTH_DURATION);
             musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
@@ -2714,14 +3064,14 @@
           analyser.getByteFrequencyData(freqData);
           for (let i = 0; i < BAR_COUNT; i++) {
             const val = freqData[i % freqData.length] || 0;
-            const h = Math.max(4, Math.round((val / 255) * 26));
+            const h = Math.max(4, Math.round((val / 255) * 24));
             eqBars[i].style.height = `${h}px`;
           }
         } else {
           for (let i = 0; i < BAR_COUNT; i++) {
             const h = isPlaying
-              ? Math.round(6 + Math.abs(Math.sin(t + i * 0.55)) * 18 + Math.abs(Math.cos(t * 1.4 - i * 0.3)) * 5)
-              : Math.round(4 + Math.abs(Math.sin(t * 0.35 + i * 0.5)) * 5);
+              ? Math.round(5 + Math.abs(Math.sin(t + i * 0.52)) * 16 + Math.abs(Math.cos(t * 1.4 - i * 0.3)) * 5)
+              : Math.round(4 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 5);
             eqBars[i].style.height = `${h}px`;
           }
         }
@@ -2755,7 +3105,7 @@
             });
             return;
           } catch {
-            // Fall back to clipboard if user cancels or unsupported
+            // Fallback to clipboard
           }
         }
         copyText(url, 'Bio Link');
@@ -2822,12 +3172,12 @@
         dmInput.value = '';
 
         const rect = dmForm.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width * 0.85, rect.top + rect.height / 2, ['💌', '✨', '🚀', '💙'], 10);
+        spawnParticles(rect.left + rect.width * 0.85, rect.top + rect.height / 2, ['💌', '✨', '🚀', '💙'], 11);
         showToast(I18N[state.lang].toastDmSent);
       });
 
       /* -------------------------------------------------------
-         15. CURRENT MOOD & CHIBI INTERACTION
+         15. CURRENT MOOD & FULL-ANIMATED NOBITA INTERACTION
       -------------------------------------------------------- */
       const moodBtn = document.getElementById('mood-card-btn');
       const moodIconBox = document.getElementById('mood-icon-box');
@@ -2840,57 +3190,79 @@
         moodText.textContent = m.text;
       }
 
-      moodBtn.addEventListener('click', (e) => {
+      moodBtn.addEventListener('click', () => {
         const moods = I18N[state.lang].moods;
         state.moodIdx = (state.moodIdx + 1) % moods.length;
         localStorage.setItem('na_bio_mood', String(state.moodIdx));
         renderMood();
         const rect = moodBtn.getBoundingClientRect();
-        spawnParticles(rect.left + 40, rect.top + 25, [moods[state.moodIdx].icon, '✨'], 5);
+        spawnParticles(rect.left + 40, rect.top + 25, [moods[state.moodIdx].icon, '✨'], 7);
       });
 
-      const chibiCard = document.getElementById('chibi-card');
-      const chibiSvg = document.getElementById('chibi-svg');
-      const chibiCaption = document.getElementById('chibi-caption');
-      const chibiTapCount = document.getElementById('chibi-tap-count');
+      const nobitaCard = document.getElementById('nobita-card');
+      const nobitaSvg = document.getElementById('nobita-svg');
+      const nobitaEyesNormal = document.getElementById('nobita-eyes-normal');
+      const nobitaEyesHappy = document.getElementById('nobita-eyes-happy');
+      const nobitaMouth = document.getElementById('nobita-mouth');
+      const nobitaCaption = document.getElementById('nobita-caption');
+      const nobitaTapCount = document.getElementById('nobita-tap-count');
+      let nobitaMoodTimer = null;
 
-      const CHIBI_LINES = {
+      const NOBITA_LINES = {
         vi: [
-          'Hehe! Nhào lộn siêu đỉnh +1 năng lượng ⚡',
-          'Bắn tim tới bạn nè! 💖✨',
-          'Bay lên vũ trụ cùng Nguyễn An nào 🚀',
-          'Nhớ thả tim ở thanh trên cùng nha 💛',
-          'Nghe chút nhạc chill rồi code tiếp nào 🎧'
+          'Chong chóng tre cất cánh! +1 năng lượng vũ trụ 🚁✨',
+          'Doraemon ơi! Cho tớ mượn bảo bối kết bạn với bạn này nha 🔔',
+          'Cánh cửa thần kỳ mở ra rồi! Bay lên nào 🚀💖',
+          'Cảm ơn bạn đã ghé Bio của Nguyễn An (@nobito_an) 💙',
+          'Bắn tim và ngôi sao may mắn tới bạn nè 🌟💛'
         ],
         en: [
-          'Woohoo! Epic flip +1 cosmic energy ⚡',
-          'Shooting cosmic hearts to you! 💖✨',
-          'Blasting off into space with An 🚀',
-          'Remember to tap the heart above 💛',
-          'Chill music & good vibes only 🎧'
+          'Take-copter liftoff! +1 cosmic energy 🚁✨',
+          'Hey Doraemon! Let us make a new awesome friend 🔔',
+          'Anywhere Door is glowing! Let us fly 🚀💖',
+          'Thanks for visiting Nguyễn An (@nobito_an) Bio 💙',
+          'Sending lucky stars & cosmic hearts your way 🌟💛'
         ]
       };
 
-      function triggerChibiAction() {
-        state.chibiTaps += 1;
-        chibiTapCount.textContent = String(state.chibiTaps);
+      function triggerNobitaAction() {
+        state.nobitaTaps += 1;
+        nobitaTapCount.textContent = String(state.nobitaTaps);
 
-        chibiSvg.classList.remove('chibi-flipping');
-        void chibiSvg.offsetWidth;
-        chibiSvg.classList.add('chibi-flipping');
+        // Toggle cheering animation + happy eyes + big smile
+        nobitaSvg.classList.remove('nobita-cheering');
+        void nobitaSvg.offsetWidth;
+        nobitaSvg.classList.add('nobita-cheering');
 
-        const lines = CHIBI_LINES[state.lang];
-        chibiCaption.textContent = lines[state.chibiTaps % lines.length];
+        nobitaEyesNormal.classList.add('hidden');
+        nobitaEyesHappy.classList.remove('hidden');
+        nobitaMouth.setAttribute('d', 'M62 67 Q70 77 78 67 Z');
+        nobitaMouth.setAttribute('fill', '#f43f5e');
 
-        const rect = chibiSvg.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['⚡', '💖', '✨', '🌟', '🚀'], 11);
+        clearTimeout(nobitaMoodTimer);
+        nobitaMoodTimer = setTimeout(() => {
+          nobitaEyesHappy.classList.add('hidden');
+          nobitaEyesNormal.classList.remove('hidden');
+          nobitaMouth.setAttribute('d', 'M64 69 Q70 74 76 69');
+          nobitaMouth.setAttribute('fill', 'none');
+        }, 1250);
+
+        const lines = NOBITA_LINES[state.lang];
+        nobitaCaption.textContent = lines[state.nobitaTaps % lines.length];
+
+        const rect = nobitaSvg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        spawnShockwave(cx, cy, 130);
+        spawnParticles(cx, cy, ['🚁', '🔔', '✨', '💖', '⭐', '🚀'], 14);
+        playNobitaChime();
       }
 
-      chibiCard.addEventListener('click', triggerChibiAction);
-      chibiCard.addEventListener('keydown', (e) => {
+      nobitaCard.addEventListener('click', triggerNobitaAction);
+      nobitaCard.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          triggerChibiAction();
+          triggerNobitaAction();
         }
       });
 
@@ -2909,7 +3281,7 @@
       function renderBioQRs() {
         const targetUrl = window.location.href.startsWith('http')
           ? window.location.href
-          : 'https://nobito-an.github.io/bio/';
+          : 'https://annguyen0708.github.io/bioo/';
         const svgStr = QRGen.toSvg(targetUrl);
         miniBioQrBox.innerHTML = svgStr;
         modalBioQrContainer.innerHTML = svgStr;
@@ -3036,7 +3408,6 @@
         }
       });
 
-      // Dialog Close Buttons & Light-Dismiss Fallback for browsers without closedby
       document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const dlg = document.getElementById(btn.dataset.closeDialog);
@@ -3051,111 +3422,51 @@
       });
 
       /* -------------------------------------------------------
-         17. 3D TILT ENGINE (DESKTOP POINTER ONLY)
+         17. 3D TILT + TOUCH SPRING INTERACTION ON ALL CARDS
       -------------------------------------------------------- */
-      const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-      function init3DTilt() {
+      function initInteractiveTilt() {
         document.querySelectorAll('[data-tilt]').forEach((card) => {
           const maxAngle = parseFloat(card.dataset.tiltMax || '8');
 
-          card.addEventListener('pointermove', (e) => {
-            if (!canHoverFine.matches || prefersReducedMotion.matches) return;
+          const applyTilt = (clientX, clientY, scale = 1.018) => {
+            if (prefersReducedMotion.matches) return;
             const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / rect.width;
-            const py = (e.clientY - rect.top) / rect.height;
+            const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
             const rotY = (px - 0.5) * maxAngle * 2;
             const rotX = (0.5 - py) * maxAngle * 2;
             card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
             card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+          };
+
+          card.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse') applyTilt(e.clientX, e.clientY, 1.018);
           });
 
-          card.addEventListener('pointerleave', () => {
-            card.style.transform = '';
+          card.addEventListener('pointerdown', (e) => {
+            card.classList.add('touch-active');
+            applyTilt(e.clientX, e.clientY, 0.985);
+            if (!prefersReducedMotion.matches) {
+              card.classList.remove('tap-spring');
+              void card.offsetWidth;
+              card.classList.add('tap-spring');
+            }
           });
+
+          const resetTilt = () => {
+            card.classList.remove('touch-active');
+            card.style.transform = '';
+          };
+
+          card.addEventListener('pointerup', resetTilt);
+          card.addEventListener('pointercancel', resetTilt);
+          card.addEventListener('pointerleave', resetTilt);
         });
       }
 
       /* -------------------------------------------------------
-         18. COSMIC FLOATING PARTICLES & SPARKLES CANVAS
-      -------------------------------------------------------- */
-      const canvas = document.getElementById('cosmic-canvas');
-      const ctx = canvas.getContext('2d');
-      let stars = [];
-      let cw = 0;
-      let ch = 0;
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cw = window.innerWidth;
-        ch = window.innerHeight;
-        canvas.width = Math.floor(cw * dpr);
-        canvas.height = Math.floor(ch * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const targetCount = Math.min(75, Math.max(32, Math.floor((cw * ch) / 22000)));
-        stars = Array.from({ length: targetCount }, () => ({
-          x: Math.random() * cw,
-          y: Math.random() * ch,
-          r: 0.8 + Math.random() * 2.2,
-          vy: -(0.12 + Math.random() * 0.35),
-          vx: (Math.random() - 0.5) * 0.18,
-          phase: Math.random() * Math.PI * 2,
-          sparkle: Math.random() > 0.72,
-          hue: Math.random() > 0.5 ? '253, 224, 71' : (Math.random() > 0.5 ? '125, 211, 252' : '244, 114, 182')
-        }));
-      }
-
-      function drawSparkle(x, y, size, alpha, rgb) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `rgba(${rgb}, ${alpha})`;
-        ctx.beginPath();
-        for (let i = 0; i < 4; i++) {
-          ctx.rotate(Math.PI / 2);
-          ctx.moveTo(0, 0);
-          ctx.quadraticCurveTo(size * 0.25, size * 0.25, 0, size * 2.6);
-          ctx.quadraticCurveTo(-size * 0.25, size * 0.25, 0, 0);
-        }
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function renderCosmicFrame() {
-        ctx.clearRect(0, 0, cw, ch);
-        const now = performance.now() * 0.002;
-        for (const s of stars) {
-          if (!prefersReducedMotion.matches) {
-            s.x += s.vx;
-            s.y += s.vy;
-            if (s.y < -16) s.y = ch + 16;
-            if (s.x < -16) s.x = cw + 16;
-            if (s.x > cw + 16) s.x = -16;
-          }
-          const alpha = 0.28 + 0.58 * (0.5 + 0.5 * Math.sin(now + s.phase));
-          if (s.sparkle) {
-            drawSparkle(s.x, s.y, s.r * 2.1, alpha, s.hue);
-          } else {
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${s.hue}, ${alpha})`;
-            ctx.fill();
-          }
-        }
-        if (!prefersReducedMotion.matches) {
-          requestAnimationFrame(renderCosmicFrame);
-        }
-      }
-
-      window.addEventListener('resize', () => {
-        resizeCanvas();
-        if (prefersReducedMotion.matches) renderCosmicFrame();
-      });
-
-      /* -------------------------------------------------------
-         19. BOOTSTRAP
+         18. BOOTSTRAP
       -------------------------------------------------------- */
       attachImageFallbacks();
       applyTheme(state.themeIdx, false);
@@ -3163,7 +3474,7 @@
       renderCounts();
       updateDmCounter();
       renderBioQRs();
-      init3DTilt();
+      initInteractiveTilt();
       resizeCanvas();
       renderCosmicFrame();
     })();
