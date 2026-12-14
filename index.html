@@ -159,76 +159,91 @@
       -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
     }
 
-    /* Cyberpunk Custom Cursor (Desktop Pointer Only, 60fps GPU) */
-    #custom-cursor-dot,
-    #custom-cursor-ring {
+    /* Mini Flying Nobita Cursor Follower (Desktop Pointer Only, 60fps GPU) */
+    #nobita-cursor {
       position: fixed;
       top: 0;
       left: 0;
+      z-index: 9999;
+      width: 42px;
+      height: 42px;
+      margin-left: -21px;
+      margin-top: -21px;
       pointer-events: none;
       opacity: 0;
       will-change: transform, opacity;
+      transform: translate3d(-120px, -120px, 0);
       transition: opacity 0.25s ease;
     }
 
-    #custom-cursor-dot {
-      z-index: 9999;
-      width: 8px;
-      height: 8px;
-      margin-left: -4px;
-      margin-top: -4px;
+    #nobita-cursor-halo {
+      position: absolute;
+      inset: -6px;
       border-radius: 9999px;
-      background: #e0f2fe;
-      box-shadow: 0 0 10px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.85);
-      transform: translate3d(-100px, -100px, 0);
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.36) 0%, rgba(125, 211, 252, 0.26) 48%, rgba(249, 168, 212, 0) 74%);
+      filter: blur(5px);
+      opacity: 0.9;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    #custom-cursor-ring {
-      z-index: 9998;
-      width: 34px;
-      height: 34px;
-      margin-left: -17px;
-      margin-top: -17px;
+    #nobita-cursor-sprite {
+      position: relative;
+      width: 100%;
+      height: 100%;
       border-radius: 9999px;
-      border: 1.5px solid rgba(56, 189, 248, 0.85);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), inset 0 0 10px rgba(56, 189, 248, 0.12);
-      transform: translate3d(-100px, -100px, 0);
-      transition: opacity 0.25s ease,
-                  width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.22s ease,
-                  box-shadow 0.22s ease,
-                  background-color 0.22s ease;
+      overflow: hidden;
+      border: 2px solid rgba(125, 211, 252, 0.88);
+      background: rgba(15, 23, 42, 0.6);
+      box-shadow:
+        0 0 12px rgba(125, 211, 252, 0.65),
+        0 0 22px rgba(249, 168, 212, 0.42),
+        inset 0 0 8px rgba(253, 224, 71, 0.28);
+      will-change: transform;
+      transform-origin: center center;
     }
 
-    #custom-cursor-ring.cursor-hover {
-      width: 50px;
-      height: 50px;
-      margin-left: -25px;
-      margin-top: -25px;
-      border-color: rgba(236, 72, 153, 0.95);
-      background-color: rgba(236, 72, 153, 0.08);
-      box-shadow: 0 0 22px rgba(236, 72, 153, 0.65), inset 0 0 12px rgba(56, 189, 248, 0.25);
+    #nobita-cursor.cursor-hover #nobita-cursor-sprite {
+      border-color: rgba(253, 224, 71, 0.96);
+      box-shadow:
+        0 0 16px rgba(253, 224, 71, 0.8),
+        0 0 28px rgba(249, 168, 212, 0.56);
     }
 
-    #custom-cursor-ring.cursor-down {
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      margin-top: -14px;
-      border-color: #fde047;
-      box-shadow: 0 0 18px rgba(253, 224, 71, 0.75);
+    #nobita-cursor.cursor-hover #nobita-cursor-halo {
+      transform: scale(1.28);
+    }
+
+    #nobita-cursor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 9999px;
+      display: block;
+      user-select: none;
     }
 
     @media (hover: none), (pointer: coarse) {
-      #custom-cursor-dot,
-      #custom-cursor-ring {
+      #nobita-cursor {
         display: none !important;
       }
     }
 
-    /* Interactive Stars, Glowing Butterflies, Neon Ribbon & Shockwaves */
+    /* Hidden YouTube Audio Host (1x1 non-interactive fallback player) */
+    #yt-audio-host {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      bottom: 0;
+      right: 0;
+      opacity: 0.001;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Interactive Stars, Glowing Butterflies, Pastel Stardust & Click Stars */
     #cosmic-canvas {
       position: fixed;
       inset: 0;
@@ -702,7 +717,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      [data-tilt], #custom-cursor-dot, #custom-cursor-ring {
+      [data-tilt], #nobita-cursor {
         transform: none !important;
       }
     }
@@ -730,8 +745,12 @@
     <div class="aurora-orb aurora-orb-2"></div>
   </div>
   <div class="spatial-grid" aria-hidden="true"></div>
-  <div id="custom-cursor-ring" aria-hidden="true"></div>
-  <div id="custom-cursor-dot" aria-hidden="true"></div>
+  <div id="nobita-cursor" aria-hidden="true">
+    <div id="nobita-cursor-halo"></div>
+    <div id="nobita-cursor-sprite">
+      <img id="nobita-cursor-img" src="nobita-static.png" data-fallback="nobitaMini" alt="" draggable="false" />
+    </div>
+  </div>
   <canvas id="cosmic-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
@@ -1132,7 +1151,10 @@
             <div id="audio-spectrum" class="h-6 flex items-end gap-[3px]" aria-hidden="true"></div>
           </div>
 
-          <audio id="bg-audio" preload="metadata" loop crossorigin="anonymous"></audio>
+          <audio id="bg-audio" preload="metadata" loop></audio>
+          <div id="yt-audio-host" aria-hidden="true">
+            <div id="yt-player-frame"></div>
+          </div>
         </section>
 
         <!-- 3-Column Stats -->
@@ -2083,8 +2105,10 @@
       ======================================================== */
       const MEDIA_CONFIG = {
         // 1. Đường dẫn file nhạc "Give Me Your Love" (.mp3)
-        //    -> Hãy đặt file nhạc của bạn vào thư mục `assets/give-me-your-love.mp3` (hoặc dán link .mp3 trực tiếp tại đây)
+        //    -> Hãy bỏ file nhạc của bạn vào `assets/give-me-your-love.mp3` (hoặc dán link .mp3 trực tiếp tại đây)
+        //    -> Nếu chưa có file .mp3, trình phát tự động chuyển sang phát nhạc nền qua YouTube IFrame API (`youtubeVideoId`)
         musicUrl: 'assets/give-me-your-love.mp3',
+        youtubeVideoId: 'KQbE_jqxqXM', // DEAMN - Give Me Your Love (tự động dùng khi chưa có file .mp3 cục bộ)
         musicTitle: 'Give Me Your Love',
         musicSubtitle: '🎵 Give Me Your Love • @nobito_an vibes ✨',
         musicCoverUrl: 'avatar.jpg',
@@ -2093,8 +2117,9 @@
         qrUrl: 'qr.jpg',
         nobitaQrUrl: 'qr.jpg',
 
-        // 3. Đường dẫn ảnh Nobita tĩnh (.png) & ảnh Nobita động (.gif) khi bấm vào Nobita
+        // 3. Đường dẫn ảnh Nobita tĩnh (.png), ảnh Nobita bay theo chuột & ảnh Nobita động (.gif)
         nobitaStaticUrl: 'nobita-static.png',
+        nobitaCursorUrl: 'nobita-static.png',
         nobitaAnimatedUrl: 'nobita-animated.gif',
 
         // 4. Ảnh đại diện, ảnh bìa & ảnh bộ sưu tập
@@ -2262,6 +2287,9 @@
         const nobitaStaticEl = document.getElementById('nobita-static-img');
         if (nobitaStaticEl) nobitaStaticEl.src = MEDIA_CONFIG.nobitaStaticUrl;
 
+        const nobitaCursorImgEl = document.getElementById('nobita-cursor-img');
+        if (nobitaCursorImgEl) nobitaCursorImgEl.src = MEDIA_CONFIG.nobitaCursorUrl;
+
         const modalNobitaQr = document.getElementById('modal-nobita-qr-img');
         if (modalNobitaQr) modalNobitaQr.src = MEDIA_CONFIG.nobitaQrUrl;
 
@@ -2283,7 +2311,8 @@
           cover: FALLBACK_COVER,
           qr: FALLBACK_QR_CARD,
           neon: FALLBACK_GALLERY_NEON,
-          lofi: FALLBACK_GALLERY_LOFI
+          lofi: FALLBACK_GALLERY_LOFI,
+          nobitaMini: FALLBACK_AVATAR
         };
         document.querySelectorAll('img[data-fallback]').forEach((img) => {
           const fallbackSrc = map[img.dataset.fallback];
@@ -2751,30 +2780,35 @@
       }
 
       /* -------------------------------------------------------
-         6. CYBERPUNK 60FPS CANVAS & SMOOTH LERP CUSTOM CURSOR
-            (Neon Ribbon + Stardust Trail + Butterflies + Click Sparks)
+         6. COSMIC CANVAS + MINI FLYING NOBITA CURSOR FOLLOWER
+            (Pastel Stardust + Butterflies + Click Starburst Rings)
       -------------------------------------------------------- */
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
       const canvas = document.getElementById('cosmic-canvas');
       const ctx = canvas.getContext('2d', { alpha: true });
-      const cursorDot = document.getElementById('custom-cursor-dot');
-      const cursorRing = document.getElementById('custom-cursor-ring');
+      const nobitaCursor = document.getElementById('nobita-cursor');
+      const nobitaCursorSprite = document.getElementById('nobita-cursor-sprite');
 
       let stars = [];
       let butterflies = [];
       let shockwaves = [];
       let sparks = [];
       let trailParticles = [];
-      let ribbonPoints = [];
       let cw = 0;
       let ch = 0;
 
-      // Smooth Lerp Custom Cursor Coordinates
+      // Smooth Lerp Flying Nobita Coordinates & Physics
       let mouseX = -200;
       let mouseY = -200;
-      let ringX = -200;
-      let ringY = -200;
+      let nobitaX = -200;
+      let nobitaY = -200;
+      let nobitaFacing = 1;
+      let nobitaTilt = 0;
+      let nobitaHopOffset = 0;
+      let nobitaHopVel = 0;
+      let nobitaScale = 1;
+      let isCursorHover = false;
       let cursorVisible = false;
 
       function resizeCanvas() {
@@ -2809,20 +2843,22 @@
         }));
       }
 
-      function spawnShockwave(x, y, maxR = 78) {
+      function spawnShockwave(x, y, maxR = 76) {
         if (prefersReducedMotion.matches) return;
         const themeRgb = THEMES[state.themeIdx].rgb;
         shockwaves.push({ x, y, r: 5, maxR, alpha: 0.92, rgb: themeRgb });
-        const sparkCount = 7;
+        const pastelSparkRgb = ['253, 224, 71', '125, 211, 252', '249, 168, 212'];
+        const sparkCount = 8;
         for (let i = 0; i < sparkCount; i++) {
           const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
-          const spd = 3.2 + Math.random() * 3.4;
+          const spd = 2.6 + Math.random() * 3.1;
           sparks.push({
             x, y,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
             alpha: 1,
-            color: i % 3 === 0 ? '#22d3ee' : (i % 3 === 1 ? '#ec4899' : '#fde047')
+            rgb: pastelSparkRgb[i % pastelSparkRgb.length],
+            size: 2.0 + Math.random() * 1.4
           });
         }
       }
@@ -2888,50 +2924,63 @@
         ctx.restore();
       }
 
-      function drawNeonRibbon() {
-        for (let i = ribbonPoints.length - 1; i >= 0; i--) {
-          ribbonPoints[i].life -= 0.055;
-          if (ribbonPoints[i].life <= 0) ribbonPoints.splice(i, 1);
-        }
-        if (ribbonPoints.length < 3) return;
-
-        const head = ribbonPoints[ribbonPoints.length - 1];
-        const tail = ribbonPoints[0];
-        const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        grad.addColorStop(0, 'rgba(34, 211, 238, 0)');
-        grad.addColorStop(0.45, 'rgba(129, 140, 248, 0.45)');
-        grad.addColorStop(1, 'rgba(236, 72, 153, 0.88)');
-
-        for (const pass of [{ width: 6, alpha: 0.25 }, { width: 2.2, alpha: 0.9 }]) {
-          ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.strokeStyle = grad;
-          ctx.globalAlpha = pass.alpha;
-          ctx.lineWidth = pass.width;
-          ctx.beginPath();
-          ctx.moveTo(ribbonPoints[0].x, ribbonPoints[0].y);
-          for (let i = 1; i < ribbonPoints.length - 1; i++) {
-            const xc = (ribbonPoints[i].x + ribbonPoints[i + 1].x) * 0.5;
-            const yc = (ribbonPoints[i].y + ribbonPoints[i + 1].y) * 0.5;
-            ctx.quadraticCurveTo(ribbonPoints[i].x, ribbonPoints[i].y, xc, yc);
-          }
-          ctx.lineTo(head.x, head.y);
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
+      let lastTrailTime = 0;
 
       function renderCosmicFrame() {
         ctx.clearRect(0, 0, cw, ch);
         const now = performance.now() * 0.002;
 
-        // Smooth Lerp Custom Cursor
-        if (cursorVisible && isFinePointer.matches && !prefersReducedMotion.matches) {
-          ringX += (mouseX - ringX) * 0.16;
-          ringY += (mouseY - ringY) * 0.16;
-          cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-          cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+        // Smooth Lerp Flying Nobita Cursor Follower + Pastel Stardust
+        if (cursorVisible && nobitaCursor && nobitaCursorSprite && isFinePointer.matches && !prefersReducedMotion.matches) {
+          const targetX = mouseX + 18;
+          const targetY = mouseY + 18;
+          const dx = targetX - nobitaX;
+          const dy = targetY - nobitaY;
+          nobitaX += dx * 0.14;
+          nobitaY += dy * 0.14;
+
+          if (dx > 1.8) nobitaFacing = 1;
+          else if (dx < -1.8) nobitaFacing = -1;
+
+          const targetTilt = Math.max(-16, Math.min(16, dx * 0.45));
+          nobitaTilt += (targetTilt - nobitaTilt) * 0.2;
+
+          if (nobitaHopOffset !== 0 || nobitaHopVel !== 0) {
+            nobitaHopVel += (0 - nobitaHopOffset) * 0.24 - nobitaHopVel * 0.22;
+            nobitaHopOffset += nobitaHopVel;
+            if (Math.abs(nobitaHopOffset) < 0.08 && Math.abs(nobitaHopVel) < 0.08) {
+              nobitaHopOffset = 0;
+              nobitaHopVel = 0;
+            }
+          }
+
+          const targetScale = isCursorHover ? 1.14 : 1;
+          nobitaScale += (targetScale - nobitaScale) * 0.18;
+
+          const floatY = Math.sin(now * 2.2) * 3.2;
+          nobitaCursor.style.transform = `translate3d(${nobitaX.toFixed(1)}px, ${(nobitaY + floatY + nobitaHopOffset).toFixed(1)}px, 0)`;
+          nobitaCursorSprite.style.transform = `rotate(${nobitaTilt.toFixed(1)}deg) scaleX(${nobitaFacing}) scale(${nobitaScale.toFixed(2)})`;
+
+          const speedSq = dx * dx + dy * dy;
+          const frameNow = performance.now();
+          if (speedSq > 8 && frameNow - lastTrailTime > 28 && trailParticles.length < 70) {
+            lastTrailTime = frameNow;
+            const pastelHues = ['253, 224, 71', '125, 211, 252', '249, 168, 212'];
+            const count = speedSq > 260 ? 2 : 1;
+            for (let i = 0; i < count; i++) {
+              trailParticles.push({
+                x: nobitaX - dx * 0.16 + (Math.random() - 0.5) * 14,
+                y: nobitaY - dy * 0.16 + (Math.random() - 0.5) * 14,
+                vx: -dx * 0.04 + (Math.random() - 0.5) * 0.75,
+                vy: -dy * 0.04 - 0.25 - Math.random() * 0.55,
+                r: 1.5 + Math.random() * 1.6,
+                alpha: 0.92,
+                decay: 0.024,
+                star: Math.random() > 0.45,
+                hue: pastelHues[Math.floor(Math.random() * pastelHues.length)]
+              });
+            }
+          }
         }
 
         // Stars
@@ -2969,12 +3018,7 @@
           drawGlowingButterfly(b, now);
         }
 
-        // Neon Ribbon Trail
-        if (!prefersReducedMotion.matches && isFinePointer.matches) {
-          drawNeonRibbon();
-        }
-
-        // Stardust Particles
+        // Pastel Stardust Particles behind Nobita
         for (let i = trailParticles.length - 1; i >= 0; i--) {
           const p = trailParticles[i];
           p.x += p.vx;
@@ -2987,7 +3031,7 @@
             continue;
           }
           if (p.star) {
-            drawSparkle(p.x, p.y, p.r * 1.4, p.alpha, p.hue);
+            drawSparkle(p.x, p.y, p.r * 1.45, p.alpha, p.hue);
           } else {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -3012,30 +3056,19 @@
           ctx.stroke();
         }
 
-        // Click Radial Sparks
+        // Click Radial Pastel Stars
         for (let i = sparks.length - 1; i >= 0; i--) {
           const sp = sparks[i];
-          const nx = sp.x + sp.vx;
-          const ny = sp.y + sp.vy;
+          sp.x += sp.vx;
+          sp.y += sp.vy;
           sp.vx *= 0.93;
           sp.vy *= 0.93;
-          sp.alpha -= 0.048;
+          sp.alpha -= 0.042;
           if (sp.alpha <= 0.03) {
             sparks.splice(i, 1);
             continue;
           }
-          ctx.save();
-          ctx.globalAlpha = sp.alpha;
-          ctx.strokeStyle = sp.color;
-          ctx.lineWidth = 2;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(sp.x, sp.y);
-          ctx.lineTo(nx + sp.vx * 1.8, ny + sp.vy * 1.8);
-          ctx.stroke();
-          ctx.restore();
-          sp.x = nx;
-          sp.y = ny;
+          drawSparkle(sp.x, sp.y, sp.size, sp.alpha, sp.rgb);
         }
 
         if (!prefersReducedMotion.matches) {
@@ -3043,60 +3076,35 @@
         }
       }
 
-      let lastTrailTime = 0;
       const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, [data-tilt]';
 
       window.addEventListener('pointerdown', (e) => {
-        spawnShockwave(e.clientX, e.clientY, 78);
-        if (isFinePointer.matches) cursorRing.classList.add('cursor-down');
-      }, { passive: true });
-
-      window.addEventListener('pointerup', () => {
-        cursorRing.classList.remove('cursor-down');
+        spawnShockwave(e.clientX, e.clientY, 76);
+        if (isFinePointer.matches && !prefersReducedMotion.matches) {
+          nobitaHopVel = -5.4;
+          nobitaScale = 1.32;
+        }
       }, { passive: true });
 
       window.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse' || !isFinePointer.matches) return;
         if (!cursorVisible) {
-          ringX = e.clientX;
-          ringY = e.clientY;
+          nobitaX = e.clientX + 18;
+          nobitaY = e.clientY + 18;
           cursorVisible = true;
-          cursorDot.style.opacity = '1';
-          cursorRing.style.opacity = '1';
+          if (nobitaCursor) nobitaCursor.style.opacity = '1';
         }
         mouseX = e.clientX;
         mouseY = e.clientY;
 
         const hitInteractive = e.target && e.target.closest && e.target.closest(INTERACTIVE_SELECTOR);
-        cursorRing.classList.toggle('cursor-hover', Boolean(hitInteractive));
-
-        if (!prefersReducedMotion.matches) {
-          ribbonPoints.push({ x: e.clientX, y: e.clientY, life: 1 });
-          if (ribbonPoints.length > 20) ribbonPoints.shift();
-
-          const now = performance.now();
-          if (now - lastTrailTime > 36 && trailParticles.length < 55) {
-            lastTrailTime = now;
-            trailParticles.push({
-              x: e.clientX + (Math.random() - 0.5) * 8,
-              y: e.clientY + (Math.random() - 0.5) * 8,
-              vx: (Math.random() - 0.5) * 0.75,
-              vy: -0.35 - Math.random() * 0.55,
-              r: 1.4 + Math.random() * 1.4,
-              alpha: 0.85,
-              decay: 0.032,
-              star: Math.random() > 0.5,
-              hue: Math.random() > 0.5 ? '56, 189, 248' : (Math.random() > 0.5 ? '236, 72, 153' : '253, 224, 71')
-            });
-          }
-        }
+        isCursorHover = Boolean(hitInteractive);
+        if (nobitaCursor) nobitaCursor.classList.toggle('cursor-hover', isCursorHover);
       }, { passive: true });
 
       document.addEventListener('mouseleave', () => {
         cursorVisible = false;
-        cursorDot.style.opacity = '0';
-        cursorRing.style.opacity = '0';
-        ribbonPoints.length = 0;
+        if (nobitaCursor) nobitaCursor.style.opacity = '0';
       });
 
       window.addEventListener('resize', () => {
@@ -3105,10 +3113,14 @@
       });
 
       /* -------------------------------------------------------
-         7. AUDIO PLAYER ("Give Me Your Love") + WEB AUDIO ANALYSER
-            + FLOATING MINI PLAYER + AUTOPLAY ON ENTER
+         7. HYBRID AUDIO PLAYER ("Give Me Your Love")
+            Local `.mp3` (+ Web Audio AnalyserNode) OR Automatic
+            YouTube IFrame API Fallback + Floating Mini Player
       -------------------------------------------------------- */
       const audioEl = document.getElementById('bg-audio');
+      if (window.location.protocol !== 'file:') {
+        audioEl.crossOrigin = 'anonymous';
+      }
       audioEl.src = MEDIA_CONFIG.musicUrl;
 
       const playPauseBtn = document.getElementById('play-pause-btn');
@@ -3167,6 +3179,16 @@
       let analyser = null;
       let freqData = null;
 
+      // Hybrid mode state: tries local `.mp3` first; falls back automatically to YouTube IFrame API
+      let audioMode = 'local';
+      let localAudioFailed = false;
+      let ytPlayer = null;
+      let ytApiLoading = false;
+      let ytReady = false;
+      let ytErrorShown = false;
+      let pendingYtAutoPlay = false;
+      let ytProgressTimer = null;
+
       const formatSec = (s) => {
         if (!Number.isFinite(s) || s < 0) return '0:00';
         const m = Math.floor(s / 60);
@@ -3176,17 +3198,20 @@
 
       audioEl.addEventListener('loadedmetadata', () => {
         if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+          audioMode = 'local';
+          localAudioFailed = false;
           durationTimeEl.textContent = formatSec(audioEl.duration);
         }
       });
 
       audioEl.addEventListener('durationchange', () => {
-        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        if (audioMode === 'local' && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
           durationTimeEl.textContent = formatSec(audioEl.duration);
         }
       });
 
       audioEl.addEventListener('timeupdate', () => {
+        if (audioMode !== 'local') return;
         const dur = audioEl.duration;
         const cur = audioEl.currentTime || 0;
         const f = formatSec(cur);
@@ -3194,12 +3219,23 @@
         miniTimeEl.textContent = f;
         if (Number.isFinite(dur) && dur > 0) {
           durationTimeEl.textContent = formatSec(dur);
-          progressInput.value = ((cur / dur) * 100).toFixed(1);
+          if (document.activeElement !== progressInput) {
+            progressInput.value = ((cur / dur) * 100).toFixed(1);
+          }
         }
       });
 
-      audioEl.addEventListener('play', () => syncPlayUI(true));
-      audioEl.addEventListener('pause', () => syncPlayUI(false));
+      audioEl.addEventListener('error', () => {
+        localAudioFailed = true;
+        switchToYouTubeFallback(pendingYtAutoPlay);
+      });
+
+      audioEl.addEventListener('play', () => {
+        if (audioMode === 'local') syncPlayUI(true);
+      });
+      audioEl.addEventListener('pause', () => {
+        if (audioMode === 'local') syncPlayUI(false);
+      });
 
       function ensureAudioContext() {
         if (!audioCtx) {
@@ -3214,7 +3250,7 @@
       }
 
       function setupRealAnalyser() {
-        if (window.location.protocol === 'file:') return;
+        if (window.location.protocol === 'file:' || audioMode !== 'local') return;
         const ctx = ensureAudioContext();
         if (!ctx || analyser) return;
         try {
@@ -3261,12 +3297,156 @@
         marqueeEl.classList.toggle('paused', !playing);
       }
 
+      function syncYouTubeProgress() {
+        if (audioMode !== 'youtube' || !ytReady || !ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+        const dur = ytPlayer.getDuration() || 0;
+        const cur = ytPlayer.getCurrentTime() || 0;
+        if (dur > 0) {
+          durationTimeEl.textContent = formatSec(dur);
+          const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+          if (document.activeElement !== progressInput) {
+            progressInput.value = pct.toFixed(1);
+          }
+        }
+        const f = formatSec(cur);
+        currentTimeEl.textContent = f;
+        miniTimeEl.textContent = f;
+      }
+
+      function startYtProgressPolling() {
+        if (ytProgressTimer) return;
+        ytProgressTimer = setInterval(syncYouTubeProgress, 250);
+      }
+
+      function stopYtProgressPolling() {
+        if (!ytProgressTimer) return;
+        clearInterval(ytProgressTimer);
+        ytProgressTimer = null;
+      }
+
+      function createYouTubePlayer() {
+        if (ytPlayer || !window.YT || !window.YT.Player || !MEDIA_CONFIG.youtubeVideoId) return;
+        const vars = {
+          autoplay: pendingYtAutoPlay ? 1 : 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          rel: 0,
+          loop: 1,
+          playlist: MEDIA_CONFIG.youtubeVideoId,
+          playsinline: 1
+        };
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          vars.origin = window.location.origin;
+        }
+
+        ytPlayer = new window.YT.Player('yt-player-frame', {
+          width: '1',
+          height: '1',
+          videoId: MEDIA_CONFIG.youtubeVideoId,
+          playerVars: vars,
+          events: {
+            onReady: (ev) => {
+              ytReady = true;
+              const dur = ev.target.getDuration();
+              if (Number.isFinite(dur) && dur > 0) {
+                durationTimeEl.textContent = formatSec(dur);
+              }
+              if (isMuted) {
+                ev.target.mute();
+              } else {
+                ev.target.unMute();
+                ev.target.setVolume(85);
+              }
+              if (pendingYtAutoPlay) {
+                pendingYtAutoPlay = false;
+                ev.target.playVideo();
+              }
+            },
+            onStateChange: (ev) => {
+              const PS = window.YT && window.YT.PlayerState;
+              if (!PS) return;
+              if (ev.data === PS.PLAYING) {
+                syncPlayUI(true);
+                syncYouTubeProgress();
+                startYtProgressPolling();
+              } else if (ev.data === PS.PAUSED) {
+                syncPlayUI(false);
+                stopYtProgressPolling();
+              } else if (ev.data === PS.ENDED) {
+                syncPlayUI(false);
+                stopYtProgressPolling();
+                ev.target.seekTo(0, true);
+                ev.target.playVideo();
+              }
+            },
+            onError: () => {
+              syncPlayUI(false);
+              stopYtProgressPolling();
+              if (!ytErrorShown && pendingYtAutoPlay) {
+                ytErrorShown = true;
+                showToast(`Không thể phát từ YouTube — hãy thêm file ${MEDIA_CONFIG.musicUrl} nhé 🎵`, 'info');
+              }
+            }
+          }
+        });
+      }
+
+      function switchToYouTubeFallback(shouldPlay) {
+        if (!MEDIA_CONFIG.youtubeVideoId) return;
+        audioMode = 'youtube';
+        if (shouldPlay) pendingYtAutoPlay = true;
+
+        if (window.YT && window.YT.Player) {
+          createYouTubePlayer();
+          if (ytReady && ytPlayer && shouldPlay && typeof ytPlayer.playVideo === 'function') {
+            pendingYtAutoPlay = false;
+            if (isMuted) ytPlayer.mute();
+            else ytPlayer.unMute();
+            ytPlayer.playVideo();
+          }
+          return;
+        }
+
+        if (!ytApiLoading) {
+          ytApiLoading = true;
+          const prevReadyCb = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => {
+            if (typeof prevReadyCb === 'function') prevReadyCb();
+            createYouTubePlayer();
+          };
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          tag.onerror = () => {
+            ytApiLoading = false;
+          };
+          document.head.appendChild(tag);
+        }
+      }
+
       async function startMusicPlayback(silentMissing = false) {
+        if (localAudioFailed || audioMode === 'youtube') {
+          pendingYtAutoPlay = true;
+          switchToYouTubeFallback(true);
+          return;
+        }
+
         setupRealAnalyser();
         try {
           await audioEl.play();
           syncPlayUI(true);
-        } catch {
+        } catch (err) {
+          if (audioEl.error || audioEl.networkState === 3 || (err && err.name === 'NotSupportedError')) {
+            localAudioFailed = true;
+            if (MEDIA_CONFIG.youtubeVideoId) {
+              pendingYtAutoPlay = true;
+              switchToYouTubeFallback(true);
+              return;
+            }
+          }
           syncPlayUI(false);
           if (!silentMissing) {
             showToast(`Chưa có file ${MEDIA_CONFIG.musicUrl} — hãy thêm file nhạc vào thư mục nhé 🎵`, 'error');
@@ -3275,6 +3455,20 @@
       }
 
       function toggleMusic() {
+        if (audioMode === 'youtube' || localAudioFailed) {
+          if (!ytPlayer) {
+            startMusicPlayback(false);
+            return;
+          }
+          if (isPlaying) {
+            if (ytReady && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+            syncPlayUI(false);
+          } else {
+            startMusicPlayback(false);
+          }
+          return;
+        }
+
         if (isPlaying) {
           audioEl.pause();
           syncPlayUI(false);
@@ -3286,6 +3480,14 @@
       function toggleMute() {
         isMuted = !isMuted;
         audioEl.muted = isMuted;
+        if (ytReady && ytPlayer) {
+          if (isMuted && typeof ytPlayer.mute === 'function') {
+            ytPlayer.mute();
+          } else if (!isMuted && typeof ytPlayer.unMute === 'function') {
+            ytPlayer.unMute();
+            if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(85);
+          }
+        }
         const cls = isMuted ? 'fa-solid fa-volume-xmark text-rose-400' : 'fa-solid fa-volume-high';
         muteIcon.className = cls;
         miniMuteIcon.className = cls;
@@ -3306,6 +3508,19 @@
 
       progressInput.addEventListener('input', () => {
         const pct = parseFloat(progressInput.value) / 100;
+        if (audioMode === 'youtube') {
+          if (ytReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+            const dur = ytPlayer.getDuration();
+            if (Number.isFinite(dur) && dur > 0) {
+              const target = pct * dur;
+              ytPlayer.seekTo(target, true);
+              const f = formatSec(target);
+              currentTimeEl.textContent = f;
+              miniTimeEl.textContent = f;
+            }
+          }
+          return;
+        }
         if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
           audioEl.currentTime = pct * audioEl.duration;
           const f = formatSec(audioEl.currentTime);
@@ -3316,7 +3531,7 @@
 
       function updateSpectrumLoop() {
         const t = performance.now() * 0.0055;
-        if (isPlaying && analyser && freqData) {
+        if (audioMode === 'local' && isPlaying && analyser && freqData) {
           analyser.getByteFrequencyData(freqData);
           for (let i = 0; i < BAR_COUNT; i++) {
             const val = freqData[i % freqData.length] || 0;
@@ -3329,14 +3544,22 @@
             miniBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
           }
         } else {
+          const beat = 0.72 + 0.28 * Math.sin(t * 2.15);
           for (let i = 0; i < BAR_COUNT; i++) {
-            const sy = isPlaying
-              ? 0.24 + Math.abs(Math.sin(t + i * 0.52)) * 0.62
-              : 0.16 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 0.16;
+            let sy;
+            if (isPlaying) {
+              const centerWeight = 1 - Math.abs((i / (BAR_COUNT - 1)) - 0.5) * 0.45;
+              const wave = 0.5 + 0.5 * Math.sin(t * 1.45 + i * 0.62) * Math.cos(t * 0.9 - i * 0.35);
+              sy = Math.min(1, 0.22 + wave * 0.76 * beat * centerWeight);
+            } else {
+              sy = 0.16 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 0.15;
+            }
             eqBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
           }
           for (let i = 0; i < MINI_BARS; i++) {
-            const sy = isPlaying ? 0.25 + Math.abs(Math.sin(t * 1.1 + i * 0.7)) * 0.72 : 0.2;
+            const sy = isPlaying
+              ? Math.min(1, 0.24 + Math.abs(Math.sin(t * 1.35 + i * 0.78)) * 0.74 * beat)
+              : 0.2;
             miniBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
           }
         }
