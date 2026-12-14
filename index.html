@@ -763,11 +763,11 @@
       }
     }
 
-    /* 5 PNG Character Actors + Take-Copter Head Prop */
+    /* 5 Transparent PNG Character Actors + Distinct CSS Animations + Take-Copter */
     .adv-char-actor {
       position: absolute;
       left: 0;
-      bottom: 16px;
+      bottom: 34px;
       will-change: transform, opacity;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -775,7 +775,7 @@
 
     @media (min-width: 640px) {
       .adv-char-actor {
-        bottom: 20px;
+        bottom: 42px;
       }
     }
 
@@ -792,34 +792,103 @@
       width: auto;
       object-fit: contain;
       user-select: none;
-      filter: drop-shadow(0 6px 10px rgba(2, 6, 23, 0.72));
+      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45));
     }
 
-    /* Taller height tier: Doraemon & Chaien (~70-80px desktop) */
-    .adv-sprite-lg {
+    /* Flip Chaien image cleanly to march rightward with the squad */
+    .flip-x-right {
+      transform: scaleX(-1);
+    }
+
+    /* Proportional sprite heights: Chaien ~78px, Nobita/Shizuka/Xeko ~72px, Doraemon ~68px (Desktop) */
+    .adv-sprite-chaien {
+      height: 62px;
+    }
+
+    .adv-sprite-trio {
       height: 58px;
     }
 
-    /* Standard height tier: Nobita, Shizuka, Xeko (~60-70px desktop) */
-    .adv-sprite-md {
-      height: 50px;
+    .adv-sprite-doraemon {
+      height: 54px;
     }
 
     @media (min-width: 640px) {
-      .adv-sprite-lg {
-        height: 76px;
+      .adv-sprite-chaien {
+        height: 78px;
       }
-      .adv-sprite-md {
-        height: 66px;
+      .adv-sprite-trio {
+        height: 72px;
+      }
+      .adv-sprite-doraemon {
+        height: 68px;
       }
     }
 
-    /* Soft feathered vignette edge for portrait-cropped anime sprites (Shizuka, Xeko) */
-    .sprite-card-vignette {
-      border-radius: 14px;
-      -webkit-mask-image: radial-gradient(ellipse 84% 90% at 50% 48%, #000 66%, transparent 100%);
-      mask-image: radial-gradient(ellipse 84% 90% at 50% 48%, #000 66%, transparent 100%);
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35)) drop-shadow(0 6px 10px rgba(2, 6, 23, 0.7));
+    /* Distinct Personality Walk Keyframes (Active in State 0) */
+    @keyframes walkDoraemon {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      25% { transform: translateY(-4px) rotate(0deg); }
+      50% { transform: translateY(0) rotate(3deg); }
+      75% { transform: translateY(-4px) rotate(0deg); }
+    }
+
+    @keyframes walkNobita {
+      0%, 100% { transform: translateY(0) rotate(4deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    @keyframes walkShizuka {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      25% { transform: translateY(-8px) rotate(0deg); }
+      50% { transform: translateY(0) rotate(4deg); }
+      75% { transform: translateY(-8px) rotate(0deg); }
+    }
+
+    @keyframes walkChaien {
+      0%, 100% { transform: translateY(0) scaleY(0.95); }
+      50% { transform: translateY(-5px) scaleY(1.01); }
+    }
+
+    @keyframes walkXeko {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-3px) rotate(-3deg); }
+    }
+
+    /* Smooth Airborne Take-Copter Glide (Active in State 1, leaning forward 8deg) */
+    @keyframes flyTakeCopter {
+      0%, 100% { transform: translateY(0) rotate(8deg); }
+      50% { transform: translateY(-9px) rotate(8deg); }
+    }
+
+    #adventure-stage[data-action="0"] .walk-doraemon {
+      animation: walkDoraemon 0.45s ease-in-out infinite;
+    }
+
+    #adventure-stage[data-action="0"] .walk-nobita {
+      animation: walkNobita 0.5s ease-in-out 0.1s infinite;
+    }
+
+    #adventure-stage[data-action="0"] .walk-shizuka {
+      animation: walkShizuka 0.55s ease-in-out 0.2s infinite;
+    }
+
+    #adventure-stage[data-action="0"] .walk-chaien {
+      animation: walkChaien 0.65s ease-in-out 0.05s infinite;
+    }
+
+    #adventure-stage[data-action="0"] .walk-xeko {
+      animation: walkXeko 0.52s ease-in-out 0.25s infinite;
+    }
+
+    #adventure-stage[data-action="1"] .adv-char-bob {
+      animation: flyTakeCopter 1.35s ease-in-out var(--fly-delay, 0s) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #adventure-stage .adv-char-bob {
+        animation: none !important;
+      }
     }
 
     /* Crisp Chibi Circular Fallback Pill (shown ONLY if PNG missing) */
@@ -855,7 +924,7 @@
 
     .head-takecopter {
       position: absolute;
-      top: -15px;
+      top: -13px;
       left: 50%;
       width: 34px;
       height: 15px;
@@ -911,7 +980,7 @@
       50% { transform: rotate(8deg) translateY(-5px); }
     }
 
-    .is-waving {
+    #adventure-stage .adv-char-bob.is-waving {
       animation: waveArmCheer 0.42s ease-in-out infinite;
     }
 
@@ -920,7 +989,7 @@
       45% { transform: scale(1.12) translateY(-9px) rotate(4deg); }
     }
 
-    .is-punching {
+    #adventure-stage .adv-char-bob.is-punching {
       animation: punchFlex 0.38s ease-in-out 2;
     }
 
@@ -968,7 +1037,7 @@
     #adventure-monster {
       position: absolute;
       right: 14px;
-      bottom: 18px;
+      bottom: 32px;
       width: 60px;
       height: 66px;
       opacity: 0;
@@ -981,7 +1050,7 @@
     @media (min-width: 640px) {
       #adventure-monster {
         right: 26px;
-        bottom: 22px;
+        bottom: 38px;
         width: 72px;
         height: 76px;
       }
@@ -2591,8 +2660,8 @@
             aria-label="Mini-game phiêu lưu 2.5D cùng nhóm bạn Doraemon và Nobita"
             class="adventure-card-shell glass-bento glare-sweep neon-rim rounded-2xl p-3 sm:p-4 relative cursor-pointer select-none overflow-hidden border-sky-400/50 group shadow-[0_20px_50px_-14px_rgba(56,189,248,0.40)]"
           >
-            <!-- 2.5D Adventure Mini-Game Stage (3-Layer Parallax + 4 Biomes + 5 Real PNGs) -->
-            <div id="adventure-stage" data-biome="town">
+            <!-- 2.5D Adventure Mini-Game Stage (3-Layer Parallax + 4 Biomes + 5 Real Transparent PNGs) -->
+            <div id="adventure-stage" data-biome="town" data-action="0">
               <!-- Fixed Sky Backdrop Accents per Biome -->
               <div class="adv-parallax-layer" aria-hidden="true">
                 <!-- Town Moon & Twinkling Stars -->
@@ -2847,44 +2916,44 @@
                 🚶 Đi bộ
               </span>
 
-              <!-- 5 Real PNG Squad Actors -->
+              <!-- 5 Real Transparent PNG Squad Actors -->
               <div id="adventure-actors-layer" class="absolute inset-0 pointer-events-none z-20" aria-hidden="true">
-                <!-- Xeko (~66px desktop) -->
+                <!-- Xeko (~72px desktop, leaning -3deg back confidently, 0.52s delay 0.25s) -->
                 <div id="actor-xeko" class="adv-char-actor" style="z-index: 19;">
-                  <div class="adv-char-bob">
+                  <div class="adv-char-bob walk-xeko" style="--fly-delay: 0.28s;">
                     <span class="char-speech-mini">✨</span>
-                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
-                    <img id="char-img-xeko" src="xeko.png" alt="Xeko" class="adv-sprite-img adv-sprite-md sprite-card-vignette" draggable="false" />
+                    <div class="head-takecopter" style="left: 46%; top: -10px;"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-xeko" src="xeko_walk.png" alt="Xeko" class="adv-sprite-img adv-sprite-trio" draggable="false" />
                     <div class="sprite-fallback-badge hidden bg-gradient-to-br from-emerald-400 to-teal-600">💚<span class="text-[9px]">Xeko</span></div>
                   </div>
                 </div>
 
-                <!-- Chaien (~76px desktop) -->
+                <!-- Chaien (~78px desktop, sturdy heavy march scaleY(0.95), 0.65s delay 0.05s) -->
                 <div id="actor-chaien" class="adv-char-actor" style="z-index: 21;">
-                  <div class="adv-char-bob">
+                  <div class="adv-char-bob walk-chaien" style="--fly-delay: 0.08s;">
                     <span class="char-speech-mini">👊</span>
-                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
-                    <img id="char-img-chaien" src="chaien.png" alt="Chaien" class="adv-sprite-img adv-sprite-lg" draggable="false" />
+                    <div class="head-takecopter" style="left: 55%; top: -13px;"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-chaien" src="chaien_walk.png" alt="Chaien" class="adv-sprite-img adv-sprite-chaien flip-x-right" draggable="false" />
                     <div class="sprite-fallback-badge hidden bg-gradient-to-br from-orange-500 to-amber-600">🧡<span class="text-[9px]">Chaien</span></div>
                   </div>
                 </div>
 
-                <!-- Shizuka (~66px desktop) -->
+                <!-- Shizuka (~72px desktop, lively skip 8px -4deg..4deg, 0.55s delay 0.2s) -->
                 <div id="actor-shizuka" class="adv-char-actor" style="z-index: 20;">
-                  <div class="adv-char-bob">
+                  <div class="adv-char-bob walk-shizuka" style="--fly-delay: 0.22s;">
                     <span class="char-speech-mini">💖</span>
-                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
-                    <img id="char-img-shizuka" src="shizuka.png" alt="Shizuka" class="adv-sprite-img adv-sprite-md sprite-card-vignette" draggable="false" />
+                    <div class="head-takecopter" style="left: 54%; top: -13px;"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-shizuka" src="shizuka_walk.png" alt="Shizuka" class="adv-sprite-img adv-sprite-trio" draggable="false" />
                     <div class="sprite-fallback-badge hidden bg-gradient-to-br from-pink-400 to-rose-500">🎀<span class="text-[9px]">Shizuka</span></div>
                   </div>
                 </div>
 
-                <!-- Nobita (~66px desktop) -->
+                <!-- Nobita (~72px desktop behind Doraemon, forward 4deg 5px bob, 0.5s delay 0.1s) -->
                 <div id="actor-nobita" class="adv-char-actor" style="z-index: 22;">
-                  <div class="adv-char-bob">
+                  <div class="adv-char-bob walk-nobita" style="--fly-delay: 0.14s;">
                     <span class="char-speech-mini">❗</span>
-                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
-                    <img id="char-img-nobita" src="nobita.png" alt="Nobita" class="adv-sprite-img adv-sprite-md" draggable="false" />
+                    <div class="head-takecopter" style="left: 51%; top: -13px;"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-nobita" src="nobita_walk.png" alt="Nobita" class="adv-sprite-img adv-sprite-trio" draggable="false" />
                     <div class="sprite-fallback-badge hidden bg-gradient-to-br from-amber-400 to-yellow-600">💛<span class="text-[9px]">Nobita</span></div>
                   </div>
                   <!-- Keep hidden static/gif elements for Modal Zoom Viewer compatibility -->
@@ -2892,12 +2961,12 @@
                   <img id="nobita-gif-img" src="nobita-animated.gif" alt="Nobita ảnh động" class="hidden" />
                 </div>
 
-                <!-- Doraemon (~76px desktop, leading front right!) -->
+                <!-- Doraemon (~68px desktop leading in front, cheerful waddle 4px -3..3deg, 0.45s) -->
                 <div id="actor-doraemon" class="adv-char-actor" style="z-index: 23;">
-                  <div class="adv-char-bob">
+                  <div class="adv-char-bob walk-doraemon" style="--fly-delay: 0s;">
                     <span class="char-speech-mini">🎒</span>
-                    <div class="head-takecopter"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
-                    <img id="char-img-doraemon" src="doraemon.png" alt="Doraemon" class="adv-sprite-img adv-sprite-lg" draggable="false" />
+                    <div class="head-takecopter" style="left: 50%; top: -13px;"><span class="head-takecopter-shaft"></span><span class="head-takecopter-blade"></span><span class="head-takecopter-cap"></span></div>
+                    <img id="char-img-doraemon" src="doraemon_walk.png" alt="Doraemon" class="adv-sprite-img adv-sprite-doraemon" draggable="false" />
                     <div class="sprite-fallback-badge hidden bg-gradient-to-br from-sky-400 to-blue-600">🔔<span class="text-[9px]">Dora</span></div>
                   </div>
                 </div>
@@ -3374,13 +3443,13 @@
         qrUrl: 'qr.jpg',
         nobitaQrUrl: 'qr.jpg',
 
-        // 3. Đường dẫn 6 ảnh PNG nhóm bạn Doraemon cho mini-game 2.5D + ảnh tĩnh/động (.gif) cho Modal
-        nobitaBannerPngUrl: 'nobita.png',
-        doraemonPngUrl: 'doraemon.png',
+        // 3. Đường dẫn 5 ảnh PNG bước đi nền trong suốt + broom.png cho mini-game 2.5D & Modal
+        nobitaBannerPngUrl: 'nobita_walk.png',
+        doraemonPngUrl: 'doraemon_walk.png',
         broomPngUrl: 'broom.png',
-        shizukaPngUrl: 'shizuka.png',
-        chaienPngUrl: 'chaien.png',
-        xekoPngUrl: 'xeko.png',
+        shizukaPngUrl: 'shizuka_walk.png',
+        chaienPngUrl: 'chaien_walk.png',
+        xekoPngUrl: 'xeko_walk.png',
         nobitaStaticUrl: 'nobita-static.png',
         nobitaAnimatedUrl: 'nobita-animated.gif',
 
@@ -5396,11 +5465,11 @@
       let activeTimers = [];
 
       const squadActors = [
-        { key: 'xeko', el: actorXeko, bobEl: actorXeko ? actorXeko.querySelector('.adv-char-bob') : null, desktopX: 16, depthY: 0, phase: 0.2, liftY: 0 },
-        { key: 'chaien', el: actorChaien, bobEl: actorChaien ? actorChaien.querySelector('.adv-char-bob') : null, desktopX: 70, depthY: -2, phase: 1.4, liftY: 0 },
-        { key: 'shizuka', el: actorShizuka, bobEl: actorShizuka ? actorShizuka.querySelector('.adv-char-bob') : null, desktopX: 126, depthY: 2, phase: 2.3, liftY: 0 },
-        { key: 'nobita', el: actorNobita, bobEl: actorNobita ? actorNobita.querySelector('.adv-char-bob') : null, desktopX: 178, depthY: 0, phase: 3.1, liftY: 0 },
-        { key: 'doraemon', el: actorDoraemon, bobEl: actorDoraemon ? actorDoraemon.querySelector('.adv-char-bob') : null, desktopX: 234, depthY: -1, phase: 4.0, liftY: 0 }
+        { key: 'xeko', el: actorXeko, bobEl: actorXeko ? actorXeko.querySelector('.adv-char-bob') : null, desktopX: 12, depthY: 0, phase: 0.2, liftY: 0 },
+        { key: 'chaien', el: actorChaien, bobEl: actorChaien ? actorChaien.querySelector('.adv-char-bob') : null, desktopX: 48, depthY: -2, phase: 1.4, liftY: 0 },
+        { key: 'shizuka', el: actorShizuka, bobEl: actorShizuka ? actorShizuka.querySelector('.adv-char-bob') : null, desktopX: 112, depthY: 2, phase: 2.3, liftY: 0 },
+        { key: 'nobita', el: actorNobita, bobEl: actorNobita ? actorNobita.querySelector('.adv-char-bob') : null, desktopX: 164, depthY: 0, phase: 3.1, liftY: 0 },
+        { key: 'doraemon', el: actorDoraemon, bobEl: actorDoraemon ? actorDoraemon.querySelector('.adv-char-bob') : null, desktopX: 214, depthY: 0, phase: 4.0, liftY: 0 }
       ];
 
       const parallaxState = {
@@ -5467,8 +5536,8 @@
       }
 
       function getActorXs(stageW) {
-        const scale = Math.min(1, Math.max(0.56, stageW / 460));
-        return squadActors.map((a) => Math.round(10 + (a.desktopX - 10) * scale));
+        const scale = Math.min(1, Math.max(0.55, stageW / 440));
+        return squadActors.map((a) => Math.round(8 + (a.desktopX - 8) * scale));
       }
 
       function incrementStarCounter(amount = 1) {
@@ -5521,7 +5590,7 @@
         const xs = getActorXs(stageW);
         const originX = xs[4] + 28;
         const stageH = (adventureStage && adventureStage.clientHeight) || 210;
-        const originY = stageH - 52;
+        const originY = stageH - 72;
 
         xs.forEach((tx, idx) => {
           const orb = document.createElement('span');
@@ -5532,7 +5601,7 @@
           nobitaFxLayer.appendChild(orb);
 
           const targetX = tx + 24;
-          const targetY = stageH - 118;
+          const targetY = Math.max(22, stageH - 156);
           const startT = performance.now();
           const dur = 360 + idx * 45;
 
@@ -5635,6 +5704,7 @@
 
         currentAction = 0;
         isActionLocked = false;
+        if (adventureStage) adventureStage.dataset.action = '0';
         if (advanceBiome) {
           applyBiome(currentBiomeIdx + 1, false);
         } else {
@@ -5652,10 +5722,11 @@
         }
         if (actorDoraemon) actorDoraemon.style.opacity = '1';
         if (actorNobita) actorNobita.style.opacity = '1';
-        setWaveMode(false);
+        clearSquadActionClasses();
 
         currentAction = 1;
         isActionLocked = true;
+        if (adventureStage) adventureStage.dataset.action = '1';
         refreshAdventureUI();
 
         const stageW = (adventureStage && adventureStage.clientWidth) || 340;
@@ -5663,7 +5734,7 @@
         const stageH = (adventureStage && adventureStage.clientHeight) || 210;
 
         // Doraemon pocket burst -> toss 5 Take-copters
-        spawnSparkBurst(doraX, stageH - 54, ['✨', '💛', '🚁', '⭐'], 10);
+        spawnSparkBurst(doraX, stageH - 74, ['✨', '💛', '🚁', '⭐'], 10);
         setSpeechMini(squadActors[4], '🚁 Cho hết nè!', 1100);
         tossTakeCoptersFromDoraemon(stageW);
         playNobitaChime();
@@ -5686,15 +5757,16 @@
 
         currentAction = 2;
         isActionLocked = true;
+        if (adventureStage) adventureStage.dataset.action = '2';
         refreshAdventureUI();
 
         const stageW = (adventureStage && adventureStage.clientWidth) || 340;
         const stageH = (adventureStage && adventureStage.clientHeight) || 210;
         const xs = getActorXs(stageW);
         const doraOriginX = xs[4] + 46;
-        const doraOriginY = stageH - 54;
+        const doraOriginY = stageH - (stageW >= 640 ? 74 : 62);
         const monsterX = stageW - (stageW >= 640 ? 62 : 44);
-        const monsterY = stageH - 56;
+        const monsterY = stageH - (stageW >= 640 ? 74 : 62);
         const blastReach = Math.max(95, monsterX - doraOriginX);
 
         // Monster pops in + Chaien/Nobita guard reactions
@@ -5783,6 +5855,7 @@
 
         currentAction = 3;
         isActionLocked = true;
+        if (adventureStage) adventureStage.dataset.action = '3';
         refreshAdventureUI();
 
         // Hide solo Nobita & Doraemon while riding broom.png together; remaining friends cheer & wave below!
@@ -5845,39 +5918,24 @@
           if (parallaxGroundTrack) parallaxGroundTrack.style.transform = `translate3d(-${parallaxState.groundX.toFixed(2)}px, 0, 0)`;
         }
 
-        // Update 5 Squad Actors
+        // Update 5 Squad Actors: CSS handles unique per-character walk/flight cycles; JS drives X, altitude & lunge
         const xs = getActorXs(stageW);
-        const flyAltitude = stageW >= 640 ? -52 : -42;
+        const flyAltitude = stageW >= 640 ? -56 : -44;
 
         squadActors.forEach((actor, idx) => {
           if (!actor.el) return;
           const targetLift = currentAction === 1 ? flyAltitude : 0;
           actor.liftY += (targetLift - actor.liftY) * 0.12;
 
-          let bobY = 0;
-          let tiltDeg = 0;
-          if (!prefersReducedMotion.matches) {
-            if (currentAction === 1) {
-              bobY = Math.sin(elapsed * 2.9 + actor.phase) * 9;
-              tiltDeg = 6;
-            } else if (currentAction === 0) {
-              bobY = -Math.abs(Math.sin(elapsed * 7.2 + actor.phase)) * 5.5;
-              tiltDeg = Math.sin(elapsed * 7.2 + actor.phase) * 3.2;
-            }
-          }
-
           const extraX = actor.key === 'doraemon' ? parallaxState.doraLungeX : 0;
-          actor.el.style.transform = `translate3d(${(xs[idx] + extraX).toFixed(1)}px, ${(actor.liftY + actor.depthY + bobY).toFixed(1)}px, 0)`;
-          if (actor.bobEl && !actor.bobEl.classList.contains('is-waving') && !actor.bobEl.classList.contains('is-punching')) {
-            actor.bobEl.style.transform = `rotate(${tiltDeg.toFixed(1)}deg)`;
-          }
+          actor.el.style.transform = `translate3d(${(xs[idx] + extraX).toFixed(1)}px, ${(actor.liftY + actor.depthY).toFixed(1)}px, 0)`;
         });
 
         // State 1 FX: Flying wind sparks + Collectible Stars along sky flight!
         if (currentAction === 1 && !prefersReducedMotion.matches) {
           if (now - parallaxState.lastTrailAt > 95) {
             parallaxState.lastTrailAt = now;
-            const doraY = stageH - (stageW >= 640 ? 96 : 80);
+            const doraY = stageH - (stageW >= 640 ? 114 : 92);
             spawnWindTrailSpark(xs[0] + 4, doraY + (Math.random() - 0.5) * 26, -28);
             spawnWindTrailSpark(xs[4] + 10, doraY + (Math.random() - 0.5) * 22, -28);
           }
