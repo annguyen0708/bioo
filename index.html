@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn An (@nobito_an) • Spatial 3D Bio</title>
-  <meta name="description" content="Trang Bio cá nhân của Nguyễn An (@nobito_an) — Giao diện Spatial Aurora tương tác toàn màn hình cùng Nobita, trình phát nhạc và VietQR." />
+  <title>Nguyễn An (@nobito_an) • Cyberpunk Spatial Bio</title>
+  <meta name="description" content="Trang Bio cá nhân chính thức của Nguyễn An (@nobito_an) — Giao diện Cyberpunk Neon Glassmorphism 60fps, trình phát nhạc nền, ảnh động Nobita và VietQR." />
   <meta name="theme-color" content="#050816" />
 
   <!-- Inline SVG Favicon -->
@@ -41,10 +41,10 @@
       --accent-1: #6366f1;
       --accent-2: #ec4899;
       --accent-3: #38bdf8;
-      --glow-1: rgba(99, 102, 241, 0.36);
-      --glow-2: rgba(236, 72, 153, 0.30);
-      --glow-3: rgba(56, 189, 248, 0.24);
-      --border-accent: rgba(129, 140, 248, 0.45);
+      --glow-1: rgba(99, 102, 241, 0.30);
+      --glow-2: rgba(236, 72, 153, 0.25);
+      --glow-3: rgba(56, 189, 248, 0.22);
+      --border-accent: rgba(56, 189, 248, 0.55);
       --btn-grad: linear-gradient(95deg, #38bdf8 0%, #6366f1 46%, #ec4899 100%);
       --name-grad: linear-gradient(95deg, #fef08a 0%, #93c5fd 48%, #f472b6 100%);
       --ring-grad: conic-gradient(from 0deg, #38bdf8, #818cf8, #ec4899, #fde047, #38bdf8);
@@ -55,10 +55,10 @@
       --accent-1: #f59e0b;
       --accent-2: #f97316;
       --accent-3: #fde047;
-      --glow-1: rgba(245, 158, 11, 0.36);
-      --glow-2: rgba(249, 115, 22, 0.30);
-      --glow-3: rgba(253, 224, 71, 0.22);
-      --border-accent: rgba(251, 191, 36, 0.48);
+      --glow-1: rgba(245, 158, 11, 0.30);
+      --glow-2: rgba(249, 115, 22, 0.25);
+      --glow-3: rgba(253, 224, 71, 0.20);
+      --border-accent: rgba(251, 191, 36, 0.58);
       --btn-grad: linear-gradient(95deg, #fde047 0%, #f59e0b 48%, #ef4444 100%);
       --name-grad: linear-gradient(95deg, #fef9c3 0%, #fbbf24 50%, #fb923c 100%);
       --ring-grad: conic-gradient(from 0deg, #fef08a, #f59e0b, #f97316, #fb7185, #fef08a);
@@ -69,10 +69,10 @@
       --accent-1: #06b6d4;
       --accent-2: #10b981;
       --accent-3: #67e8f9;
-      --glow-1: rgba(6, 182, 212, 0.36);
-      --glow-2: rgba(16, 185, 129, 0.30);
-      --glow-3: rgba(103, 232, 249, 0.22);
-      --border-accent: rgba(34, 211, 238, 0.45);
+      --glow-1: rgba(6, 182, 212, 0.30);
+      --glow-2: rgba(16, 185, 129, 0.25);
+      --glow-3: rgba(103, 232, 249, 0.20);
+      --border-accent: rgba(34, 211, 238, 0.55);
       --btn-grad: linear-gradient(95deg, #38bdf8 0%, #06b6d4 48%, #10b981 100%);
       --name-grad: linear-gradient(95deg, #cffafe 0%, #34d399 50%, #38bdf8 100%);
       --ring-grad: conic-gradient(from 0deg, #67e8f9, #06b6d4, #10b981, #fde047, #67e8f9);
@@ -95,71 +95,57 @@
       color: #f8fafc;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.55s ease;
+      transition: background-color 0.45s ease;
     }
 
-    /* Animated Aurora Mesh Background */
+    /* GPU-Composited Cosmic Nebula Background (60fps) */
     .aurora-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: var(--bg-base);
+      background:
+        radial-gradient(ellipse 68% 50% at 15% 15%, var(--glow-1), transparent 68%),
+        radial-gradient(ellipse 62% 48% at 85% 22%, var(--glow-2), transparent 68%),
+        radial-gradient(ellipse 60% 48% at 50% 92%, var(--glow-3), transparent 70%),
+        var(--bg-base);
     }
 
     .aurora-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(85px);
-      opacity: 0.65;
+      pointer-events: none;
       will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .aurora-orb-1 {
-      width: 52vw;
-      height: 52vw;
-      max-width: 680px;
-      max-height: 680px;
-      top: -14%;
-      left: -8%;
-      background: radial-gradient(circle, var(--glow-1), transparent 70%);
-      animation: orbDrift1 16s ease-in-out infinite alternate;
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, var(--glow-1) 0%, transparent 68%);
+      animation: orbFloat1 18s ease-in-out infinite alternate;
     }
 
     .aurora-orb-2 {
-      width: 48vw;
-      height: 48vw;
-      max-width: 640px;
-      max-height: 640px;
-      top: 12%;
-      right: -10%;
-      background: radial-gradient(circle, var(--glow-2), transparent 70%);
-      animation: orbDrift2 19s ease-in-out infinite alternate;
+      width: 500px;
+      height: 500px;
+      bottom: -140px;
+      right: -80px;
+      background: radial-gradient(circle, var(--glow-2) 0%, transparent 68%);
+      animation: orbFloat2 22s ease-in-out infinite alternate;
     }
 
-    .aurora-orb-3 {
-      width: 55vw;
-      height: 42vw;
-      max-width: 720px;
-      max-height: 540px;
-      bottom: -16%;
-      left: 22%;
-      background: radial-gradient(circle, var(--glow-3), transparent 72%);
-      animation: orbDrift3 22s ease-in-out infinite alternate;
+    @keyframes orbFloat1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(60px, 45px, 0) scale(1.1); }
     }
 
-    @keyframes orbDrift1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(7vw, 6vh) scale(1.14); }
-    }
-    @keyframes orbDrift2 {
-      0% { transform: translate(0, 0) scale(1.06); }
-      100% { transform: translate(-8vw, 9vh) scale(0.94); }
-    }
-    @keyframes orbDrift3 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(5vw, -7vh) scale(1.1); }
+    @keyframes orbFloat2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-65px, -50px, 0) scale(0.95); }
     }
 
     .spatial-grid {
@@ -167,14 +153,32 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image:
-        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.065) 1px, transparent 0);
-      background-size: 30px 30px;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.055) 1px, transparent 0);
+      background-size: 32px 32px;
       mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
     }
 
-    /* Full Interactive Touch & Stardust Canvas */
+    /* GPU-Accelerated Cursor Glow Follower */
+    #cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      margin-left: -170px;
+      margin-top: -170px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      background: radial-gradient(circle, var(--glow-3) 0%, var(--glow-2) 34%, transparent 70%);
+      will-change: transform, opacity;
+      transform: translate3d(-500px, -500px, 0);
+      transition: opacity 0.35s ease;
+    }
+
+    /* Interactive Stars, Glowing Butterflies & Touch Shockwave Canvas */
     #cosmic-canvas {
       position: fixed;
       inset: 0;
@@ -184,77 +188,95 @@
       pointer-events: none;
     }
 
-    /* Spatial Glassmorphism & Holographic Rim */
+    /* VIP 3D Portal Overlay (Smooth Fade-Out Reveal) */
+    #portal-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+      background: radial-gradient(circle at 50% 45%, rgba(12, 18, 38, 0.55), rgba(4, 7, 18, 0.88));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.52s linear;
+    }
+
+    #portal-screen.portal-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    /* Main Bio Screen Smooth Reveal */
+    #main-bio-screen {
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #main-bio-screen.main-obscured {
+      opacity: 0.12;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    /* Cyberpunk Neon Glassmorphism Cards (Optimized for 60fps) */
     .glass-bento {
-      background: linear-gradient(155deg, rgba(16, 23, 42, 0.78) 0%, rgba(10, 15, 30, 0.86) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(155deg, rgba(16, 23, 44, 0.78) 0%, rgba(10, 15, 30, 0.86) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow:
-        0 20px 50px -18px rgba(0, 0, 0, 0.78),
-        0 0 36px -18px var(--glow-1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        0 16px 40px -16px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .glass-bento:hover {
       border-color: var(--border-accent);
       box-shadow:
-        0 24px 55px -16px rgba(0, 0, 0, 0.82),
-        0 0 34px -10px var(--glow-1),
+        0 20px 44px -14px rgba(0, 0, 0, 0.82),
+        0 0 26px -6px var(--glow-1),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
+    .card-lift:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+
     .glass-pill {
-      background: rgba(15, 23, 42, 0.76);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Holographic Animated Border Wrapper */
-    .holo-frame {
+    /* Neon Static Border Frame (Ultra-lightweight GPU rim) */
+    .neon-rim {
       position: relative;
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.25),
+        0 20px 55px -15px rgba(0, 0, 0, 0.85),
+        0 0 42px -12px var(--glow-1),
+        0 0 28px -12px var(--glow-2);
     }
 
-    .holo-frame::after {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: conic-gradient(from var(--holo-angle, 0deg), rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.55), rgba(236, 72, 153, 0.7), rgba(250, 204, 21, 0.55), rgba(56, 189, 248, 0.7));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.45;
-      pointer-events: none;
-      animation: holoRotate 8s linear infinite;
-      transition: opacity 0.3s ease;
-    }
-
-    .holo-frame:hover::after {
-      opacity: 0.9;
-    }
-
-    @property --holo-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @keyframes holoRotate {
-      to { --holo-angle: 360deg; }
-    }
-
-    /* Interactive 3D Tilt & Touch Spring */
+    /* 3D Tilt Specular Glare */
     [data-tilt] {
       position: relative;
       transform-style: preserve-3d;
       will-change: transform;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     [data-tilt]::before {
@@ -264,7 +286,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 62%);
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.15), transparent 62%);
       transition: opacity 0.25s ease;
       z-index: 2;
     }
@@ -274,19 +296,7 @@
       opacity: 1;
     }
 
-    /* Touch Pulse Animation for any card clicked/tapped */
-    @keyframes tapSpring {
-      0% { transform: scale(1); }
-      35% { transform: scale(0.965); }
-      70% { transform: scale(1.02); }
-      100% { transform: scale(1); }
-    }
-
-    .tap-spring {
-      animation: tapSpring 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Gradient Name & Liquid Shimmer CTA */
+    /* Gradient Text & Liquid Shimmer CTA */
     .gradient-name {
       background: var(--name-grad);
       -webkit-background-clip: text;
@@ -298,20 +308,20 @@
       background: var(--btn-grad);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 12px 30px -6px var(--glow-1), 0 6px 20px -6px var(--glow-2);
+      box-shadow: 0 10px 26px -6px var(--glow-1), 0 6px 18px -6px var(--glow-2);
     }
 
     .theme-btn-grad::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.35) 50%, transparent 78%);
-      transform: translateX(-125%);
-      transition: transform 0.65s ease;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+      transform: translate3d(-125%, 0, 0);
+      transition: transform 0.6s ease;
     }
 
     .theme-btn-grad:hover::after {
-      transform: translateX(125%);
+      transform: translate3d(125%, 0, 0);
     }
 
     /* Avatar Glowing Ring */
@@ -320,28 +330,18 @@
       padding: 3.5px;
       border-radius: 9999px;
       background: var(--ring-grad);
-      box-shadow: 0 0 30px -3px var(--glow-1), 0 0 22px -4px var(--glow-2);
-    }
-
-    .avatar-ring-glow {
-      position: absolute;
-      inset: -7px;
-      border-radius: 9999px;
-      background: var(--ring-grad);
-      filter: blur(14px);
-      opacity: 0.5;
-      z-index: -1;
-      animation: spinSlow 9s linear infinite;
+      box-shadow: 0 0 26px -3px var(--glow-1), 0 0 20px -4px var(--glow-2);
     }
 
     /* QR Live Scan Laser */
     @keyframes qrScanLine {
-      0%, 100% { top: 8%; opacity: 0.75; }
-      50% { top: 88%; opacity: 1; }
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.75; }
+      50% { transform: translate3d(0, 82px, 0); opacity: 1; }
     }
 
     .qr-laser {
       position: absolute;
+      top: 8px;
       left: 6%;
       right: 6%;
       height: 2px;
@@ -349,9 +349,10 @@
       box-shadow: 0 0 8px #fbbf24;
       animation: qrScanLine 2.4s ease-in-out infinite;
       pointer-events: none;
+      will-change: transform;
     }
 
-    /* Core Animations */
+    /* Vinyl Spin (GPU transform) */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -360,6 +361,7 @@
     .animate-vinyl {
       animation: spinSlow 6s linear infinite;
       animation-play-state: paused;
+      will-change: transform;
     }
 
     .animate-vinyl.playing {
@@ -382,32 +384,34 @@
     }
 
     @keyframes marqueeSlide {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     .marquee-track {
       display: inline-flex;
       white-space: nowrap;
       will-change: transform;
-      animation: marqueeSlide 13s linear infinite;
+      animation: marqueeSlide 14s linear infinite;
     }
 
     .marquee-track.paused {
       animation-play-state: paused;
     }
 
-    /* =======================================================
-       NOBITA FULL-ANIMATED CHARACTER ANIMATIONS
-    ======================================================== */
+    /* Nobita Animations (60fps GPU-friendly) */
     @keyframes nobitaHover {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-7px) rotate(1.5deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+      50% { transform: translate3d(0, -6px, 0) rotate(1.5deg); }
     }
 
     .nobita-idle-float {
       animation: nobitaHover 2.8s ease-in-out infinite;
-      transform-origin: center center;
+      will-change: transform;
+    }
+
+    #nobita-card:hover .nobita-hover-shake {
+      animation: nobitaHover 0.65s ease-in-out infinite;
     }
 
     @keyframes copterSpin {
@@ -444,47 +448,39 @@
     }
 
     @keyframes nobitaCheerJump {
-      0% { transform: translateY(0) rotate(0deg) scale(1); }
-      20% { transform: translateY(-20px) rotate(-12deg) scale(1.1); }
-      50% { transform: translateY(-28px) rotate(360deg) scale(1.16); }
-      80% { transform: translateY(4px) rotate(360deg) scale(0.95); }
-      100% { transform: translateY(0) rotate(360deg) scale(1); }
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      20% { transform: translate3d(0, -18px, 0) rotate(-12deg) scale(1.1); }
+      50% { transform: translate3d(0, -26px, 0) rotate(360deg) scale(1.15); }
+      80% { transform: translate3d(0, 4px, 0) rotate(360deg) scale(0.95); }
+      100% { transform: translate3d(0, 0, 0) rotate(360deg) scale(1); }
     }
 
     .nobita-cheering {
-      animation: nobitaCheerJump 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: nobitaCheerJump 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes doorPulse {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.95; transform: scale(1.06); }
-    }
-
-    .anywhere-door-aura {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: doorPulse 3s ease-in-out infinite;
-    }
-
-    /* Floating Pop Particles */
     @keyframes popFloat {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -65px))) scale(1.4) rotate(var(--rot, 25deg)); }
+      0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(0.65) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -65px)), 0) scale(1.35) rotate(var(--rot, 25deg)); }
     }
 
     .pop-particle {
       position: fixed;
       pointer-events: none;
       z-index: 95;
-      animation: popFloat 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      animation: popFloat 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Audio Spectrum Bars */
+    /* Audio Spectrum Bars (GPU scaleY for silky 60fps without layout reflow!) */
     .eq-bar {
       width: 3.5px;
+      height: 22px;
       border-radius: 9999px;
+      transform-origin: bottom;
       background: linear-gradient(to top, var(--accent-1), var(--accent-3), var(--accent-2));
-      transition: height 0.1s ease;
+      will-change: transform;
+      transform: scaleY(0.2);
     }
 
     /* Custom Range Slider */
@@ -494,7 +490,7 @@
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       outline: none;
       cursor: pointer;
     }
@@ -525,6 +521,17 @@
       cursor: pointer;
     }
 
+    /* Floating Mini Player (Bottom-Right) */
+    #mini-player {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+
+    #mini-player.mini-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 24px, 0) scale(0.92);
+    }
+
     /* Native Dialog Transitions */
     dialog.bio-dialog {
       border: none;
@@ -536,7 +543,7 @@
       margin: auto;
       overflow: visible;
       opacity: 0;
-      transform: translateY(16px) scale(0.95);
+      transform: translate3d(0, 16px, 0) scale(0.95);
       transition:
         opacity 0.25s ease,
         transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -550,20 +557,20 @@
 
     dialog.bio-dialog[open] {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     @starting-style {
       dialog.bio-dialog[open] {
         opacity: 0;
-        transform: translateY(16px) scale(0.95);
+        transform: translate3d(0, 16px, 0) scale(0.95);
       }
     }
 
     dialog.bio-dialog::backdrop {
       background: rgba(3, 6, 16, 0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
     }
@@ -578,27 +585,6 @@
       }
     }
 
-    /* Portal <-> Main Transition */
-    .screen-hidden {
-      display: none !important;
-    }
-
-    .screen-fade-in {
-      animation: screenReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes screenReveal {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.975);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* Focus Visible Accessibility */
     :focus-visible {
       outline: 2px solid var(--accent-3);
       outline-offset: 2px;
@@ -611,7 +597,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      [data-tilt] {
+      [data-tilt], #cursor-glow {
         transform: none !important;
       }
     }
@@ -633,38 +619,37 @@
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/35 selection:text-white">
-  <!-- Aurora Mesh & Interactive Touch Canvas -->
+  <!-- Background Visual Layers + Cursor Glow + Interactive Canvas -->
   <div class="aurora-layer" aria-hidden="true">
     <div class="aurora-orb aurora-orb-1"></div>
     <div class="aurora-orb aurora-orb-2"></div>
-    <div class="aurora-orb aurora-orb-3"></div>
   </div>
   <div class="spatial-grid" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
   <canvas id="cosmic-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
-       SCREEN 1: SPATIAL HOLOGRAPHIC PORTAL CARD
+       1. VIP 3D PORTAL INTRO (FULL-SCREEN OVERLAY)
   ========================================================== -->
-  <div id="portal-screen" class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <div id="portal-screen" role="dialog" aria-modal="true" aria-label="Cổng thông tin 3D của Nguyễn An">
     <section
       id="portal-card"
       data-tilt
-      data-tilt-max="11"
-      aria-label="Cổng thông tin 3D của Nguyễn An"
-      class="glass-bento holo-frame w-full max-w-[440px] rounded-[32px] overflow-hidden relative"
+      data-tilt-max="10"
+      class="glass-bento neon-rim w-full max-w-[430px] rounded-[30px] overflow-hidden relative"
     >
-      <!-- Dynamic Cover with Light Beam -->
-      <div class="relative h-40 overflow-hidden">
+      <!-- Cover Header -->
+      <div class="relative h-36 sm:h-40 overflow-hidden">
         <img
+          id="portal-cover-img"
           src="cover.jpg"
           alt="Ảnh bìa Nguyễn An"
           data-fallback="cover"
-          class="w-full h-full object-cover object-center opacity-85 scale-105 transition-transform duration-700 hover:scale-110"
+          class="w-full h-full object-cover object-center opacity-85 scale-105"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/25 to-[#0c1122]"></div>
         <div class="absolute inset-0 bg-gradient-to-tr from-sky-500/15 via-transparent to-pink-500/20 pointer-events-none"></div>
 
-        <!-- Portal Top Pills -->
         <div class="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2 z-10">
           <span class="glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold text-emerald-300">
             <span class="relative flex h-2 w-2">
@@ -680,7 +665,6 @@
           </span>
         </div>
 
-        <!-- Mini Animated Take-copter Nobita Badge peeking on Cover -->
         <button
           id="portal-nobita-peek"
           type="button"
@@ -692,12 +676,12 @@
         </button>
       </div>
 
-      <!-- Profile Center -->
-      <div class="px-6 pb-6 -mt-14 relative z-10 flex flex-col items-center text-center" style="transform: translateZ(24px);">
+      <!-- Avatar & Identity -->
+      <div class="px-6 pb-6 -mt-14 relative z-10 flex flex-col items-center text-center" style="transform: translateZ(20px);">
         <div class="relative mb-3 cursor-pointer group" id="portal-avatar-tap">
-          <div class="avatar-ring-glow"></div>
-          <div class="avatar-ring-wrap w-24 h-24 sm:w-[106px] sm:h-[106px] group-hover:scale-105 transition-transform">
+          <div class="avatar-ring-wrap w-24 h-24 sm:w-[104px] sm:h-[104px] group-hover:scale-105 transition-transform">
             <img
+              id="portal-avatar-img"
               src="avatar.jpg"
               alt="Ảnh đại diện Nguyễn An"
               data-fallback="avatar"
@@ -715,7 +699,7 @@
           </span>
         </div>
 
-        <h1 class="text-2xl sm:text-[29px] font-extrabold tracking-tight flex items-center justify-center gap-2">
+        <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight flex items-center justify-center gap-2">
           <span class="gradient-name">Nguyễn An</span>
           <i class="fa-solid fa-circle-check text-sky-400 text-lg drop-shadow-[0_0_10px_rgba(56,189,248,0.65)]" title="Đã xác minh"></i>
         </h1>
@@ -729,43 +713,44 @@
           <span class="text-slate-600">•</span>
           <span class="inline-flex items-center gap-1"><i class="fa-solid fa-layer-group text-pink-400"></i> <span data-i18n="portalChannels">6 Channels</span></span>
           <span class="text-slate-600">•</span>
-          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-bolt text-amber-400"></i> 3D Bio</span>
+          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-music text-amber-400"></i> Auto BGM</span>
         </div>
 
         <p class="mt-3.5 text-[13px] italic text-slate-300/95 leading-relaxed max-w-[330px]" data-i18n="portalBio">
           "Kết nối đam mê, chia sẻ năng lượng tích cực ✨🚀"
         </p>
 
-        <!-- VisionOS / Mac Dock Style 6 Social Icons -->
+        <!-- 6 Social Dock -->
         <div class="mt-5 glass-pill px-3 py-2.5 rounded-2xl flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap" aria-label="6 kênh kết nối nhanh">
           <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" title="TikTok • @nobito_an" aria-label="TikTok"
-             class="w-10 h-10 rounded-xl bg-slate-950 border border-white/15 flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:border-cyan-400/70 hover:shadow-[0_8px_20px_rgba(34,211,238,0.45)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-slate-950 border border-white/15 flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:border-cyan-400/70 transition-all duration-200">
             <i class="fa-brands fa-tiktok text-base"></i>
           </a>
           <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Facebook • Nguyễn An" aria-label="Facebook"
-             class="w-10 h-10 rounded-xl bg-[#1877F2] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(24,119,242,0.6)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-[#1877F2] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 transition-all duration-200">
             <i class="fa-brands fa-facebook-f text-base"></i>
           </a>
           <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" title="Zalo • 0777788572" aria-label="Zalo"
-             class="w-10 h-10 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(0,104,255,0.65)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 transition-all duration-200">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.73 1.44 5.17 3.7 6.77-.16 1.38-.73 2.71-1.36 3.63-.21.31.06.72.43.62 1.62-.43 3.24-1.2 4.24-1.78.95.28 1.96.43 2.99.43 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm3.26 11.42H9.07a.55.55 0 0 1-.44-.88l4.08-5.32H9.2a.62.62 0 1 1 0-1.24h5.13a.55.55 0 0 1 .44.88l-4.09 5.32h4.58a.62.62 0 1 1 0 1.24z"/>
             </svg>
           </a>
           <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" title="Instagram • @nobito_an" aria-label="Instagram"
-             class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(220,39,67,0.6)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 transition-all duration-200">
             <i class="fa-brands fa-instagram text-lg"></i>
           </a>
           <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" title="Locket Widget • @anbeocuti" aria-label="Locket Widget"
-             class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(251,191,36,0.65)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 shadow-md hover:-translate-y-1.5 hover:scale-110 transition-all duration-200">
             <i class="fa-solid fa-heart text-base"></i>
           </a>
           <a href="mailto:nguyenvanan070826@gmail.com" title="Gmail • nguyenvanan070826@gmail.com" aria-label="Gmail"
-             class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_20px_rgba(239,68,68,0.6)] transition-all duration-200">
+             class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white shadow-md hover:-translate-y-1.5 hover:scale-110 transition-all duration-200">
             <i class="fa-solid fa-envelope text-base"></i>
           </a>
         </div>
 
+        <!-- CTA Button: Dismiss Portal + Auto-Play Background Music -->
         <button
           id="enter-bio-btn"
           type="button"
@@ -776,22 +761,21 @@
         </button>
 
         <p class="mt-3 text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-hand-pointer text-sky-400"></i>
-          <span data-i18n="portalHint">Chạm bất kỳ đâu để tạo hiệu ứng &amp; mở hồ sơ</span>
+          <i class="fa-solid fa-volume-high text-sky-400"></i>
+          <span data-i18n="portalHint">Bấm để mở Bio &amp; tự động phát nhạc nền 🎵</span>
         </p>
       </div>
     </section>
   </div>
 
   <!-- =========================================================
-       SCREEN 2: SPATIAL AURORA BENTO DASHBOARD
+       2. MAIN CYBERPUNK GLASSMORPHISM BENTO PAGE
   ========================================================== -->
-  <div id="main-bio-screen" class="screen-hidden relative z-10 min-h-screen py-3 sm:py-5 px-2.5 sm:px-5 flex flex-col items-center gap-4">
+  <div id="main-bio-screen" class="main-obscured relative z-10 min-h-screen py-3 sm:py-5 px-2.5 sm:px-5 pb-24 sm:pb-8 flex flex-col items-center gap-4">
 
-    <!-- Floating Top Command Dock -->
+    <!-- Floating Top Command Bar -->
     <header class="sticky top-3 z-30 w-full max-w-[1200px]">
       <div class="glass-bento rounded-2xl sm:rounded-full px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-        <!-- Left Status Cluster -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <div class="glass-pill px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
             <span class="relative flex h-2 w-2">
@@ -818,7 +802,6 @@
           </button>
         </div>
 
-        <!-- Right Tools Cluster -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <div class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold">
             <span class="inline-flex items-center gap-1 text-amber-200">
@@ -868,19 +851,19 @@
       </div>
     </header>
 
-    <!-- Main Spatial Bento Grid -->
+    <!-- Main Bento Container -->
     <div class="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
       <!-- =======================================================
-           LEFT SIDEBAR COLUMN
+           LEFT COLUMN: PROFILE, MUSIC PLAYER, STATS, GÓC NUÔI NGƯỜI
       ======================================================== -->
       <aside class="lg:col-span-4 space-y-4">
 
-        <!-- Bento Card 1: Profile Hero Card -->
-        <section data-tilt data-tilt-max="6" class="glass-bento holo-frame rounded-[26px] overflow-hidden">
-          <!-- Cover Strip -->
+        <!-- Profile Hero Card -->
+        <section data-tilt data-tilt-max="6" class="glass-bento neon-rim rounded-[26px] overflow-hidden">
           <div class="relative h-32 sm:h-36 overflow-hidden">
             <img
+              id="main-cover-img"
               src="cover.jpg"
               alt="Ảnh bìa Nguyễn An"
               data-fallback="cover"
@@ -900,9 +883,9 @@
 
           <div class="px-5 pb-5 -mt-12 relative z-10 flex flex-col items-center text-center">
             <div class="relative mb-2.5 cursor-pointer group" id="sidebar-avatar-tap">
-              <div class="avatar-ring-glow"></div>
               <div class="avatar-ring-wrap w-24 h-24 group-hover:scale-105 transition-transform">
                 <img
+                  id="main-avatar-img"
                   src="avatar.jpg"
                   alt="Nguyễn An"
                   data-fallback="avatar"
@@ -924,7 +907,7 @@
 
             <p class="text-xs font-semibold text-sky-300/90 mt-0.5">@nobito_an</p>
 
-            <!-- Typewriter Bio -->
+            <!-- Typewriter Slogans -->
             <div class="mt-2.5 min-h-[24px] flex items-center justify-center text-[13px] font-medium text-slate-200">
               <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xs mr-1.5"></i>
               <span id="typewriter-text"></span><span class="typewriter-caret" aria-hidden="true"></span>
@@ -946,7 +929,7 @@
               </span>
             </div>
 
-            <!-- Verified ID Strip -->
+            <!-- Verified ID -->
             <div class="mt-4 w-full rounded-2xl bg-slate-950/55 border border-white/10 p-2.5 flex items-center justify-between gap-2 text-left">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
@@ -965,8 +948,8 @@
           </div>
         </section>
 
-        <!-- Bento Card 2: Mini Music Player + Live Spectrum -->
-        <section class="glass-bento rounded-2xl p-4 space-y-3" aria-label="Trình phát nhạc nền">
+        <!-- Music Player + Spinning Disc Cover + Audio Spectrum -->
+        <section class="glass-bento card-lift rounded-2xl p-4 space-y-3" aria-label="Trình phát nhạc nền">
           <div class="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
             <span class="text-sky-400 flex items-center gap-1.5">
               <i class="fa-solid fa-music"></i>
@@ -978,10 +961,16 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <div id="vinyl-disc" class="animate-vinyl w-12 h-12 rounded-full bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-800 border border-white/25 flex items-center justify-center relative shrink-0 shadow-lg">
-              <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-sky-400 to-pink-500 flex items-center justify-center">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>
-              </div>
+            <!-- Spinning Album Disc with Cover Art -->
+            <div id="vinyl-disc" class="animate-vinyl w-12 h-12 rounded-full p-[3px] bg-gradient-to-tr from-sky-400 via-indigo-500 to-pink-500 relative shrink-0 shadow-lg">
+              <img
+                id="vinyl-cover-img"
+                src="avatar.jpg"
+                alt="Bìa đĩa nhạc"
+                data-fallback="avatar"
+                class="w-full h-full rounded-full object-cover border-2 border-slate-950"
+              />
+              <span class="absolute inset-0 m-auto w-2.5 h-2.5 rounded-full bg-slate-950 border border-white/50 pointer-events-none"></span>
             </div>
 
             <div class="min-w-0 flex-1">
@@ -991,8 +980,8 @@
               </div>
               <div class="overflow-hidden w-full mt-0.5">
                 <div id="music-marquee" class="marquee-track paused text-[11px] text-sky-300/90">
-                  <span class="pr-6">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
-                  <span class="pr-6">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
+                  <span class="pr-6" id="music-artist-1">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
+                  <span class="pr-6" id="music-artist-2">🎵 Nhạc nền thư giãn • @nobito_an vibes ✨</span>
                 </div>
               </div>
             </div>
@@ -1038,11 +1027,11 @@
             <div id="audio-spectrum" class="h-6 flex items-end gap-[3px]" aria-hidden="true"></div>
           </div>
 
-          <audio id="bg-audio" src="music.mp3" preload="metadata" loop></audio>
+          <audio id="bg-audio" preload="metadata" loop crossorigin="anonymous"></audio>
         </section>
 
-        <!-- Bento Card 3: 3-Column Stats -->
-        <section class="glass-bento rounded-2xl p-3.5 grid grid-cols-3 divide-x divide-white/10 text-center">
+        <!-- 3-Column Stats -->
+        <section class="glass-bento card-lift rounded-2xl p-3.5 grid grid-cols-3 divide-x divide-white/10 text-center">
           <div class="px-1">
             <div class="text-sm sm:text-base font-extrabold font-mono text-white flex items-center justify-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-sky-400"></span>
@@ -1060,16 +1049,18 @@
           </div>
         </section>
 
-        <!-- Bento Card 4: GÓC NUÔI NGƯỜI (VietQR MBBank with Laser Scan) -->
+        <!-- GÓC NUÔI NGƯỜI (VietQR + Animated GIF Sticker Frame) -->
         <section
           id="donate-card"
           data-tilt
           data-tilt-max="8"
-          class="glass-bento rounded-2xl p-3.5 border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-[#12192d]/85 to-orange-500/10 relative overflow-hidden group cursor-pointer"
+          class="glass-bento card-lift rounded-2xl p-3.5 border-amber-400/40 bg-gradient-to-br from-amber-500/15 via-[#12192d]/85 to-orange-500/10 relative overflow-hidden group cursor-pointer"
         >
           <div class="flex items-stretch gap-3">
-            <div class="relative w-[96px] sm:w-[104px] rounded-xl overflow-hidden border border-amber-300/45 bg-white shrink-0 shadow-lg">
+            <!-- QR Thumbnail -->
+            <div class="relative w-[94px] sm:w-[100px] rounded-xl overflow-hidden border border-amber-300/45 bg-white shrink-0 shadow-lg">
               <img
+                id="donate-qr-thumb"
                 src="qr.jpg"
                 alt="Mã VietQR MBBank NGUYEN VAN AN 0333055067"
                 data-fallback="qr"
@@ -1082,23 +1073,37 @@
             </div>
 
             <div class="flex-1 min-w-0 flex flex-col justify-between">
-              <div>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
-                  <span>🍚</span>
-                  <span data-i18n="donateBadge">GÓC NUÔI NGƯỜI</span>
-                </span>
-                <h3 class="mt-1.5 text-[13px] font-extrabold text-white leading-snug" data-i18n="donateTitle">
-                  Ủng hộ cho Nguyễn An ít lúa 🍚
-                </h3>
-                <p class="mt-1 text-[11px] text-slate-300 leading-snug" data-i18n="donateDesc">
-                  Chạm vào để phóng to mã VietQR / MBBank
-                </p>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
+                    <span>🍚</span>
+                    <span data-i18n="donateBadge">GÓC NUÔI NGƯỜI</span>
+                  </span>
+                  <h3 class="mt-1.5 text-[13px] font-extrabold text-white leading-snug" data-i18n="donateTitle">
+                    Ủng hộ cho Nguyễn An ít lúa 🍚
+                  </h3>
+                </div>
+
+                <!-- Animated GIF / WebP Sticker Slot inside Góc Nuôi Người -->
+                <div class="w-12 h-12 rounded-xl overflow-hidden border border-amber-300/40 bg-slate-950/60 shrink-0 shadow-md flex items-center justify-center group-hover:scale-110 transition-transform" title="Sticker động Góc Nuôi Người">
+                  <img
+                    id="donate-gif-img"
+                    src="donate.gif"
+                    alt="Sticker động ủng hộ Nguyễn An"
+                    data-fallback="donateGif"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
               </div>
+
+              <p class="mt-1 text-[11px] text-slate-300 leading-snug" data-i18n="donateDesc">
+                Chạm vào để phóng to mã VietQR / MBBank
+              </p>
 
               <button
                 id="open-vietqr-btn"
                 type="button"
-                class="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
+                class="mt-2 w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
               >
                 <span data-i18n="openQrBtn">Mở mã QR</span>
                 <span>💛</span>
@@ -1107,8 +1112,8 @@
           </div>
         </section>
 
-        <!-- Bento Card 5: Quick Connect Pro -->
-        <section class="glass-bento rounded-2xl p-3.5 space-y-2.5">
+        <!-- Quick Connect -->
+        <section class="glass-bento card-lift rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
               <i class="fa-solid fa-satellite-dish text-sky-400"></i>
@@ -1150,15 +1155,15 @@
       </aside>
 
       <!-- =======================================================
-           RIGHT MAIN CONTENT COLUMN
+           RIGHT COLUMN: DIRECT MESSAGE, 6 CHANNELS, UTILITIES & NOBITA GIF BANNER
       ======================================================== -->
       <main class="lg:col-span-8 space-y-4">
 
-        <!-- Bento Card A: Anonymous Direct Message -->
-        <section class="glass-bento rounded-2xl p-4 sm:p-5 border-sky-400/30 bg-gradient-to-r from-sky-500/12 via-[#10182e]/85 to-indigo-500/12" aria-labelledby="dm-heading">
+        <!-- Direct / Anonymous Message -->
+        <section class="glass-bento card-lift rounded-2xl p-4 sm:p-5 border-sky-400/30 bg-gradient-to-r from-sky-500/12 via-[#10182e]/85 to-indigo-500/12" aria-labelledby="dm-heading">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+              <div class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.28)]">
                 <i class="fa-regular fa-paper-plane"></i>
               </div>
               <div>
@@ -1206,7 +1211,7 @@
           </div>
         </section>
 
-        <!-- Bento Card B: 6 Social Channels (2 Columns) -->
+        <!-- Social Grid (6 Channels in 2 Columns) -->
         <section class="glass-bento rounded-2xl p-4 sm:p-5" aria-labelledby="social-heading">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <div class="flex items-center gap-2.5">
@@ -1223,7 +1228,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
 
             <!-- 1. TikTok -->
-            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(34,211,238,0.22)]">
+            <article data-tilt data-tilt-max="8" class="glass-bento card-lift rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_24px_rgba(34,211,238,0.22)]">
               <a href="https://www.tiktok.com/@nobito_an?lang=en" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-12 h-12 rounded-xl bg-slate-950 border border-white/20 flex items-center justify-center text-white text-xl shrink-0 shadow-md group-hover:scale-105 group-hover:border-cyan-400/60 transition-all">
                   <i class="fa-brands fa-tiktok"></i>
@@ -1249,7 +1254,7 @@
             </article>
 
             <!-- 2. Facebook -->
-            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(24,119,242,0.28)]">
+            <article data-tilt data-tilt-max="8" class="glass-bento card-lift rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_24px_rgba(24,119,242,0.28)]">
               <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-12 h-12 rounded-xl bg-[#1877F2] flex items-center justify-center text-white text-xl shrink-0 shadow-md shadow-blue-600/35 group-hover:scale-105 transition-transform">
                   <i class="fa-brands fa-facebook-f"></i>
@@ -1275,7 +1280,7 @@
             </article>
 
             <!-- 3. Zalo -->
-            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(0,104,255,0.28)]">
+            <article data-tilt data-tilt-max="8" class="glass-bento card-lift rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_24px_rgba(0,104,255,0.28)]">
               <a href="https://zalo.me/0777788572" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-12 h-12 rounded-xl bg-[#0068FF] flex items-center justify-center text-white shrink-0 shadow-md shadow-sky-600/35 group-hover:scale-105 transition-transform">
                   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1303,7 +1308,7 @@
             </article>
 
             <!-- 4. Instagram -->
-            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(220,39,67,0.28)]">
+            <article data-tilt data-tilt-max="8" class="glass-bento card-lift rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_24px_rgba(220,39,67,0.28)]">
               <a href="https://www.facebook.com/vna.anz/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white text-2xl shrink-0 shadow-md shadow-pink-600/35 group-hover:scale-105 transition-transform">
                   <i class="fa-brands fa-instagram"></i>
@@ -1329,7 +1334,7 @@
             </article>
 
             <!-- 5. Locket Widget -->
-            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(245,158,11,0.28)]">
+            <article data-tilt data-tilt-max="8" class="glass-bento card-lift rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]">
               <a href="https://locket.cam/anbeocuti" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-slate-950 text-xl shrink-0 shadow-md shadow-amber-500/35 group-hover:scale-105 transition-transform">
                   <i class="fa-solid fa-heart"></i>
@@ -1355,7 +1360,7 @@
             </article>
 
             <!-- 6. Gmail -->
-            <article data-tilt data-tilt-max="9" class="glass-bento rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_26px_rgba(239,68,68,0.28)]">
+            <article data-tilt data-tilt-max="8" class="glass-bento card-lift rounded-2xl p-3.5 flex items-center justify-between gap-3 group hover:shadow-[0_0_24px_rgba(239,68,68,0.28)]">
               <a href="mailto:nguyenvanan070826@gmail.com" class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white text-xl shrink-0 shadow-md shadow-red-600/35 group-hover:scale-105 transition-transform">
                   <i class="fa-solid fa-envelope"></i>
@@ -1383,7 +1388,7 @@
           </div>
         </section>
 
-        <!-- Bento Card C: CÁC MỤC KHÁC + NOBITA ANIMATED STAGE -->
+        <!-- Other Utilities + Animated Nobita Mascot Banner -->
         <section class="glass-bento rounded-2xl p-4 sm:p-5 space-y-4" aria-labelledby="others-heading">
           <div class="flex items-center gap-2.5">
             <h3 id="others-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-300" data-i18n="othersHeading">
@@ -1395,13 +1400,12 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Utility 1: Quick Donate -->
             <button
               id="quick-donate-card"
               type="button"
               data-tilt
               data-tilt-max="8"
-              class="glass-bento rounded-2xl p-3.5 border-amber-400/35 bg-gradient-to-r from-amber-500/12 to-orange-500/5 flex items-center gap-3 text-left cursor-pointer group"
+              class="glass-bento card-lift rounded-2xl p-3.5 border-amber-400/35 bg-gradient-to-r from-amber-500/12 to-orange-500/5 flex items-center gap-3 text-left cursor-pointer group"
             >
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-lg shrink-0 shadow-md shadow-amber-500/25 group-hover:scale-110 transition-transform">
                 <i class="fa-solid fa-bowl-rice"></i>
@@ -1418,16 +1422,16 @@
               <i class="fa-solid fa-chevron-right text-xs text-amber-300/70 group-hover:translate-x-1 transition-transform"></i>
             </button>
 
-            <!-- Utility 2: Photo Gallery -->
             <button
               id="gallery-card-btn"
               type="button"
               data-tilt
               data-tilt-max="8"
-              class="glass-bento rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+              class="glass-bento card-lift rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
             >
               <div class="relative w-12 h-11 rounded-xl overflow-hidden border border-white/20 shrink-0">
                 <img
+                  id="gallery-thumb-preview"
                   src="cover.jpg"
                   alt="Xem bộ sưu tập ảnh"
                   data-fallback="cover"
@@ -1449,13 +1453,12 @@
               <i class="fa-solid fa-expand text-xs text-slate-400 group-hover:text-white transition-colors"></i>
             </button>
 
-            <!-- Utility 3: Current Mood -->
             <button
               id="mood-card-btn"
               type="button"
               data-tilt
               data-tilt-max="8"
-              class="glass-bento rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+              class="glass-bento card-lift rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
             >
               <div id="mood-icon-box" class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-400/35 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
                 🔥
@@ -1472,13 +1475,12 @@
               <i class="fa-solid fa-arrows-rotate text-xs text-slate-400 group-hover:rotate-90 transition-transform duration-300"></i>
             </button>
 
-            <!-- Utility 4: Mobile QR -->
             <button
               id="mobile-qr-card-btn"
               type="button"
               data-tilt
               data-tilt-max="8"
-              class="glass-bento rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
+              class="glass-bento card-lift rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer group"
             >
               <div id="mini-bio-qr-box" class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform"></div>
               <div class="min-w-0 flex-1">
@@ -1490,8 +1492,7 @@
           </div>
 
           <!-- ===================================================
-               FULL-ANIMATED NOBITA INTERACTIVE STAGE
-               (Thay thế Spider-Man bằng Nobita ảnh động!)
+               ANIMATED NOBITA MASCOT BANNER (SUPPORTS CUSTOM .GIF)
           ==================================================== -->
           <div
             id="nobita-card"
@@ -1499,50 +1500,40 @@
             tabindex="0"
             data-tilt
             data-tilt-max="7"
-            aria-label="Nhân vật Nobita ảnh động tương tác, chạm vào để bay lên và bắn sao"
-            class="glass-bento holo-frame rounded-2xl p-4 sm:p-5 relative overflow-hidden cursor-pointer select-none border-sky-400/40 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group"
+            aria-label="Nhân vật Nobita ảnh động tương tác, chạm vào để nhảy và tung sao"
+            class="glass-bento card-lift neon-rim rounded-2xl p-4 sm:p-5 relative overflow-hidden cursor-pointer select-none border-sky-400/40 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group"
           >
-            <!-- Animated Sky Clouds, Anywhere Door Glow & Stars Backdrop -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
-              <!-- Soft Glowing Anywhere Door Frame on Left -->
-              <g class="anywhere-door-aura">
-                <rect x="24" y="18" width="84" height="124" rx="10" fill="rgba(236, 72, 153, 0.14)" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
-                <rect x="33" y="27" width="66" height="106" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#fbbf24" stroke-width="1"/>
-                <circle cx="88" cy="82" r="4" fill="#fde047"/>
-              </g>
-              <!-- Decorative Orbit & Clouds -->
+              <rect x="24" y="18" width="84" height="124" rx="10" fill="rgba(236, 72, 153, 0.14)" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="33" y="27" width="66" height="106" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#fbbf24" stroke-width="1"/>
+              <circle cx="88" cy="82" r="4" fill="#fde047"/>
               <path d="M140 132 Q 330 35 630 105" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.4" stroke-dasharray="5 5"/>
               <path d="M110 38 Q 360 120 630 36" fill="none" stroke="rgba(250,204,21,0.28)" stroke-width="1.2"/>
-              <circle cx="520" cy="34" r="2.5" fill="#fde047" opacity="0.85"/>
-              <circle cx="585" cy="70" r="2" fill="#7dd3fc" opacity="0.85"/>
-              <circle cx="460" cy="128" r="2.2" fill="#f9a8d4" opacity="0.85"/>
             </svg>
 
             <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div class="flex items-center gap-4">
-                <!-- Animated Nobita Stage Box -->
-                <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border border-sky-300/35 flex items-center justify-center shrink-0 shadow-[0_0_28px_rgba(56,189,248,0.35)]">
-                  <!-- Custom Full-Animated Chibi Nobita SVG (Spinning Take-copter, Blinking Eyes, Waving Arm) -->
+                <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border border-sky-300/35 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(56,189,248,0.35)] nobita-hover-shake overflow-hidden">
+                  <!-- Optional User GIF (Auto-shown if nobita.gif / link exists, else falls back to animated SVG Nobita) -->
+                  <img
+                    id="nobita-gif-img"
+                    src="nobita.gif"
+                    alt="Nobita ảnh động"
+                    class="hidden w-full h-full object-cover"
+                  />
+
+                  <!-- Default Full-Animated Nobita SVG -->
                   <svg id="nobita-svg" class="w-20 h-20 nobita-idle-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" viewBox="0 0 140 140" aria-hidden="true">
-                    <!-- Take-Copter (Chong chóng tre) -->
                     <g>
                       <rect x="68.5" y="15" width="3" height="12" rx="1.5" fill="#fbbf24"/>
                       <ellipse cx="70" cy="15" rx="22" ry="3.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" class="takecopter-blade"/>
                       <circle cx="70" cy="15" r="3" fill="#f59e0b"/>
                     </g>
-
-                    <!-- Hair Back & Head -->
                     <circle cx="70" cy="54" r="27" fill="#1e293b"/>
                     <circle cx="70" cy="57" r="24.5" fill="#ffe0bd"/>
-
-                    <!-- Hair Front Bangs -->
                     <path d="M45 50 C48 29, 92 29, 95 50 C88 39, 77 45, 70 39 C63 45, 52 39, 45 50 Z" fill="#0f172a"/>
-
-                    <!-- Cute Ears -->
                     <circle cx="44" cy="59" r="5" fill="#ffd5a6"/>
                     <circle cx="96" cy="59" r="5" fill="#ffd5a6"/>
-
-                    <!-- Normal Blinking Eyes (Hidden when cheering) -->
                     <g id="nobita-eyes-normal" class="nobita-eye-blink">
                       <ellipse cx="59" cy="57" rx="4.5" ry="5.5" fill="#ffffff"/>
                       <ellipse cx="81" cy="57" rx="4.5" ry="5.5" fill="#ffffff"/>
@@ -1551,14 +1542,10 @@
                       <circle cx="61" cy="56" r="1.1" fill="#ffffff"/>
                       <circle cx="83" cy="56" r="1.1" fill="#ffffff"/>
                     </g>
-
-                    <!-- Happy Cheering Crescent Eyes (^ ^) shown on tap -->
                     <g id="nobita-eyes-happy" class="hidden">
                       <path d="M54 58 Q59 52 64 58" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
                       <path d="M76 58 Q81 52 86 58" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
                     </g>
-
-                    <!-- Nobita Iconic Round Glasses -->
                     <g fill="none" stroke="#0f172a" stroke-width="2.6">
                       <circle cx="59" cy="57" r="9.5" fill="rgba(255,255,255,0.14)"/>
                       <circle cx="81" cy="57" r="9.5" fill="rgba(255,255,255,0.14)"/>
@@ -1566,31 +1553,17 @@
                       <line x1="46" y1="56" x2="49.5" y2="57"/>
                       <line x1="90.5" y1="57" x2="94" y2="56"/>
                     </g>
-                    <!-- Lens Glint -->
-                    <line x1="54" y1="52" x2="57" y2="55" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-                    <line x1="76" y1="52" x2="79" y2="55" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-
-                    <!-- Rosy Cheeks & Smile -->
                     <ellipse cx="51" cy="65" rx="3.8" ry="2" fill="#fda4af" opacity="0.75"/>
                     <ellipse cx="89" cy="65" rx="3.8" ry="2" fill="#fda4af" opacity="0.75"/>
                     <path id="nobita-mouth" d="M64 69 Q70 74 76 69" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-
-                    <!-- Yellow Polo Shirt Body -->
                     <path d="M50 82 C48 97, 50 107, 52 108 L88 108 C90 107, 92 97, 90 82 Z" fill="#facc15" stroke="#eab308" stroke-width="1.2"/>
-                    <!-- White Collar -->
                     <path d="M58 81 L70 88 L82 81 L76 78 L70 83 L64 78 Z" fill="#ffffff"/>
-
-                    <!-- Waving Right Arm -->
                     <g class="nobita-wave-arm">
                       <path d="M89 85 L106 72 L102 66 L86 78 Z" fill="#facc15"/>
                       <circle cx="106" cy="67" r="5" fill="#ffe0bd"/>
                     </g>
-
-                    <!-- Left Arm -->
                     <path d="M51 85 L38 97 L43 102 L54 91 Z" fill="#facc15"/>
                     <circle cx="40" cy="100" r="5" fill="#ffe0bd"/>
-
-                    <!-- Navy Shorts & Shoes -->
                     <rect x="52" y="106" width="36" height="14" rx="4" fill="#1e3a8a"/>
                     <rect x="56" y="120" width="8" height="7" fill="#ffe0bd"/>
                     <rect x="76" y="120" width="8" height="7" fill="#ffe0bd"/>
@@ -1598,13 +1571,11 @@
                     <ellipse cx="81" cy="129" rx="8" ry="4.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
                   </svg>
 
-                  <!-- Floating Doraemon Bell Sparkle -->
-                  <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-amber-400 border-2 border-slate-950 flex items-center justify-center text-xs shadow-lg animate-bounce">
+                  <span class="absolute top-1 right-1 w-6 h-6 rounded-full bg-amber-400 border border-slate-950 flex items-center justify-center text-[11px] shadow">
                     🔔
                   </span>
                 </div>
 
-                <!-- Nobita Dialogue & Info -->
                 <div class="text-left">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/40 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider">
                     <span>🚁</span>
@@ -1620,7 +1591,6 @@
                 </div>
               </div>
 
-              <!-- Combo Counter -->
               <div class="flex items-center gap-2 shrink-0">
                 <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1.5 border-amber-400/35">
                   <i class="fa-solid fa-star"></i>
@@ -1634,7 +1604,7 @@
       </main>
     </div>
 
-    <!-- Floating Footer -->
+    <!-- Footer -->
     <footer class="w-full max-w-[1200px] glass-bento rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs text-slate-400">
       <p class="flex items-center gap-1.5 flex-wrap justify-center">
         <span>© 2026 <strong class="text-slate-100">Nguyễn An</strong></span>
@@ -1658,10 +1628,70 @@
   </div>
 
   <!-- =========================================================
-       MODAL 1: VIETQR DONATE & BIO QR (NATIVE <dialog>)
+       3. FLOATING MINI PLAYER (BOTTOM-RIGHT CORNER)
+  ========================================================== -->
+  <aside
+    id="mini-player"
+    aria-label="Trình phát nhạc thu gọn"
+    class="mini-hidden fixed bottom-4 right-4 z-40 glass-bento neon-rim rounded-full p-1.5 pr-3 flex items-center gap-2.5 max-w-[305px] shadow-2xl"
+  >
+    <div id="mini-vinyl-disc" class="animate-vinyl w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-sky-400 to-pink-500 shrink-0 relative">
+      <img
+        id="mini-cover-img"
+        src="avatar.jpg"
+        alt="Mini disc"
+        data-fallback="avatar"
+        class="w-full h-full rounded-full object-cover border border-slate-950"
+      />
+      <span class="absolute inset-0 m-auto w-2 h-2 rounded-full bg-slate-950 border border-white/60 pointer-events-none"></span>
+    </div>
+
+    <div id="mini-player-body" class="min-w-0 flex-1 flex items-center gap-2">
+      <div class="min-w-0 flex-1">
+        <div id="mini-music-title" class="text-[11px] font-bold text-white truncate">Chill With An</div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <div id="mini-spectrum" class="h-3 flex items-end gap-[2px]" aria-hidden="true"></div>
+          <span id="mini-music-time" class="text-[10px] font-mono text-sky-300">0:00</span>
+        </div>
+      </div>
+
+      <button
+        id="mini-play-btn"
+        type="button"
+        title="Phát / Tạm dừng"
+        aria-label="Phát hoặc tạm dừng nhạc"
+        class="w-8 h-8 rounded-full theme-btn-grad text-white flex items-center justify-center text-[11px] shrink-0 active:scale-95 transition-transform cursor-pointer"
+      >
+        <i id="mini-play-icon" class="fa-solid fa-play ml-0.5"></i>
+      </button>
+
+      <button
+        id="mini-mute-btn"
+        type="button"
+        title="Bật / Tắt tiếng"
+        aria-label="Bật hoặc tắt tiếng"
+        class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-[11px] shrink-0 cursor-pointer"
+      >
+        <i id="mini-mute-icon" class="fa-solid fa-volume-high"></i>
+      </button>
+    </div>
+
+    <button
+      id="mini-collapse-btn"
+      type="button"
+      title="Thu gọn / Mở rộng Mini Player"
+      aria-label="Thu gọn hoặc mở rộng trình phát nhạc"
+      class="w-6 h-6 rounded-full hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center text-[10px] shrink-0 cursor-pointer"
+    >
+      <i id="mini-collapse-icon" class="fa-solid fa-chevron-right"></i>
+    </button>
+  </aside>
+
+  <!-- =========================================================
+       MODAL 1: VIETQR DONATE & BIO QR
   ========================================================== -->
   <dialog id="qr-modal" class="bio-dialog" closedby="any" aria-labelledby="qr-modal-title">
-    <div class="glass-bento holo-frame rounded-[28px] p-5 sm:p-6 relative border border-white/15">
+    <div class="glass-bento neon-rim rounded-[28px] p-5 sm:p-6 relative border border-white/15">
       <button
         type="button"
         data-close-dialog="qr-modal"
@@ -1703,9 +1733,8 @@
         </button>
       </div>
 
-      <!-- Tab Panel 1: VietQR MBBank -->
       <div id="panel-vietqr" class="space-y-4">
-        <div class="bg-white rounded-2xl p-3 max-w-[290px] mx-auto shadow-2xl shadow-amber-500/15 relative overflow-hidden">
+        <div class="bg-white rounded-2xl p-3 max-w-[290px] mx-auto shadow-2xl shadow-amber-500/15">
           <img
             id="modal-vietqr-img"
             src="qr.jpg"
@@ -1740,6 +1769,7 @@
             <span data-i18n="copyStkBtn">Copy STK: 0333055067</span>
           </button>
           <a
+            id="download-qr-link"
             href="qr.jpg"
             download="VietQR_MBBank_NguyenAn_0333055067.jpg"
             class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
@@ -1750,7 +1780,6 @@
         </div>
       </div>
 
-      <!-- Tab Panel 2: Bio Page QR -->
       <div id="panel-bioqr" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 w-[240px] h-[240px] mx-auto flex items-center justify-center shadow-2xl">
           <div id="modal-bio-qr-container" class="w-full h-full flex items-center justify-center"></div>
@@ -1772,7 +1801,7 @@
        MODAL 2: PHOTO GALLERY LIGHTBOX
   ========================================================== -->
   <dialog id="gallery-modal" class="bio-dialog gallery-dialog" closedby="any" aria-labelledby="gallery-modal-title">
-    <div class="glass-bento holo-frame rounded-[28px] p-4 sm:p-6 relative border border-white/15">
+    <div class="glass-bento neon-rim rounded-[28px] p-4 sm:p-6 relative border border-white/15">
       <div class="flex items-center justify-between gap-3 mb-3.5">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">✨ PHOTO GALLERY</span>
@@ -1820,9 +1849,7 @@
     </div>
   </dialog>
 
-  <!-- =========================================================
-       TOAST NOTIFICATION
-  ========================================================== -->
+  <!-- Toast Notification -->
   <div
     id="toast"
     role="status"
@@ -1838,14 +1865,37 @@
   </div>
 
   <!-- =========================================================
-       ALL JAVASCRIPT LOGIC
+       ALL JAVASCRIPT LOGIC (60FPS OPTIMIZED)
   ========================================================== -->
   <script>
     (() => {
       'use strict';
 
+      /* =======================================================
+         CẤU HÌNH NHẠC NỀN (.mp3) & ẢNH ĐỘNG (.gif) CỦA RIÊNG BẠN
+         -> Bạn chỉ cần thay đường dẫn file hoặc dán link URL vào đây!
+      ======================================================== */
+      const MEDIA_CONFIG = {
+        // 1. Link file nhạc nền (.mp3) — ví dụ: 'music.mp3' hoặc 'https://domain.com/nhac.mp3'
+        musicUrl: 'music.mp3',
+        musicTitle: 'Chill With An',
+        musicSubtitle: '🎵 Nhạc nền thư giãn • @nobito_an vibes ✨',
+        musicCoverUrl: 'avatar.jpg',
+
+        // 2. Link ảnh động (.gif / .webp) ở mục "Góc Nuôi Người"
+        donateGifUrl: 'donate.gif',
+
+        // 3. Link ảnh nhân vật Nobita động (.gif) ở góc dưới bên phải (nếu chưa có sẽ dùng Nobita SVG động mặc định)
+        mascotGifUrl: 'nobita.gif',
+
+        // 4. Ảnh cá nhân & mã QR mặc định
+        avatarUrl: 'avatar.jpg',
+        coverUrl: 'cover.jpg',
+        qrUrl: 'qr.jpg'
+      };
+
       /* -------------------------------------------------------
-         1. EMBEDDED SVG FALLBACKS
+         1. EMBEDDED SVG FALLBACKS (ZERO BROKEN IMAGES)
       -------------------------------------------------------- */
       const svgToUri = (svg) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
 
@@ -1857,15 +1907,10 @@
               <stop offset="50%" stop-color="#1e3a8a"/>
               <stop offset="100%" stop-color="#701a75"/>
             </linearGradient>
-            <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#f472b6"/>
-            </linearGradient>
           </defs>
           <rect width="320" height="320" fill="url(#bg)"/>
           <circle cx="65" cy="75" r="3" fill="#fde047" opacity="0.85"/>
           <circle cx="255" cy="60" r="3.5" fill="#7dd3fc" opacity="0.85"/>
-          <circle cx="245" cy="240" r="2.5" fill="#f9a8d4" opacity="0.85"/>
           <rect x="157" y="44" width="6" height="22" rx="3" fill="#fbbf24"/>
           <ellipse cx="160" cy="44" rx="40" ry="7" fill="#fde047"/>
           <circle cx="160" cy="126" r="52" fill="#ffe0bd"/>
@@ -1902,11 +1947,30 @@
           <circle cx="340" cy="70" r="3" fill="#fde047" opacity="0.9"/>
           <circle cx="520" cy="130" r="2" fill="#7dd3fc" opacity="0.8"/>
           <circle cx="760" cy="90" r="2.5" fill="#fff" opacity="0.85"/>
-          <circle cx="980" cy="145" r="3" fill="#f9a8d4" opacity="0.85"/>
           <circle cx="940" cy="115" r="52" fill="#fde68a" opacity="0.18"/>
           <circle cx="940" cy="115" r="30" fill="#fef3c7" opacity="0.35"/>
           <path d="M0 390 L190 250 L360 340 L570 205 L780 330 L980 230 L1200 360 L1200 500 L0 500 Z" fill="#0b1120" opacity="0.85"/>
           <path d="M0 430 L260 300 L480 410 L710 280 L940 395 L1200 315 L1200 500 L0 500 Z" fill="#050816"/>
+        </svg>
+      `);
+
+      const FALLBACK_DONATE_GIF = svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="18" fill="#0f172a"/>
+          <circle cx="50" cy="48" r="26" fill="#fbbf24" opacity="0.2">
+            <animate attributeName="r" values="22;30;22" dur="1.8s" repeatCount="indefinite"/>
+          </circle>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="1.4s" repeatCount="indefinite"/>
+            <path d="M26 54 C26 76, 74 76, 74 54 Z" fill="#ffffff"/>
+            <path d="M30 54 C35 38, 65 38, 70 54 Z" fill="#fef3c7"/>
+            <circle cx="42" cy="48" r="2" fill="#f59e0b"/>
+            <circle cx="56" cy="46" r="2" fill="#f59e0b"/>
+            <rect x="38" y="66" width="24" height="5" rx="2.5" fill="#f59e0b"/>
+          </g>
+          <text x="50" y="24" text-anchor="middle" font-size="14">💛
+            <animate attributeName="y" values="26;18;26" dur="1.4s" repeatCount="indefinite"/>
+          </text>
         </svg>
       `);
 
@@ -1965,11 +2029,51 @@
         </svg>
       `);
 
-      function attachImageFallbacks() {
+      function applyMediaConfigAndFallbacks() {
+        // Apply configured URLs
+        ['portal-avatar-img', 'main-avatar-img'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.src = MEDIA_CONFIG.avatarUrl;
+        });
+        ['portal-cover-img', 'main-cover-img', 'gallery-thumb-preview'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.src = MEDIA_CONFIG.coverUrl;
+        });
+        ['vinyl-cover-img', 'mini-cover-img'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.src = MEDIA_CONFIG.musicCoverUrl;
+        });
+        ['donate-qr-thumb', 'modal-vietqr-img'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.src = MEDIA_CONFIG.qrUrl;
+        });
+        const dlQr = document.getElementById('download-qr-link');
+        if (dlQr) dlQr.href = MEDIA_CONFIG.qrUrl;
+
+        const donateGifEl = document.getElementById('donate-gif-img');
+        if (donateGifEl) donateGifEl.src = MEDIA_CONFIG.donateGifUrl;
+
+        const nobitaGifEl = document.getElementById('nobita-gif-img');
+        const nobitaSvgEl = document.getElementById('nobita-svg');
+        if (nobitaGifEl && nobitaSvgEl) {
+          nobitaGifEl.onload = () => {
+            if (nobitaGifEl.naturalWidth > 0) {
+              nobitaGifEl.classList.remove('hidden');
+              nobitaSvgEl.classList.add('hidden');
+            }
+          };
+          nobitaGifEl.onerror = () => {
+            nobitaGifEl.classList.add('hidden');
+            nobitaSvgEl.classList.remove('hidden');
+          };
+          nobitaGifEl.src = MEDIA_CONFIG.mascotGifUrl;
+        }
+
         const map = {
           avatar: FALLBACK_AVATAR,
           cover: FALLBACK_COVER,
           qr: FALLBACK_QR_CARD,
+          donateGif: FALLBACK_DONATE_GIF,
           neon: FALLBACK_GALLERY_NEON,
           lofi: FALLBACK_GALLERY_LOFI
         };
@@ -1987,7 +2091,7 @@
       }
 
       /* -------------------------------------------------------
-         2. COMPACT PURE-JS QR CODE GENERATOR (BYTE MODE, ECC L)
+         2. COMPACT PURE-JS QR CODE GENERATOR
       -------------------------------------------------------- */
       const QRGen = (() => {
         const EXP = new Uint8Array(512);
@@ -2215,7 +2319,7 @@
           portalChannels: '6 Kênh',
           portalBio: '"Kết nối đam mê, chia sẻ năng lượng tích cực ✨🚀"',
           enterBioBtn: 'Vào Bio ✨',
-          portalHint: 'Chạm bất kỳ đâu để tạo hiệu ứng & mở hồ sơ',
+          portalHint: 'Bấm để mở Bio & tự động phát nhạc nền 🎵',
           statusOnline: 'Trực tuyến',
           changeTheme: 'Đổi màu',
           btnQr: 'Mã QR',
@@ -2290,7 +2394,7 @@
           portalChannels: '6 Channels',
           portalBio: '"Connecting passions, sharing positive cosmic vibes ✨🚀"',
           enterBioBtn: 'Enter Bio ✨',
-          portalHint: 'Tap anywhere for live touch effects & open profile',
+          portalHint: 'Tap to open Bio & auto-play background music 🎵',
           statusOnline: 'Online',
           changeTheme: 'Theme',
           btnQr: 'QR Code',
@@ -2379,7 +2483,8 @@
         moodIdx: parseInt(localStorage.getItem('na_bio_mood') || '0', 10) || 0,
         dmSentCount: parseInt(localStorage.getItem('na_bio_dm_count') || '0', 10) || 0,
         nobitaTaps: 0,
-        galleryIdx: 0
+        galleryIdx: 0,
+        miniCollapsed: false
       };
 
       if (!sessionStorage.getItem('na_bio_visited')) {
@@ -2438,90 +2543,95 @@
       }
 
       /* -------------------------------------------------------
-         6. GLOBAL FULL-TOUCH CANVAS ENGINE
-            (Shockwaves + Trail + Floating Cosmic & Nobita Motifs)
+         6. 60FPS CANVAS ENGINE: STARS, GLOWING BUTTERFLIES,
+            FIREFLIES, CURSOR GLOW & TOUCH SHOCKWAVES
       -------------------------------------------------------- */
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const canvas = document.getElementById('cosmic-canvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const cursorGlowEl = document.getElementById('cursor-glow');
+
       let stars = [];
+      let butterflies = [];
       let shockwaves = [];
       let trailParticles = [];
       let cw = 0;
       let ch = 0;
 
+      // Smooth GPU-interpolated Cursor Glow
+      let targetMouseX = -500;
+      let targetMouseY = -500;
+      let glowX = -500;
+      let glowY = -500;
+      let cursorGlowActive = false;
+
       function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         cw = window.innerWidth;
         ch = window.innerHeight;
         canvas.width = Math.floor(cw * dpr);
         canvas.height = Math.floor(ch * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const targetCount = Math.min(72, Math.max(30, Math.floor((cw * ch) / 22000)));
-        stars = Array.from({ length: targetCount }, () => ({
+
+        const starCount = Math.min(60, Math.max(26, Math.floor((cw * ch) / 26000)));
+        stars = Array.from({ length: starCount }, () => ({
           x: Math.random() * cw,
           y: Math.random() * ch,
-          r: 1 + Math.random() * 2.2,
-          vy: -(0.14 + Math.random() * 0.36),
-          vx: (Math.random() - 0.5) * 0.2,
+          r: 0.9 + Math.random() * 1.9,
+          vy: -(0.12 + Math.random() * 0.30),
+          vx: (Math.random() - 0.5) * 0.16,
           phase: Math.random() * Math.PI * 2,
-          kind: Math.random() > 0.72 ? 'sparkle' : (Math.random() > 0.88 ? 'ring' : 'dot'),
+          sparkle: Math.random() > 0.72,
           hue: Math.random() > 0.5 ? '253, 224, 71' : (Math.random() > 0.45 ? '56, 189, 248' : '244, 114, 182')
+        }));
+
+        const bflyCount = Math.min(10, Math.max(5, Math.floor(cw / 160)));
+        butterflies = Array.from({ length: bflyCount }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -0.35 - Math.random() * 0.45,
+          size: 5 + Math.random() * 4.5,
+          phase: Math.random() * Math.PI * 2,
+          flapSpeed: 0.11 + Math.random() * 0.06,
+          hue: Math.random() > 0.5 ? '253, 224, 71' : (Math.random() > 0.5 ? '103, 232, 249' : '244, 114, 182')
         }));
       }
 
-      function spawnShockwave(x, y, maxR = 85) {
+      function spawnShockwave(x, y, maxR = 82) {
         if (prefersReducedMotion.matches) return;
         const themeRgb = THEMES[state.themeIdx].rgb;
-        shockwaves.push({ x, y, r: 4, maxR, alpha: 0.9, rgb: themeRgb });
-        shockwaves.push({ x, y, r: 2, maxR: maxR * 0.65, alpha: 0.7, rgb: '253, 224, 71' });
-        for (let i = 0; i < 14; i++) {
-          const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
-          const spd = 1.6 + Math.random() * 3.4;
+        shockwaves.push({ x, y, r: 4, maxR, alpha: 0.85, rgb: themeRgb });
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.25;
+          const spd = 1.6 + Math.random() * 3.0;
           trailParticles.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
-            r: 1.6 + Math.random() * 2.4,
-            alpha: 1,
-            decay: 0.024 + Math.random() * 0.015,
-            hue: i % 3 === 0 ? '253, 224, 71' : (i % 3 === 1 ? '56, 189, 248' : '244, 114, 182'),
-            star: i % 2 === 0
+            r: 1.5 + Math.random() * 2.0,
+            alpha: 0.95,
+            decay: 0.026,
+            hue: i % 2 === 0 ? '253, 224, 71' : '56, 189, 248'
           });
         }
       }
 
-      function spawnTrail(x, y) {
-        if (prefersReducedMotion.matches || trailParticles.length > 140) return;
-        trailParticles.push({
-          x: x + (Math.random() - 0.5) * 8,
-          y: y + (Math.random() - 0.5) * 8,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: -0.4 - Math.random() * 0.8,
-          r: 1.4 + Math.random() * 1.8,
-          alpha: 0.85,
-          decay: 0.032,
-          hue: Math.random() > 0.5 ? '56, 189, 248' : '253, 224, 71',
-          star: Math.random() > 0.6
-        });
-      }
-
-      function spawnParticles(x, y, symbols = ['✨', '💖', '⭐'], count = 9) {
+      function spawnParticles(x, y, symbols = ['✨', '💖', '⭐'], count = 8) {
         if (prefersReducedMotion.matches) return;
         for (let i = 0; i < count; i++) {
           const el = document.createElement('span');
           el.className = 'pop-particle text-sm sm:text-base';
           el.textContent = symbols[i % symbols.length];
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-          const dist = 42 + Math.random() * 58;
+          const dist = 40 + Math.random() * 52;
           el.style.left = `${x}px`;
           el.style.top = `${y}px`;
           el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 26}px`);
-          el.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 70)}deg`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 24}px`);
+          el.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 65)}deg`);
           document.body.appendChild(el);
-          setTimeout(() => el.remove(), 950);
+          setTimeout(() => el.remove(), 900);
         }
       }
 
@@ -2533,18 +2643,55 @@
         for (let i = 0; i < 4; i++) {
           ctx.rotate(Math.PI / 2);
           ctx.moveTo(0, 0);
-          ctx.quadraticCurveTo(size * 0.25, size * 0.25, 0, size * 2.5);
+          ctx.quadraticCurveTo(size * 0.25, size * 0.25, 0, size * 2.4);
           ctx.quadraticCurveTo(-size * 0.25, size * 0.25, 0, 0);
         }
         ctx.fill();
         ctx.restore();
       }
 
+      function drawGlowingButterfly(b, now) {
+        const flap = 0.28 + 0.72 * Math.abs(Math.sin(now * 3.5 + b.phase));
+        const angle = Math.atan2(b.vy, b.vx) + Math.PI / 2;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(angle * 0.35);
+        ctx.fillStyle = `rgba(${b.hue}, 0.72)`;
+        ctx.strokeStyle = `rgba(255, 255, 255, 0.45)`;
+        ctx.lineWidth = 0.8;
+
+        // Left & right glowing wings
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.scale(side * flap, 1);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(b.size * 1.4, -b.size * 1.3, b.size * 1.8, b.size * 0.4, 0, b.size * 0.4);
+          ctx.bezierCurveTo(b.size * 1.3, b.size * 0.8, b.size * 0.9, b.size * 1.6, 0, b.size * 0.7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        // Firefly core dot
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+
       function renderCosmicFrame() {
         ctx.clearRect(0, 0, cw, ch);
-        const now = performance.now() * 0.0022;
+        const now = performance.now() * 0.002;
 
-        // Ambient Stars & Sparkles
+        // Lerp GPU cursor glow
+        if (cursorGlowActive && !prefersReducedMotion.matches) {
+          glowX += (targetMouseX - glowX) * 0.16;
+          glowY += (targetMouseY - glowY) * 0.16;
+          cursorGlowEl.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0)`;
+        }
+
+        // Stars
         for (const s of stars) {
           if (!prefersReducedMotion.matches) {
             s.x += s.vx;
@@ -2553,15 +2700,9 @@
             if (s.x < -16) s.x = cw + 16;
             if (s.x > cw + 16) s.x = -16;
           }
-          const alpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(now + s.phase));
-          if (s.kind === 'sparkle') {
-            drawSparkle(s.x, s.y, s.r * 2.0, alpha, s.hue);
-          } else if (s.kind === 'ring') {
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r * 2.2, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(${s.hue}, ${alpha * 0.65})`;
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
+          const alpha = 0.25 + 0.58 * (0.5 + 0.5 * Math.sin(now + s.phase));
+          if (s.sparkle) {
+            drawSparkle(s.x, s.y, s.r * 1.9, alpha, s.hue);
           } else {
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -2570,11 +2711,26 @@
           }
         }
 
-        // Touch/Click Shockwaves
+        // Glowing Butterflies / Fireflies
+        for (const b of butterflies) {
+          if (!prefersReducedMotion.matches) {
+            b.x += b.vx + Math.sin(now + b.phase) * 0.45;
+            b.y += b.vy;
+            if (b.y < -25) {
+              b.y = ch + 25;
+              b.x = Math.random() * cw;
+            }
+            if (b.x < -25) b.x = cw + 25;
+            if (b.x > cw + 25) b.x = -25;
+          }
+          drawGlowingButterfly(b, now);
+        }
+
+        // Shockwaves
         for (let i = shockwaves.length - 1; i >= 0; i--) {
           const w = shockwaves[i];
-          w.r += (w.maxR - w.r) * 0.14 + 1.4;
-          w.alpha -= 0.032;
+          w.r += (w.maxR - w.r) * 0.16 + 1.5;
+          w.alpha -= 0.036;
           if (w.alpha <= 0.02) {
             shockwaves.splice(i, 1);
             continue;
@@ -2582,30 +2738,26 @@
           ctx.beginPath();
           ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(${w.rgb}, ${w.alpha})`;
-          ctx.lineWidth = 2.2;
+          ctx.lineWidth = 2;
           ctx.stroke();
         }
 
-        // Cursor/Touch Stardust Particles
+        // Trail Particles
         for (let i = trailParticles.length - 1; i >= 0; i--) {
           const p = trailParticles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vx *= 0.97;
-          p.vy *= 0.97;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
           p.alpha -= p.decay;
           if (p.alpha <= 0.02) {
             trailParticles.splice(i, 1);
             continue;
           }
-          if (p.star) {
-            drawSparkle(p.x, p.y, p.r * 1.4, p.alpha, p.hue);
-          } else {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
-            ctx.fill();
-          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+          ctx.fill();
         }
 
         if (!prefersReducedMotion.matches) {
@@ -2613,23 +2765,42 @@
         }
       }
 
-      // Global Touch & Click Reactivity Everywhere on Screen
       let lastTrailTime = 0;
       window.addEventListener('pointerdown', (e) => {
-        spawnShockwave(e.clientX, e.clientY, 88);
-        // Subtle sparkle pop on tap anywhere
-        if (Math.random() > 0.35) {
-          spawnParticles(e.clientX, e.clientY, ['✦', '✨', '⭐'], 4);
-        }
+        spawnShockwave(e.clientX, e.clientY, 82);
       }, { passive: true });
 
       window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse') {
+          if (!cursorGlowActive) {
+            glowX = e.clientX;
+            glowY = e.clientY;
+            cursorGlowActive = true;
+            cursorGlowEl.style.opacity = '1';
+          }
+          targetMouseX = e.clientX;
+          targetMouseY = e.clientY;
+        }
         const now = performance.now();
-        if (now - lastTrailTime > 24) {
+        if (now - lastTrailTime > 32 && trailParticles.length < 70 && !prefersReducedMotion.matches) {
           lastTrailTime = now;
-          spawnTrail(e.clientX, e.clientY);
+          trailParticles.push({
+            x: e.clientX,
+            y: e.clientY,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: -0.4 - Math.random() * 0.6,
+            r: 1.5,
+            alpha: 0.75,
+            decay: 0.035,
+            hue: Math.random() > 0.5 ? '56, 189, 248' : '253, 224, 71'
+          });
         }
       }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        cursorGlowActive = false;
+        cursorGlowEl.style.opacity = '0';
+      });
 
       window.addEventListener('resize', () => {
         resizeCanvas();
@@ -2637,46 +2808,329 @@
       });
 
       /* -------------------------------------------------------
-         7. PORTAL <-> MAIN TRANSITION
+         7. MUSIC PLAYER + FLOATING MINI PLAYER + AUTOPLAY ON ENTER
+      -------------------------------------------------------- */
+      const audioEl = document.getElementById('bg-audio');
+      audioEl.src = MEDIA_CONFIG.musicUrl;
+
+      const playPauseBtn = document.getElementById('play-pause-btn');
+      const playIcon = document.getElementById('play-icon');
+      const muteBtn = document.getElementById('mute-btn');
+      const muteIcon = document.getElementById('mute-icon');
+      const progressInput = document.getElementById('music-progress');
+      const currentTimeEl = document.getElementById('music-current');
+      const durationTimeEl = document.getElementById('music-duration');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const marqueeEl = document.getElementById('music-marquee');
+      const spectrumWrap = document.getElementById('audio-spectrum');
+      const musicTitleEl = document.getElementById('music-title');
+      const musicModeBadge = document.getElementById('music-mode-badge');
+
+      // Mini Player Elements
+      const miniPlayer = document.getElementById('mini-player');
+      const miniVinylDisc = document.getElementById('mini-vinyl-disc');
+      const miniTitleEl = document.getElementById('mini-music-title');
+      const miniTimeEl = document.getElementById('mini-music-time');
+      const miniSpectrumWrap = document.getElementById('mini-spectrum');
+      const miniPlayBtn = document.getElementById('mini-play-btn');
+      const miniPlayIcon = document.getElementById('mini-play-icon');
+      const miniMuteBtn = document.getElementById('mini-mute-btn');
+      const miniMuteIcon = document.getElementById('mini-mute-icon');
+      const miniPlayerBody = document.getElementById('mini-player-body');
+      const miniCollapseBtn = document.getElementById('mini-collapse-btn');
+      const miniCollapseIcon = document.getElementById('mini-collapse-icon');
+
+      musicTitleEl.textContent = MEDIA_CONFIG.musicTitle;
+      miniTitleEl.textContent = MEDIA_CONFIG.musicTitle;
+      document.getElementById('music-artist-1').textContent = MEDIA_CONFIG.musicSubtitle;
+      document.getElementById('music-artist-2').textContent = MEDIA_CONFIG.musicSubtitle;
+
+      const BAR_COUNT = 16;
+      const eqBars = [];
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const bar = document.createElement('span');
+        bar.className = 'eq-bar';
+        spectrumWrap.appendChild(bar);
+        eqBars.push(bar);
+      }
+
+      const MINI_BARS = 6;
+      const miniBars = [];
+      for (let i = 0; i < MINI_BARS; i++) {
+        const bar = document.createElement('span');
+        bar.className = 'eq-bar';
+        bar.style.height = '12px';
+        bar.style.width = '2.5px';
+        miniSpectrumWrap.appendChild(bar);
+        miniBars.push(bar);
+      }
+
+      let isPlaying = false;
+      let isMuted = false;
+      let useSynthFallback = false;
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+      let synthTimer = null;
+      let synthTime = 0;
+      const SYNTH_DURATION = 60;
+
+      const formatSec = (s) => {
+        if (!Number.isFinite(s) || s < 0) return '0:00';
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+      };
+
+      audioEl.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+          durationTimeEl.textContent = formatSec(audioEl.duration);
+          useSynthFallback = false;
+          musicModeBadge.classList.add('hidden');
+        }
+      });
+
+      audioEl.addEventListener('error', () => {
+        useSynthFallback = true;
+        durationTimeEl.textContent = formatSec(SYNTH_DURATION);
+        musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
+        miniTitleEl.textContent = 'Cosmic Lo-Fi Chill';
+        musicModeBadge.classList.remove('hidden');
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        if (useSynthFallback) return;
+        const dur = audioEl.duration || 60;
+        const cur = audioEl.currentTime || 0;
+        const f = formatSec(cur);
+        currentTimeEl.textContent = f;
+        miniTimeEl.textContent = f;
+        durationTimeEl.textContent = formatSec(dur);
+        progressInput.value = ((cur / dur) * 100).toFixed(1);
+      });
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function setupRealAnalyser() {
+        if (window.location.protocol === 'file:') return;
+        const ctx = ensureAudioContext();
+        if (!ctx || analyser) return;
+        try {
+          const src = ctx.createMediaElementSource(audioEl);
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 64;
+          src.connect(analyser);
+          analyser.connect(ctx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        } catch {
+          analyser = null;
+        }
+      }
+
+      function playSynthStep() {
+        if (!isPlaying || !useSynthFallback) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || isMuted) return;
+        const chords = [
+          [261.63, 329.63, 392.0, 493.88],
+          [220.0, 261.63, 329.63, 392.0],
+          [174.61, 220.0, 261.63, 349.23],
+          [196.0, 246.94, 293.66, 392.0]
+        ];
+        const chord = chords[Math.floor(synthTime / 2) % chords.length];
+        const now = ctx.currentTime;
+        chord.forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.025, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.85);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.9);
+        });
+      }
+
+      function playNobitaChime() {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const now = ctx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + idx * 0.055 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.055 + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.22);
+        });
+      }
+
+      function syncPlayUI(playing) {
+        isPlaying = playing;
+        const iconCls = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play ml-0.5';
+        playIcon.className = iconCls;
+        miniPlayIcon.className = iconCls;
+        vinylDisc.classList.toggle('playing', playing);
+        miniVinylDisc.classList.toggle('playing', playing);
+        marqueeEl.classList.toggle('paused', !playing);
+      }
+
+      async function startMusicPlayback() {
+        if (isPlaying) return;
+        syncPlayUI(true);
+        if (!useSynthFallback) {
+          setupRealAnalyser();
+          try {
+            await audioEl.play();
+            return;
+          } catch {
+            useSynthFallback = true;
+            durationTimeEl.textContent = formatSec(SYNTH_DURATION);
+            musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
+            miniTitleEl.textContent = 'Cosmic Lo-Fi Chill';
+            musicModeBadge.classList.remove('hidden');
+          }
+        }
+
+        playSynthStep();
+        clearInterval(synthTimer);
+        synthTimer = setInterval(() => {
+          if (!isPlaying) return;
+          synthTime = (synthTime + 1) % SYNTH_DURATION;
+          const f = formatSec(synthTime);
+          currentTimeEl.textContent = f;
+          miniTimeEl.textContent = f;
+          progressInput.value = ((synthTime / SYNTH_DURATION) * 100).toFixed(1);
+          if (synthTime % 2 === 0) playSynthStep();
+        }, 1000);
+      }
+
+      function toggleMusic() {
+        if (isPlaying) {
+          syncPlayUI(false);
+          if (!useSynthFallback) audioEl.pause();
+          clearInterval(synthTimer);
+        } else {
+          startMusicPlayback();
+        }
+      }
+
+      function toggleMute() {
+        isMuted = !isMuted;
+        audioEl.muted = isMuted;
+        const cls = isMuted ? 'fa-solid fa-volume-xmark text-rose-400' : 'fa-solid fa-volume-high';
+        muteIcon.className = cls;
+        miniMuteIcon.className = cls;
+      }
+
+      playPauseBtn.addEventListener('click', toggleMusic);
+      miniPlayBtn.addEventListener('click', toggleMusic);
+      muteBtn.addEventListener('click', toggleMute);
+      miniMuteBtn.addEventListener('click', toggleMute);
+
+      miniCollapseBtn.addEventListener('click', () => {
+        state.miniCollapsed = !state.miniCollapsed;
+        miniPlayerBody.classList.toggle('hidden', state.miniCollapsed);
+        miniCollapseIcon.className = state.miniCollapsed ? 'fa-solid fa-chevron-left' : 'fa-solid fa-chevron-right';
+        miniPlayer.classList.toggle('pr-3', !state.miniCollapsed);
+        miniPlayer.classList.toggle('pr-2', state.miniCollapsed);
+      });
+
+      progressInput.addEventListener('input', () => {
+        const pct = parseFloat(progressInput.value) / 100;
+        if (useSynthFallback) {
+          synthTime = Math.floor(pct * SYNTH_DURATION);
+          const f = formatSec(synthTime);
+          currentTimeEl.textContent = f;
+          miniTimeEl.textContent = f;
+        } else if (audioEl.duration) {
+          audioEl.currentTime = pct * audioEl.duration;
+        }
+      });
+
+      // 60fps GPU-Scaled Audio Spectrum Loop (Zero layout reflow!)
+      function updateSpectrumLoop() {
+        const t = performance.now() * 0.0055;
+        if (isPlaying && analyser && freqData && !useSynthFallback) {
+          analyser.getByteFrequencyData(freqData);
+          for (let i = 0; i < BAR_COUNT; i++) {
+            const val = freqData[i % freqData.length] || 0;
+            const sy = Math.max(0.18, val / 255);
+            eqBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
+          }
+          for (let i = 0; i < MINI_BARS; i++) {
+            const val = freqData[(i * 2) % freqData.length] || 0;
+            const sy = Math.max(0.2, val / 255);
+            miniBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
+          }
+        } else {
+          for (let i = 0; i < BAR_COUNT; i++) {
+            const sy = isPlaying
+              ? 0.24 + Math.abs(Math.sin(t + i * 0.52)) * 0.65 + Math.abs(Math.cos(t * 1.3 - i * 0.3)) * 0.12
+              : 0.18 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 0.22;
+            eqBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
+          }
+          for (let i = 0; i < MINI_BARS; i++) {
+            const sy = isPlaying
+              ? 0.25 + Math.abs(Math.sin(t * 1.1 + i * 0.7)) * 0.75
+              : 0.22;
+            miniBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
+          }
+        }
+        requestAnimationFrame(updateSpectrumLoop);
+      }
+      requestAnimationFrame(updateSpectrumLoop);
+
+      /* -------------------------------------------------------
+         8. PORTAL OVERLAY <-> MAIN SCREEN TRANSITION
       -------------------------------------------------------- */
       const portalScreen = document.getElementById('portal-screen');
       const mainScreen = document.getElementById('main-bio-screen');
       const enterBioBtn = document.getElementById('enter-bio-btn');
       const backPortalBtn = document.getElementById('back-portal-btn');
 
-      function switchScreen(showMain) {
-        const updateDOM = () => {
-          if (showMain) {
-            portalScreen.classList.add('screen-hidden');
-            portalScreen.classList.remove('screen-fade-in');
-            mainScreen.classList.remove('screen-hidden');
-            void mainScreen.offsetWidth;
-            mainScreen.classList.add('screen-fade-in');
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          } else {
-            mainScreen.classList.add('screen-hidden');
-            mainScreen.classList.remove('screen-fade-in');
-            portalScreen.classList.remove('screen-hidden');
-            void portalScreen.offsetWidth;
-            portalScreen.classList.add('screen-fade-in');
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          }
-        };
+      function enterMainBio() {
+        portalScreen.classList.add('portal-dismissed');
+        mainScreen.classList.remove('main-obscured');
+        miniPlayer.classList.remove('mini-hidden');
+        // Trigger background music automatically on user click (bypasses browser autoplay block)
+        startMusicPlayback();
+      }
 
-        if (document.startViewTransition && !prefersReducedMotion.matches) {
-          document.startViewTransition(updateDOM);
-        } else {
-          updateDOM();
-        }
+      function returnToPortal() {
+        portalScreen.classList.remove('portal-dismissed');
+        mainScreen.classList.add('main-obscured');
+        miniPlayer.classList.add('mini-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       enterBioBtn.addEventListener('click', () => {
         const rect = enterBioBtn.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '🚁', '🚀', '💫'], 12);
-        switchScreen(true);
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '🎵', '🚁', '💫'], 12);
+        enterMainBio();
       });
 
-      backPortalBtn.addEventListener('click', () => switchScreen(false));
+      backPortalBtn.addEventListener('click', returnToPortal);
 
       document.getElementById('portal-nobita-peek').addEventListener('click', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
@@ -2693,7 +3147,7 @@
       });
 
       /* -------------------------------------------------------
-         8. THEME & LANGUAGE SWITCHING
+         9. THEME & LANGUAGE SWITCHING
       -------------------------------------------------------- */
       function applyTheme(idx, announce = false) {
         state.themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
@@ -2746,7 +3200,7 @@
       });
 
       /* -------------------------------------------------------
-         9. REAL-TIME VIETNAM CLOCK & GREETING
+         10. REAL-TIME VIETNAM CLOCK & GREETING
       -------------------------------------------------------- */
       const vnClockEl = document.getElementById('vn-clock');
       const greetingPillEl = document.getElementById('time-greeting-pill');
@@ -2786,7 +3240,7 @@
       setInterval(updateClockAndGreeting, 1000);
 
       /* -------------------------------------------------------
-         10. TYPEWRITER EFFECT
+         11. TYPEWRITER EFFECT
       -------------------------------------------------------- */
       const typewriterEl = document.getElementById('typewriter-text');
       let twTimer = null;
@@ -2819,22 +3273,22 @@
             twTimer = setTimeout(tickTypewriter, 1900);
             return;
           }
-          twTimer = setTimeout(tickTypewriter, 50);
+          twTimer = setTimeout(tickTypewriter, 48);
         } else {
           twCharIdx--;
           typewriterEl.textContent = current.slice(0, twCharIdx);
           if (twCharIdx <= 0) {
             twDeleting = false;
             twPhraseIdx = (twPhraseIdx + 1) % phrases.length;
-            twTimer = setTimeout(tickTypewriter, 350);
+            twTimer = setTimeout(tickTypewriter, 340);
             return;
           }
-          twTimer = setTimeout(tickTypewriter, 25);
+          twTimer = setTimeout(tickTypewriter, 24);
         }
       }
 
       /* -------------------------------------------------------
-         11. HEART COUNTER, VISITOR STATS & SPARKLE BURST
+         12. HEART COUNTER, VISITOR STATS & SPARKLE BURST
       -------------------------------------------------------- */
       const heartBtn = document.getElementById('heart-btn');
       const heartCountEl = document.getElementById('heart-count');
@@ -2855,229 +3309,8 @@
 
       document.getElementById('sparkle-burst-btn').addEventListener('click', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '⭐', '🌟', '💫'], 14);
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['✨', '⭐', '🌟', '💫'], 12);
       });
-
-      /* -------------------------------------------------------
-         12. MUSIC PLAYER + AUDIO SPECTRUM + SYNTH FALLBACK
-      -------------------------------------------------------- */
-      const audioEl = document.getElementById('bg-audio');
-      const playPauseBtn = document.getElementById('play-pause-btn');
-      const playIcon = document.getElementById('play-icon');
-      const muteBtn = document.getElementById('mute-btn');
-      const muteIcon = document.getElementById('mute-icon');
-      const progressInput = document.getElementById('music-progress');
-      const currentTimeEl = document.getElementById('music-current');
-      const durationTimeEl = document.getElementById('music-duration');
-      const vinylDisc = document.getElementById('vinyl-disc');
-      const marqueeEl = document.getElementById('music-marquee');
-      const spectrumWrap = document.getElementById('audio-spectrum');
-      const musicTitleEl = document.getElementById('music-title');
-      const musicModeBadge = document.getElementById('music-mode-badge');
-
-      const BAR_COUNT = 16;
-      const eqBars = [];
-      for (let i = 0; i < BAR_COUNT; i++) {
-        const bar = document.createElement('span');
-        bar.className = 'eq-bar';
-        bar.style.height = '4px';
-        spectrumWrap.appendChild(bar);
-        eqBars.push(bar);
-      }
-
-      let isPlaying = false;
-      let isMuted = false;
-      let useSynthFallback = false;
-      let audioCtx = null;
-      let analyser = null;
-      let freqData = null;
-      let synthTimer = null;
-      let synthTime = 0;
-      const SYNTH_DURATION = 60;
-
-      const formatSec = (s) => {
-        if (!Number.isFinite(s) || s < 0) return '0:00';
-        const m = Math.floor(s / 60);
-        const sec = Math.floor(s % 60);
-        return `${m}:${sec < 10 ? '0' : ''}${sec}`;
-      };
-
-      audioEl.addEventListener('loadedmetadata', () => {
-        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
-          durationTimeEl.textContent = formatSec(audioEl.duration);
-          useSynthFallback = false;
-          musicModeBadge.classList.add('hidden');
-        }
-      });
-
-      audioEl.addEventListener('error', () => {
-        useSynthFallback = true;
-        durationTimeEl.textContent = formatSec(SYNTH_DURATION);
-        musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
-        musicModeBadge.classList.remove('hidden');
-      });
-
-      audioEl.addEventListener('timeupdate', () => {
-        if (useSynthFallback) return;
-        const dur = audioEl.duration || 60;
-        const cur = audioEl.currentTime || 0;
-        currentTimeEl.textContent = formatSec(cur);
-        durationTimeEl.textContent = formatSec(dur);
-        progressInput.value = ((cur / dur) * 100).toFixed(1);
-      });
-
-      function ensureAudioContext() {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        return audioCtx;
-      }
-
-      function setupRealAnalyser() {
-        if (window.location.protocol === 'file:') return;
-        const ctx = ensureAudioContext();
-        if (!ctx || analyser) return;
-        try {
-          const src = ctx.createMediaElementSource(audioEl);
-          analyser = ctx.createAnalyser();
-          analyser.fftSize = 64;
-          src.connect(analyser);
-          analyser.connect(ctx.destination);
-          freqData = new Uint8Array(analyser.frequencyBinCount);
-        } catch {
-          analyser = null;
-        }
-      }
-
-      function playSynthStep() {
-        if (!isPlaying || !useSynthFallback) return;
-        const ctx = ensureAudioContext();
-        if (!ctx || isMuted) return;
-        const chords = [
-          [261.63, 329.63, 392.0, 493.88],
-          [220.0, 261.63, 329.63, 392.0],
-          [174.61, 220.0, 261.63, 349.23],
-          [196.0, 246.94, 293.66, 392.0]
-        ];
-        const chord = chords[Math.floor(synthTime / 2) % chords.length];
-        const now = ctx.currentTime;
-        chord.forEach((freq) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.028, now + 0.25);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.85);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 1.9);
-        });
-      }
-
-      function playNobitaChime() {
-        if (isMuted) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        const now = ctx.currentTime;
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.055);
-          gain.gain.exponentialRampToValueAtTime(0.04, now + idx * 0.055 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.055 + 0.22);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.055);
-          osc.stop(now + idx * 0.055 + 0.24);
-        });
-      }
-
-      function setPlayingUI(playing) {
-        isPlaying = playing;
-        playIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play ml-0.5';
-        vinylDisc.classList.toggle('playing', playing);
-        marqueeEl.classList.toggle('paused', !playing);
-      }
-
-      playPauseBtn.addEventListener('click', async () => {
-        if (isPlaying) {
-          setPlayingUI(false);
-          if (!useSynthFallback) audioEl.pause();
-          clearInterval(synthTimer);
-          return;
-        }
-
-        setPlayingUI(true);
-        if (!useSynthFallback) {
-          setupRealAnalyser();
-          try {
-            await audioEl.play();
-            return;
-          } catch {
-            useSynthFallback = true;
-            durationTimeEl.textContent = formatSec(SYNTH_DURATION);
-            musicTitleEl.textContent = 'Cosmic Lo-Fi Chill';
-            musicModeBadge.classList.remove('hidden');
-          }
-        }
-
-        playSynthStep();
-        clearInterval(synthTimer);
-        synthTimer = setInterval(() => {
-          if (!isPlaying) return;
-          synthTime = (synthTime + 1) % SYNTH_DURATION;
-          currentTimeEl.textContent = formatSec(synthTime);
-          progressInput.value = ((synthTime / SYNTH_DURATION) * 100).toFixed(1);
-          if (synthTime % 2 === 0) playSynthStep();
-        }, 1000);
-      });
-
-      muteBtn.addEventListener('click', () => {
-        isMuted = !isMuted;
-        audioEl.muted = isMuted;
-        muteIcon.className = isMuted ? 'fa-solid fa-volume-xmark text-rose-400' : 'fa-solid fa-volume-high';
-      });
-
-      progressInput.addEventListener('input', () => {
-        const pct = parseFloat(progressInput.value) / 100;
-        if (useSynthFallback) {
-          synthTime = Math.floor(pct * SYNTH_DURATION);
-          currentTimeEl.textContent = formatSec(synthTime);
-        } else if (audioEl.duration) {
-          audioEl.currentTime = pct * audioEl.duration;
-        }
-      });
-
-      function updateSpectrumLoop() {
-        const t = performance.now() * 0.005;
-        if (isPlaying && analyser && freqData && !useSynthFallback) {
-          analyser.getByteFrequencyData(freqData);
-          for (let i = 0; i < BAR_COUNT; i++) {
-            const val = freqData[i % freqData.length] || 0;
-            const h = Math.max(4, Math.round((val / 255) * 24));
-            eqBars[i].style.height = `${h}px`;
-          }
-        } else {
-          for (let i = 0; i < BAR_COUNT; i++) {
-            const h = isPlaying
-              ? Math.round(5 + Math.abs(Math.sin(t + i * 0.52)) * 16 + Math.abs(Math.cos(t * 1.4 - i * 0.3)) * 5)
-              : Math.round(4 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 5);
-            eqBars[i].style.height = `${h}px`;
-          }
-        }
-        requestAnimationFrame(updateSpectrumLoop);
-      }
-      requestAnimationFrame(updateSpectrumLoop);
 
       /* -------------------------------------------------------
          13. COPY BUTTONS, SHARE, VCARD DOWNLOAD
@@ -3105,7 +3338,7 @@
             });
             return;
           } catch {
-            // Fallback to clipboard
+            // Fallback
           }
         }
         copyText(url, 'Bio Link');
@@ -3172,12 +3405,12 @@
         dmInput.value = '';
 
         const rect = dmForm.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width * 0.85, rect.top + rect.height / 2, ['💌', '✨', '🚀', '💙'], 11);
+        spawnParticles(rect.left + rect.width * 0.85, rect.top + rect.height / 2, ['💌', '✨', '🚀', '💙'], 10);
         showToast(I18N[state.lang].toastDmSent);
       });
 
       /* -------------------------------------------------------
-         15. CURRENT MOOD & FULL-ANIMATED NOBITA INTERACTION
+         15. CURRENT MOOD & NOBITA INTERACTION
       -------------------------------------------------------- */
       const moodBtn = document.getElementById('mood-card-btn');
       const moodIconBox = document.getElementById('mood-icon-box');
@@ -3201,6 +3434,7 @@
 
       const nobitaCard = document.getElementById('nobita-card');
       const nobitaSvg = document.getElementById('nobita-svg');
+      const nobitaGif = document.getElementById('nobita-gif-img');
       const nobitaEyesNormal = document.getElementById('nobita-eyes-normal');
       const nobitaEyesHappy = document.getElementById('nobita-eyes-happy');
       const nobitaMouth = document.getElementById('nobita-mouth');
@@ -3229,32 +3463,33 @@
         state.nobitaTaps += 1;
         nobitaTapCount.textContent = String(state.nobitaTaps);
 
-        // Toggle cheering animation + happy eyes + big smile
-        nobitaSvg.classList.remove('nobita-cheering');
-        void nobitaSvg.offsetWidth;
-        nobitaSvg.classList.add('nobita-cheering');
+        const activeVisual = !nobitaGif.classList.contains('hidden') ? nobitaGif : nobitaSvg;
+        activeVisual.classList.remove('nobita-cheering');
+        requestAnimationFrame(() => activeVisual.classList.add('nobita-cheering'));
 
-        nobitaEyesNormal.classList.add('hidden');
-        nobitaEyesHappy.classList.remove('hidden');
-        nobitaMouth.setAttribute('d', 'M62 67 Q70 77 78 67 Z');
-        nobitaMouth.setAttribute('fill', '#f43f5e');
+        if (activeVisual === nobitaSvg) {
+          nobitaEyesNormal.classList.add('hidden');
+          nobitaEyesHappy.classList.remove('hidden');
+          nobitaMouth.setAttribute('d', 'M62 67 Q70 77 78 67 Z');
+          nobitaMouth.setAttribute('fill', '#f43f5e');
 
-        clearTimeout(nobitaMoodTimer);
-        nobitaMoodTimer = setTimeout(() => {
-          nobitaEyesHappy.classList.add('hidden');
-          nobitaEyesNormal.classList.remove('hidden');
-          nobitaMouth.setAttribute('d', 'M64 69 Q70 74 76 69');
-          nobitaMouth.setAttribute('fill', 'none');
-        }, 1250);
+          clearTimeout(nobitaMoodTimer);
+          nobitaMoodTimer = setTimeout(() => {
+            nobitaEyesHappy.classList.add('hidden');
+            nobitaEyesNormal.classList.remove('hidden');
+            nobitaMouth.setAttribute('d', 'M64 69 Q70 74 76 69');
+            nobitaMouth.setAttribute('fill', 'none');
+          }, 1250);
+        }
 
         const lines = NOBITA_LINES[state.lang];
         nobitaCaption.textContent = lines[state.nobitaTaps % lines.length];
 
-        const rect = nobitaSvg.getBoundingClientRect();
+        const rect = activeVisual.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        spawnShockwave(cx, cy, 130);
-        spawnParticles(cx, cy, ['🚁', '🔔', '✨', '💖', '⭐', '🚀'], 14);
+        spawnShockwave(cx, cy, 120);
+        spawnParticles(cx, cy, ['🚁', '🔔', '✨', '💖', '⭐', '🚀'], 12);
         playNobitaChime();
       }
 
@@ -3334,7 +3569,6 @@
         copyText(modalBioUrlText.textContent, 'Bio URL');
       });
 
-      // Photo Gallery Modal
       const galleryModal = document.getElementById('gallery-modal');
       const galleryMainImg = document.getElementById('gallery-main-img');
       const galleryCaption = document.getElementById('gallery-caption');
@@ -3342,8 +3576,8 @@
       const galleryThumbs = document.getElementById('gallery-thumbs');
 
       const GALLERY_ITEMS = [
-        { src: 'cover.jpg', fallback: FALLBACK_COVER, captionVi: 'Đêm vũ trụ & Bình yên ✨', captionEn: 'Cosmic Night & Peace ✨' },
-        { src: 'avatar.jpg', fallback: FALLBACK_AVATAR, captionVi: 'Nguyễn An • @nobito_an', captionEn: 'Nguyễn An • @nobito_an' },
+        { src: MEDIA_CONFIG.coverUrl, fallback: FALLBACK_COVER, captionVi: 'Đêm vũ trụ & Bình yên ✨', captionEn: 'Cosmic Night & Peace ✨' },
+        { src: MEDIA_CONFIG.avatarUrl, fallback: FALLBACK_AVATAR, captionVi: 'Nguyễn An • @nobito_an', captionEn: 'Nguyễn An • @nobito_an' },
         { src: 'photo1.jpg', fallback: FALLBACK_GALLERY_NEON, captionVi: 'Midnight City Vibes 🌃', captionEn: 'Midnight City Vibes 🌃' },
         { src: 'photo2.jpg', fallback: FALLBACK_GALLERY_LOFI, captionVi: 'Code & Lo-Fi Chill 🎧', captionEn: 'Code & Lo-Fi Chill 🎧' }
       ];
@@ -3422,53 +3656,66 @@
       });
 
       /* -------------------------------------------------------
-         17. 3D TILT + TOUCH SPRING INTERACTION ON ALL CARDS
+         17. 60FPS rAF-THROTTLED 3D TILT ENGINE
       -------------------------------------------------------- */
       function initInteractiveTilt() {
         document.querySelectorAll('[data-tilt]').forEach((card) => {
           const maxAngle = parseFloat(card.dataset.tiltMax || '8');
+          let rafPending = false;
+          let lastX = 0;
+          let lastY = 0;
+          let lastScale = 1.015;
 
-          const applyTilt = (clientX, clientY, scale = 1.018) => {
+          const updateTilt = () => {
+            rafPending = false;
             if (prefersReducedMotion.matches) return;
             const rect = card.getBoundingClientRect();
-            const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-            const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+            const px = Math.max(0, Math.min(1, (lastX - rect.left) / rect.width));
+            const py = Math.max(0, Math.min(1, (lastY - rect.top) / rect.height));
             const rotY = (px - 0.5) * maxAngle * 2;
             const rotX = (0.5 - py) * maxAngle * 2;
             card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
             card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+            card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${lastScale}, ${lastScale}, 1)`;
           };
 
           card.addEventListener('pointermove', (e) => {
-            if (e.pointerType === 'mouse') applyTilt(e.clientX, e.clientY, 1.018);
-          });
+            if (e.pointerType !== 'mouse') return;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            lastScale = 1.015;
+            if (!rafPending) {
+              rafPending = true;
+              requestAnimationFrame(updateTilt);
+            }
+          }, { passive: true });
 
           card.addEventListener('pointerdown', (e) => {
             card.classList.add('touch-active');
-            applyTilt(e.clientX, e.clientY, 0.985);
-            if (!prefersReducedMotion.matches) {
-              card.classList.remove('tap-spring');
-              void card.offsetWidth;
-              card.classList.add('tap-spring');
+            lastX = e.clientX;
+            lastY = e.clientY;
+            lastScale = 0.985;
+            if (!rafPending) {
+              rafPending = true;
+              requestAnimationFrame(updateTilt);
             }
-          });
+          }, { passive: true });
 
           const resetTilt = () => {
             card.classList.remove('touch-active');
             card.style.transform = '';
           };
 
-          card.addEventListener('pointerup', resetTilt);
-          card.addEventListener('pointercancel', resetTilt);
-          card.addEventListener('pointerleave', resetTilt);
+          card.addEventListener('pointerup', resetTilt, { passive: true });
+          card.addEventListener('pointercancel', resetTilt, { passive: true });
+          card.addEventListener('pointerleave', resetTilt, { passive: true });
         });
       }
 
       /* -------------------------------------------------------
          18. BOOTSTRAP
       -------------------------------------------------------- */
-      attachImageFallbacks();
+      applyMediaConfigAndFallbacks();
       applyTheme(state.themeIdx, false);
       applyLanguage(state.lang, false);
       renderCounts();
