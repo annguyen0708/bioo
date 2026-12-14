@@ -1101,20 +1101,22 @@
           </div>
         </section>
 
-        <!-- GÓC NUÔI NGƯỜI (QR Thanh Toán 3D + Parallax + Glare) -->
+        <!-- GÓC NUÔI NGƯỜI (QR Thanh Toán 3D + Perspective 1000px + Glare) -->
         <section
           id="donate-card"
           data-tilt
-          data-tilt-max="12"
-          class="glass-bento glare-sweep rounded-2xl p-3.5 border-amber-400/45 bg-gradient-to-br from-amber-500/16 via-[#12192d]/88 to-orange-500/12 relative group cursor-pointer shadow-[0_14px_38px_-10px_rgba(245,158,11,0.3)]"
+          data-tilt-max="14"
+          data-tilt-shadow="amber"
+          style="perspective: 1000px; transform-style: preserve-3d;"
+          class="glass-bento glare-sweep rounded-2xl p-3.5 border-amber-400/50 bg-gradient-to-br from-amber-500/18 via-[#12192d]/88 to-orange-500/14 relative group cursor-pointer shadow-[0_18px_42px_-10px_rgba(245,158,11,0.34)]"
         >
-          <div class="flex items-stretch gap-3" style="transform-style: preserve-3d;">
-            <!-- 3D QR Frame -->
-            <div class="parallax-md relative w-[96px] sm:w-[104px] rounded-xl overflow-hidden border-2 border-amber-300/65 bg-white shrink-0 shadow-[0_10px_24px_rgba(251,191,36,0.35)]">
+          <div class="flex items-stretch gap-3.5" style="transform-style: preserve-3d;">
+            <!-- 3D QR Frame (Em bé hoodie vàng, không chữ) -->
+            <div data-parallax-depth="24" data-parallax-z="32" class="relative w-[108px] sm:w-[114px] rounded-2xl overflow-hidden border-2 border-amber-300/75 bg-white shrink-0 shadow-[0_12px_28px_rgba(251,191,36,0.38)]">
               <img
                 id="donate-qr-thumb"
                 src="qr.jpg"
-                alt="Mã VietQR MBBank NGUYEN VAN AN 0333055067"
+                alt="Mã QR thanh toán 3D"
                 data-fallback="qr"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
@@ -1124,38 +1126,24 @@
               </span>
             </div>
 
-            <div class="parallax-sm flex-1 min-w-0 flex flex-col justify-between">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
-                    <span>🍚</span>
-                    <span data-i18n="donateBadge">GÓC NUÔI NGƯỜI</span>
-                  </span>
-                  <h3 class="mt-1.5 text-[13px] font-extrabold text-white leading-snug" data-i18n="donateTitle">
-                    Ủng hộ cho Nguyễn An ít lúa 🍚
-                  </h3>
-                </div>
-
-                <!-- Sticker Nobita QR -->
-                <div class="parallax-lg w-12 h-12 rounded-xl overflow-hidden border border-amber-300/50 bg-white shrink-0 shadow-md flex items-center justify-center group-hover:scale-110 transition-transform" title="Nobita QR Sticker">
-                  <img
-                    id="donate-gif-img"
-                    src="nobita-qr.jpg"
-                    alt="Sticker Nobita ủng hộ Nguyễn An"
-                    data-fallback="donateGif"
-                    class="w-full h-full object-cover"
-                  />
-                </div>
+            <div data-parallax-depth="12" data-parallax-z="18" class="flex-1 min-w-0 flex flex-col justify-between">
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold tracking-wide uppercase">
+                  <span>🍚</span>
+                  <span data-i18n="donateBadge">GÓC NUÔI NGƯỜI</span>
+                </span>
+                <h3 class="mt-1.5 text-[13px] font-extrabold text-white leading-snug" data-i18n="donateTitle">
+                  Ủng hộ cho Nguyễn An ít lúa 🍚
+                </h3>
+                <p class="mt-1 text-[11px] text-slate-300 leading-snug" data-i18n="donateDesc">
+                  Chạm vào để phóng to mã VietQR / MBBank
+                </p>
               </div>
-
-              <p class="mt-1 text-[11px] text-slate-300 leading-snug" data-i18n="donateDesc">
-                Chạm vào để phóng to mã VietQR / MBBank
-              </p>
 
               <button
                 id="open-vietqr-btn"
                 type="button"
-                class="mt-2 w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
+                class="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/25 active:scale-95 transition-all cursor-pointer"
               >
                 <span data-i18n="openQrBtn">Mở mã QR</span>
                 <span>💛</span>
@@ -1554,40 +1542,46 @@
             role="button"
             tabindex="0"
             data-tilt
-            data-tilt-max="11"
-            aria-label="Nhân vật Nobita 3D, bấm để chuyển đổi giữa ảnh tĩnh và ảnh động"
-            class="glass-bento glare-sweep neon-rim rounded-2xl p-4 sm:p-5 relative cursor-pointer select-none border-sky-400/45 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group shadow-[0_20px_50px_-14px_rgba(56,189,248,0.35)]"
+            data-tilt-max="13"
+            data-tilt-shadow="sky"
+            style="perspective: 1000px; transform-style: preserve-3d;"
+            aria-label="Nhân vật Nobita 3D Parallax, bấm để chuyển đổi giữa ảnh tĩnh và ảnh động"
+            class="glass-bento glare-sweep neon-rim rounded-2xl p-4 sm:p-5 relative cursor-pointer select-none border-sky-400/45 bg-gradient-to-r from-[#0a1c3f]/95 via-[#132957]/90 to-[#251340]/95 group shadow-[0_20px_50px_-14px_rgba(56,189,248,0.38)]"
           >
-            <svg class="absolute inset-0 w-full h-full pointer-events-none rounded-2xl" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="24" y="18" width="84" height="124" rx="10" fill="rgba(236, 72, 153, 0.14)" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
-              <rect x="33" y="27" width="66" height="106" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#fbbf24" stroke-width="1"/>
-              <circle cx="88" cy="82" r="4" fill="#fde047"/>
-              <path d="M140 132 Q 330 35 630 105" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.4" stroke-dasharray="5 5"/>
-              <path d="M110 38 Q 360 120 630 36" fill="none" stroke="rgba(250,204,21,0.28)" stroke-width="1.2"/>
-            </svg>
+            <!-- Parallax Layer 1: Background Orbit & Balloons -->
+            <div data-parallax-depth="36" data-parallax-z="12" class="absolute inset-0 pointer-events-none rounded-2xl overflow-hidden" aria-hidden="true">
+              <svg class="w-full h-full" viewBox="0 0 640 160" preserveAspectRatio="none">
+                <rect x="24" y="18" width="84" height="124" rx="10" fill="rgba(236, 72, 153, 0.14)" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="33" y="27" width="66" height="106" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#fbbf24" stroke-width="1"/>
+                <circle cx="88" cy="82" r="4" fill="#fde047"/>
+                <path d="M140 132 Q 330 35 630 105" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <path d="M110 38 Q 360 120 630 36" fill="none" stroke="rgba(250,204,21,0.28)" stroke-width="1.2"/>
+              </svg>
+              <span class="absolute top-2.5 right-24 text-lg opacity-80 animate-bounce" style="animation-duration: 3.1s;">🎈</span>
+              <span class="absolute bottom-2.5 right-36 text-sm opacity-75 animate-bounce" style="animation-duration: 2.5s;">🎈</span>
+            </div>
 
             <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4" style="transform-style: preserve-3d;">
               <div class="flex items-center gap-4" style="transform-style: preserve-3d;">
-                <div class="parallax-lg relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border-2 border-sky-300/45 flex items-center justify-center shrink-0 shadow-[0_12px_28px_rgba(56,189,248,0.4)] nobita-hover-shake overflow-hidden">
-                  <!-- 1. Static Nobita Image (Default initial view) -->
+                <div data-parallax-depth="28" data-parallax-z="42" class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/25 via-indigo-500/20 to-amber-400/20 border-2 border-sky-300/50 flex items-center justify-center shrink-0 shadow-[0_14px_30px_rgba(56,189,248,0.42)] nobita-hover-shake overflow-hidden">
+                  <!-- 1. Static Nobita Image (nobita-static.png) -->
                   <img
                     id="nobita-static-img"
-                    src="nobita-static.jpg"
+                    src="nobita-static.png"
                     alt="Nobita ảnh tĩnh"
                     class="w-full h-full object-cover"
                   />
 
-                  <!-- 2. Custom Nobita GIF (Shown when toggled to Animated & file exists) -->
+                  <!-- 2. Custom Nobita GIF (nobita-animated.gif) -->
                   <img
                     id="nobita-gif-img"
-                    src="nobita.gif"
+                    src="nobita-animated.gif"
                     alt="Nobita ảnh động"
                     class="hidden w-full h-full object-cover"
                   />
 
-                  <!-- 3. Built-in Full-Animated Nobita SVG (Shown when toggled to Animated if no nobita.gif) -->
+                  <!-- 3. Built-in Full-Animated Nobita SVG (Shown when toggled to Animated if nobita-animated.gif is not added yet) -->
                   <svg id="nobita-svg" class="hidden w-20 h-20 nobita-idle-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" viewBox="0 0 140 140" aria-hidden="true">
-                  <svg id="nobita-svg" class="w-20 h-20 nobita-idle-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" viewBox="0 0 140 140" aria-hidden="true">
                     <g>
                       <rect x="68.5" y="15" width="3" height="12" rx="1.5" fill="#fbbf24"/>
                       <ellipse cx="70" cy="15" rx="22" ry="3.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" class="takecopter-blade"/>
@@ -1640,7 +1634,7 @@
                   </span>
                 </div>
 
-                <div class="text-left parallax-md">
+                <div data-parallax-depth="16" data-parallax-z="26" class="text-left">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/25 border border-sky-300/40 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider">
                     <span>🚁</span>
                     <span id="nobita-mode-badge">STATIC • BẤM BẬT ẢNH ĐỘNG</span>
@@ -1655,7 +1649,7 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0 parallax-sm">
+              <div data-parallax-depth="10" data-parallax-z="20" class="flex items-center gap-2 shrink-0">
                 <button
                   id="nobita-zoom-btn"
                   type="button"
@@ -1983,8 +1977,8 @@
         data-tilt-max="10"
         class="glare-sweep rounded-2xl overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#2e1065] border-2 border-sky-300/40 p-4 flex items-center justify-center aspect-square max-w-[290px] mx-auto cursor-pointer shadow-2xl"
       >
-        <img id="nobita-modal-static" src="nobita-static.jpg" alt="Nobita tĩnh" class="w-full h-full object-contain rounded-xl" />
-        <img id="nobita-modal-gif" src="nobita.gif" alt="Nobita động" class="hidden w-full h-full object-contain rounded-xl" />
+        <img id="nobita-modal-static" src="nobita-static.png" alt="Nobita tĩnh" class="w-full h-full object-contain rounded-xl" />
+        <img id="nobita-modal-gif" src="nobita-animated.gif" alt="Nobita động" class="hidden w-full h-full object-contain rounded-xl" />
         <div id="nobita-modal-svg-wrap" class="hidden w-48 h-48 flex items-center justify-center"></div>
       </div>
 
@@ -2035,24 +2029,23 @@
          -> Bạn chỉ cần thay đường dẫn file hoặc dán link URL vào đây!
       ======================================================== */
       const MEDIA_CONFIG = {
-        // 1. Link file nhạc nền "Give Me Your Love" (.mp3) — đặt file music.mp3 cùng thư mục hoặc dán URL .mp3 trực tiếp vào đây
-        musicUrl: 'music.mp3',
+        // 1. Đường dẫn file nhạc "Give Me Your Love" (.mp3) — đặt file cùng thư mục hoặc dán link URL .mp3 trực tiếp vào đây
+        musicUrl: 'give-me-your-love.mp3',
         musicTitle: 'Give Me Your Love',
         musicSubtitle: '🎵 Give Me Your Love • @nobito_an vibes ✨',
         musicCoverUrl: 'avatar.jpg',
 
-        // 2. Link ảnh / sticker ở mục "Góc Nuôi Người" (có thể đổi thành link .gif/.webp riêng của bạn)
-        donateGifUrl: 'nobita-qr.jpg',
+        // 2. Đường dẫn mã QR thanh toán 3D (em bé hoodie vàng) ở khối "Góc Nuôi Người"
+        qrUrl: 'qr.jpg',
+        nobitaQrUrl: 'qr.jpg',
 
-        // 3. Ảnh Nobita tĩnh mặc định & link ảnh Nobita động (.gif) khi bấm vào Nobita
-        mascotStaticUrl: 'nobita-static.jpg',
-        mascotGifUrl: 'nobita.gif',
+        // 3. Đường dẫn ảnh Nobita tĩnh (.png) & ảnh Nobita động (.gif) khi bấm vào Nobita
+        nobitaStaticUrl: 'nobita-static.png',
+        nobitaAnimatedUrl: 'nobita-animated.gif',
 
-        // 4. Ảnh đại diện, ảnh bìa, ảnh gallery & mã QR thanh toán 3D
+        // 4. Ảnh đại diện, ảnh bìa & ảnh bộ sưu tập
         avatarUrl: 'avatar.jpg',
         coverUrl: 'cover.jpg',
-        qrUrl: 'qr.jpg',
-        nobitaQrUrl: 'nobita-qr.jpg',
         extraPhotoUrl: 'photo1.jpg'
       };
 
@@ -2212,11 +2205,8 @@
         const dlQr = document.getElementById('download-qr-link');
         if (dlQr) dlQr.href = MEDIA_CONFIG.qrUrl;
 
-        const donateGifEl = document.getElementById('donate-gif-img');
-        if (donateGifEl) donateGifEl.src = MEDIA_CONFIG.donateGifUrl;
-
         const nobitaStaticEl = document.getElementById('nobita-static-img');
-        if (nobitaStaticEl) nobitaStaticEl.src = MEDIA_CONFIG.mascotStaticUrl;
+        if (nobitaStaticEl) nobitaStaticEl.src = MEDIA_CONFIG.nobitaStaticUrl;
 
         const modalNobitaQr = document.getElementById('modal-nobita-qr-img');
         if (modalNobitaQr) modalNobitaQr.src = MEDIA_CONFIG.nobitaQrUrl;
@@ -2231,14 +2221,13 @@
           nobitaGifEl.onerror = () => {
             nobitaGifEl.dataset.gifLoaded = '0';
           };
-          nobitaGifEl.src = MEDIA_CONFIG.mascotGifUrl;
+          nobitaGifEl.src = MEDIA_CONFIG.nobitaAnimatedUrl;
         }
 
         const map = {
           avatar: FALLBACK_AVATAR,
           cover: FALLBACK_COVER,
           qr: FALLBACK_QR_CARD,
-          donateGif: FALLBACK_DONATE_GIF,
           neon: FALLBACK_GALLERY_NEON,
           lofi: FALLBACK_GALLERY_LOFI
         };
@@ -3660,10 +3649,11 @@
         }
 
         // Modal Viewer state
+        nobitaModalStatic.src = MEDIA_CONFIG.nobitaStaticUrl;
         nobitaModalStatic.classList.toggle('hidden', nobitaAnimatedMode);
         if (nobitaAnimatedMode) {
           if (hasGif) {
-            nobitaModalGif.src = MEDIA_CONFIG.mascotGifUrl;
+            nobitaModalGif.src = MEDIA_CONFIG.nobitaAnimatedUrl;
             nobitaModalGif.classList.remove('hidden');
             nobitaModalSvgWrap.classList.add('hidden');
           } else {
@@ -3885,11 +3875,13 @@
       });
 
       /* -------------------------------------------------------
-         17. 60FPS rAF-THROTTLED 3D TILT + PARALLAX ENGINE
+         17. 60FPS rAF-THROTTLED 3D TILT + PARALLAX + DYNAMIC SHADOW
       -------------------------------------------------------- */
       function initInteractiveTilt() {
         document.querySelectorAll('[data-tilt]').forEach((card) => {
           const maxAngle = parseFloat(card.dataset.tiltMax || '8');
+          const shadowKind = card.dataset.tiltShadow || '';
+          const parallaxNodes = Array.from(card.querySelectorAll('[data-parallax-depth]'));
           let rafPending = false;
           let lastX = 0;
           let lastY = 0;
@@ -3901,11 +3893,30 @@
             const rect = card.getBoundingClientRect();
             const px = Math.max(0, Math.min(1, (lastX - rect.left) / rect.width));
             const py = Math.max(0, Math.min(1, (lastY - rect.top) / rect.height));
-            const rotY = (px - 0.5) * maxAngle * 2;
-            const rotX = (0.5 - py) * maxAngle * 2;
+            const dx = px - 0.5;
+            const dy = py - 0.5;
+            const rotY = dx * maxAngle * 2;
+            const rotX = -dy * maxAngle * 2;
+
             card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
             card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-            card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${lastScale}, ${lastScale}, 1)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${lastScale}, ${lastScale}, 1)`;
+
+            // Dynamic shadow opposite to tilt angle
+            const sx = (-rotY * 1.6).toFixed(1);
+            const sy = (rotX * 1.6 + 18).toFixed(1);
+            if (shadowKind === 'amber') {
+              card.style.boxShadow = `${sx}px ${sy}px 44px -8px rgba(245, 158, 11, 0.44), 0 0 28px -4px rgba(251, 191, 36, 0.35)`;
+            } else if (shadowKind === 'sky') {
+              card.style.boxShadow = `${sx}px ${sy}px 48px -10px rgba(56, 189, 248, 0.45), 0 0 32px -4px rgba(129, 140, 248, 0.35)`;
+            }
+
+            // Layered 3D Parallax inside card
+            for (const node of parallaxNodes) {
+              const depth = parseFloat(node.dataset.parallaxDepth || '16');
+              const z = parseFloat(node.dataset.parallaxZ || '20');
+              node.style.transform = `translate3d(${(dx * depth).toFixed(1)}px, ${(dy * depth).toFixed(1)}px, ${z}px)`;
+            }
           };
 
           card.addEventListener('pointermove', (e) => {
@@ -3913,7 +3924,7 @@
             card.classList.add('tilting');
             lastX = e.clientX;
             lastY = e.clientY;
-            lastScale = 1.018;
+            lastScale = 1.02;
             if (!rafPending) {
               rafPending = true;
               requestAnimationFrame(updateTilt);
@@ -3934,6 +3945,10 @@
           const resetTilt = () => {
             card.classList.remove('touch-active', 'tilting');
             card.style.transform = '';
+            card.style.boxShadow = '';
+            for (const node of parallaxNodes) {
+              node.style.transform = '';
+            }
           };
 
           card.addEventListener('pointerup', resetTilt, { passive: true });
