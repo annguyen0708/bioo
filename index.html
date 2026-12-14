@@ -159,26 +159,76 @@
       -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
     }
 
-    /* GPU-Accelerated Cursor Glow Follower */
-    #cursor-glow {
+    /* Cyberpunk Custom Cursor (Desktop Pointer Only, 60fps GPU) */
+    #custom-cursor-dot,
+    #custom-cursor-ring {
       position: fixed;
       top: 0;
       left: 0;
-      width: 340px;
-      height: 340px;
-      margin-left: -170px;
-      margin-top: -170px;
-      border-radius: 9999px;
       pointer-events: none;
-      z-index: 1;
       opacity: 0;
-      background: radial-gradient(circle, var(--glow-3) 0%, var(--glow-2) 34%, transparent 70%);
       will-change: transform, opacity;
-      transform: translate3d(-500px, -500px, 0);
-      transition: opacity 0.35s ease;
+      transition: opacity 0.25s ease;
     }
 
-    /* Interactive Stars, Glowing Butterflies & Touch Shockwave Canvas */
+    #custom-cursor-dot {
+      z-index: 9999;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      margin-top: -4px;
+      border-radius: 9999px;
+      background: #e0f2fe;
+      box-shadow: 0 0 10px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.85);
+      transform: translate3d(-100px, -100px, 0);
+    }
+
+    #custom-cursor-ring {
+      z-index: 9998;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), inset 0 0 10px rgba(56, 189, 248, 0.12);
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.25s ease,
+                  width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease,
+                  background-color 0.22s ease;
+    }
+
+    #custom-cursor-ring.cursor-hover {
+      width: 50px;
+      height: 50px;
+      margin-left: -25px;
+      margin-top: -25px;
+      border-color: rgba(236, 72, 153, 0.95);
+      background-color: rgba(236, 72, 153, 0.08);
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.65), inset 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    #custom-cursor-ring.cursor-down {
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.75);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #custom-cursor-dot,
+      #custom-cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* Interactive Stars, Glowing Butterflies, Neon Ribbon & Shockwaves */
     #cosmic-canvas {
       position: fixed;
       inset: 0;
@@ -227,25 +277,28 @@
       pointer-events: none;
     }
 
-    /* Cyberpunk Neon Glassmorphism Cards (Optimized for 60fps) */
+    /* Cyberpunk Neon Glassmorphism + Border Mouse Spotlight (60fps) */
     .glass-bento {
-      background: linear-gradient(155deg, rgba(16, 23, 44, 0.78) 0%, rgba(10, 15, 30, 0.86) 100%);
+      background:
+        linear-gradient(155deg, rgba(16, 23, 44, 0.80) 0%, rgba(10, 15, 30, 0.88) 100%) padding-box,
+        radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.42), rgba(236, 72, 153, 0.25) 45%, rgba(255, 255, 255, 0.11) 80%) border-box;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      border: 1.5px solid transparent;
       box-shadow:
         0 16px 40px -16px rgba(0, 0, 0, 0.75),
         inset 0 1px 0 rgba(255, 255, 255, 0.11);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
                   box-shadow 0.25s ease;
     }
 
     .glass-bento:hover {
-      border-color: var(--border-accent);
+      background:
+        linear-gradient(155deg, rgba(18, 26, 50, 0.84) 0%, rgba(11, 17, 34, 0.90) 100%) padding-box,
+        radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.92), rgba(236, 72, 153, 0.65) 42%, rgba(255, 255, 255, 0.14) 80%) border-box;
       box-shadow:
         0 20px 44px -14px rgba(0, 0, 0, 0.82),
-        0 0 26px -6px var(--glow-1),
+        0 0 28px -6px var(--glow-1),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
@@ -649,7 +702,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      [data-tilt], #cursor-glow {
+      [data-tilt], #custom-cursor-dot, #custom-cursor-ring {
         transform: none !important;
       }
     }
@@ -677,7 +730,8 @@
     <div class="aurora-orb aurora-orb-2"></div>
   </div>
   <div class="spatial-grid" aria-hidden="true"></div>
-  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="custom-cursor-ring" aria-hidden="true"></div>
+  <div id="custom-cursor-dot" aria-hidden="true"></div>
   <canvas id="cosmic-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
@@ -1008,7 +1062,7 @@
               <span data-i18n="musicNowPlaying">ĐANG PHÁT NHẠC NỀN</span>
             </span>
             <span class="font-mono text-slate-400">
-              <span id="music-current">0:00</span> / <span id="music-duration">1:00</span>
+              <span id="music-current">0:00</span> / <span id="music-duration">0:00</span>
             </span>
           </div>
 
@@ -1028,7 +1082,6 @@
             <div class="min-w-0 flex-1">
               <div class="text-xs font-bold text-white truncate flex items-center gap-1.5">
                 <span id="music-title">Give Me Your Love</span>
-                <span id="music-mode-badge" class="hidden text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">SYNTH</span>
               </div>
               <div class="overflow-hidden w-full mt-0.5">
                 <div id="music-marquee" class="marquee-track paused text-[11px] text-sky-300/90">
@@ -1715,7 +1768,7 @@
 
     <div id="mini-player-body" class="min-w-0 flex-1 flex items-center gap-2">
       <div class="min-w-0 flex-1">
-        <div id="mini-music-title" class="text-[11px] font-bold text-white truncate">Chill With An</div>
+        <div id="mini-music-title" class="text-[11px] font-bold text-white truncate">Give Me Your Love</div>
         <div class="flex items-center gap-1.5 mt-0.5">
           <div id="mini-spectrum" class="h-3 flex items-end gap-[2px]" aria-hidden="true"></div>
           <span id="mini-music-time" class="text-[10px] font-mono text-sky-300">0:00</span>
@@ -2029,8 +2082,9 @@
          -> Bạn chỉ cần thay đường dẫn file hoặc dán link URL vào đây!
       ======================================================== */
       const MEDIA_CONFIG = {
-        // 1. Đường dẫn file nhạc "Give Me Your Love" (.mp3) — đặt file cùng thư mục hoặc dán link URL .mp3 trực tiếp vào đây
-        musicUrl: 'give-me-your-love.mp3',
+        // 1. Đường dẫn file nhạc "Give Me Your Love" (.mp3)
+        //    -> Hãy đặt file nhạc của bạn vào thư mục `assets/give-me-your-love.mp3` (hoặc dán link .mp3 trực tiếp tại đây)
+        musicUrl: 'assets/give-me-your-love.mp3',
         musicTitle: 'Give Me Your Love',
         musicSubtitle: '🎵 Give Me Your Love • @nobito_an vibes ✨',
         musicCoverUrl: 'avatar.jpg',
@@ -2697,27 +2751,31 @@
       }
 
       /* -------------------------------------------------------
-         6. 60FPS CANVAS ENGINE: STARS, GLOWING BUTTERFLIES,
-            FIREFLIES, CURSOR GLOW & TOUCH SHOCKWAVES
+         6. CYBERPUNK 60FPS CANVAS & SMOOTH LERP CUSTOM CURSOR
+            (Neon Ribbon + Stardust Trail + Butterflies + Click Sparks)
       -------------------------------------------------------- */
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
       const canvas = document.getElementById('cosmic-canvas');
       const ctx = canvas.getContext('2d', { alpha: true });
-      const cursorGlowEl = document.getElementById('cursor-glow');
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const cursorRing = document.getElementById('custom-cursor-ring');
 
       let stars = [];
       let butterflies = [];
       let shockwaves = [];
+      let sparks = [];
       let trailParticles = [];
+      let ribbonPoints = [];
       let cw = 0;
       let ch = 0;
 
-      // Smooth GPU-interpolated Cursor Glow
-      let targetMouseX = -500;
-      let targetMouseY = -500;
-      let glowX = -500;
-      let glowY = -500;
-      let cursorGlowActive = false;
+      // Smooth Lerp Custom Cursor Coordinates
+      let mouseX = -200;
+      let mouseY = -200;
+      let ringX = -200;
+      let ringY = -200;
+      let cursorVisible = false;
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -2727,7 +2785,7 @@
         canvas.height = Math.floor(ch * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const starCount = Math.min(60, Math.max(26, Math.floor((cw * ch) / 26000)));
+        const starCount = Math.min(58, Math.max(26, Math.floor((cw * ch) / 26000)));
         stars = Array.from({ length: starCount }, () => ({
           x: Math.random() * cw,
           y: Math.random() * ch,
@@ -2739,34 +2797,32 @@
           hue: Math.random() > 0.5 ? '253, 224, 71' : (Math.random() > 0.45 ? '56, 189, 248' : '244, 114, 182')
         }));
 
-        const bflyCount = Math.min(10, Math.max(5, Math.floor(cw / 160)));
+        const bflyCount = Math.min(9, Math.max(5, Math.floor(cw / 170)));
         butterflies = Array.from({ length: bflyCount }, () => ({
           x: Math.random() * cw,
           y: Math.random() * ch,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: -0.35 - Math.random() * 0.45,
-          size: 5 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.85,
+          vy: -0.32 - Math.random() * 0.42,
+          size: 5 + Math.random() * 4.2,
           phase: Math.random() * Math.PI * 2,
-          flapSpeed: 0.11 + Math.random() * 0.06,
           hue: Math.random() > 0.5 ? '253, 224, 71' : (Math.random() > 0.5 ? '103, 232, 249' : '244, 114, 182')
         }));
       }
 
-      function spawnShockwave(x, y, maxR = 82) {
+      function spawnShockwave(x, y, maxR = 78) {
         if (prefersReducedMotion.matches) return;
         const themeRgb = THEMES[state.themeIdx].rgb;
-        shockwaves.push({ x, y, r: 4, maxR, alpha: 0.85, rgb: themeRgb });
-        for (let i = 0; i < 10; i++) {
-          const ang = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.25;
-          const spd = 1.6 + Math.random() * 3.0;
-          trailParticles.push({
+        shockwaves.push({ x, y, r: 5, maxR, alpha: 0.92, rgb: themeRgb });
+        const sparkCount = 7;
+        for (let i = 0; i < sparkCount; i++) {
+          const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+          const spd = 3.2 + Math.random() * 3.4;
+          sparks.push({
             x, y,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
-            r: 1.5 + Math.random() * 2.0,
-            alpha: 0.95,
-            decay: 0.026,
-            hue: i % 2 === 0 ? '253, 224, 71' : '56, 189, 248'
+            alpha: 1,
+            color: i % 3 === 0 ? '#22d3ee' : (i % 3 === 1 ? '#ec4899' : '#fde047')
           });
         }
       }
@@ -2810,11 +2866,10 @@
         ctx.save();
         ctx.translate(b.x, b.y);
         ctx.rotate(angle * 0.35);
-        ctx.fillStyle = `rgba(${b.hue}, 0.72)`;
-        ctx.strokeStyle = `rgba(255, 255, 255, 0.45)`;
+        ctx.fillStyle = `rgba(${b.hue}, 0.70)`;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
         ctx.lineWidth = 0.8;
 
-        // Left & right glowing wings
         for (const side of [-1, 1]) {
           ctx.save();
           ctx.scale(side * flap, 1);
@@ -2826,7 +2881,6 @@
           ctx.stroke();
           ctx.restore();
         }
-        // Firefly core dot
         ctx.beginPath();
         ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
@@ -2834,15 +2888,50 @@
         ctx.restore();
       }
 
+      function drawNeonRibbon() {
+        for (let i = ribbonPoints.length - 1; i >= 0; i--) {
+          ribbonPoints[i].life -= 0.055;
+          if (ribbonPoints[i].life <= 0) ribbonPoints.splice(i, 1);
+        }
+        if (ribbonPoints.length < 3) return;
+
+        const head = ribbonPoints[ribbonPoints.length - 1];
+        const tail = ribbonPoints[0];
+        const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+        grad.addColorStop(0, 'rgba(34, 211, 238, 0)');
+        grad.addColorStop(0.45, 'rgba(129, 140, 248, 0.45)');
+        grad.addColorStop(1, 'rgba(236, 72, 153, 0.88)');
+
+        for (const pass of [{ width: 6, alpha: 0.25 }, { width: 2.2, alpha: 0.9 }]) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = grad;
+          ctx.globalAlpha = pass.alpha;
+          ctx.lineWidth = pass.width;
+          ctx.beginPath();
+          ctx.moveTo(ribbonPoints[0].x, ribbonPoints[0].y);
+          for (let i = 1; i < ribbonPoints.length - 1; i++) {
+            const xc = (ribbonPoints[i].x + ribbonPoints[i + 1].x) * 0.5;
+            const yc = (ribbonPoints[i].y + ribbonPoints[i + 1].y) * 0.5;
+            ctx.quadraticCurveTo(ribbonPoints[i].x, ribbonPoints[i].y, xc, yc);
+          }
+          ctx.lineTo(head.x, head.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
       function renderCosmicFrame() {
         ctx.clearRect(0, 0, cw, ch);
         const now = performance.now() * 0.002;
 
-        // Lerp GPU cursor glow
-        if (cursorGlowActive && !prefersReducedMotion.matches) {
-          glowX += (targetMouseX - glowX) * 0.16;
-          glowY += (targetMouseY - glowY) * 0.16;
-          cursorGlowEl.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0)`;
+        // Smooth Lerp Custom Cursor
+        if (cursorVisible && isFinePointer.matches && !prefersReducedMotion.matches) {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+          cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
         }
 
         // Stars
@@ -2865,7 +2954,7 @@
           }
         }
 
-        // Glowing Butterflies / Fireflies
+        // Glowing Butterflies
         for (const b of butterflies) {
           if (!prefersReducedMotion.matches) {
             b.x += b.vx + Math.sin(now + b.phase) * 0.45;
@@ -2880,23 +2969,12 @@
           drawGlowingButterfly(b, now);
         }
 
-        // Shockwaves
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-          const w = shockwaves[i];
-          w.r += (w.maxR - w.r) * 0.16 + 1.5;
-          w.alpha -= 0.036;
-          if (w.alpha <= 0.02) {
-            shockwaves.splice(i, 1);
-            continue;
-          }
-          ctx.beginPath();
-          ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${w.rgb}, ${w.alpha})`;
-          ctx.lineWidth = 2;
-          ctx.stroke();
+        // Neon Ribbon Trail
+        if (!prefersReducedMotion.matches && isFinePointer.matches) {
+          drawNeonRibbon();
         }
 
-        // Trail Particles
+        // Stardust Particles
         for (let i = trailParticles.length - 1; i >= 0; i--) {
           const p = trailParticles[i];
           p.x += p.vx;
@@ -2908,10 +2986,56 @@
             trailParticles.splice(i, 1);
             continue;
           }
+          if (p.star) {
+            drawSparkle(p.x, p.y, p.r * 1.4, p.alpha, p.hue);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+            ctx.fill();
+          }
+        }
+
+        // Click Shockwaves
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const w = shockwaves[i];
+          w.r += (w.maxR - w.r) * 0.18 + 1.8;
+          w.alpha -= 0.04;
+          if (w.alpha <= 0.02) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
-          ctx.fill();
+          ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${w.rgb}, ${w.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Click Radial Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          const nx = sp.x + sp.vx;
+          const ny = sp.y + sp.vy;
+          sp.vx *= 0.93;
+          sp.vy *= 0.93;
+          sp.alpha -= 0.048;
+          if (sp.alpha <= 0.03) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.strokeStyle = sp.color;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sp.x, sp.y);
+          ctx.lineTo(nx + sp.vx * 1.8, ny + sp.vy * 1.8);
+          ctx.stroke();
+          ctx.restore();
+          sp.x = nx;
+          sp.y = ny;
         }
 
         if (!prefersReducedMotion.matches) {
@@ -2920,40 +3044,59 @@
       }
 
       let lastTrailTime = 0;
+      const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, [data-tilt]';
+
       window.addEventListener('pointerdown', (e) => {
-        spawnShockwave(e.clientX, e.clientY, 82);
+        spawnShockwave(e.clientX, e.clientY, 78);
+        if (isFinePointer.matches) cursorRing.classList.add('cursor-down');
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        cursorRing.classList.remove('cursor-down');
       }, { passive: true });
 
       window.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'mouse') {
-          if (!cursorGlowActive) {
-            glowX = e.clientX;
-            glowY = e.clientY;
-            cursorGlowActive = true;
-            cursorGlowEl.style.opacity = '1';
-          }
-          targetMouseX = e.clientX;
-          targetMouseY = e.clientY;
+        if (e.pointerType !== 'mouse' || !isFinePointer.matches) return;
+        if (!cursorVisible) {
+          ringX = e.clientX;
+          ringY = e.clientY;
+          cursorVisible = true;
+          cursorDot.style.opacity = '1';
+          cursorRing.style.opacity = '1';
         }
-        const now = performance.now();
-        if (now - lastTrailTime > 32 && trailParticles.length < 70 && !prefersReducedMotion.matches) {
-          lastTrailTime = now;
-          trailParticles.push({
-            x: e.clientX,
-            y: e.clientY,
-            vx: (Math.random() - 0.5) * 0.7,
-            vy: -0.4 - Math.random() * 0.6,
-            r: 1.5,
-            alpha: 0.75,
-            decay: 0.035,
-            hue: Math.random() > 0.5 ? '56, 189, 248' : '253, 224, 71'
-          });
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        const hitInteractive = e.target && e.target.closest && e.target.closest(INTERACTIVE_SELECTOR);
+        cursorRing.classList.toggle('cursor-hover', Boolean(hitInteractive));
+
+        if (!prefersReducedMotion.matches) {
+          ribbonPoints.push({ x: e.clientX, y: e.clientY, life: 1 });
+          if (ribbonPoints.length > 20) ribbonPoints.shift();
+
+          const now = performance.now();
+          if (now - lastTrailTime > 36 && trailParticles.length < 55) {
+            lastTrailTime = now;
+            trailParticles.push({
+              x: e.clientX + (Math.random() - 0.5) * 8,
+              y: e.clientY + (Math.random() - 0.5) * 8,
+              vx: (Math.random() - 0.5) * 0.75,
+              vy: -0.35 - Math.random() * 0.55,
+              r: 1.4 + Math.random() * 1.4,
+              alpha: 0.85,
+              decay: 0.032,
+              star: Math.random() > 0.5,
+              hue: Math.random() > 0.5 ? '56, 189, 248' : (Math.random() > 0.5 ? '236, 72, 153' : '253, 224, 71')
+            });
+          }
         }
       }, { passive: true });
 
       document.addEventListener('mouseleave', () => {
-        cursorGlowActive = false;
-        cursorGlowEl.style.opacity = '0';
+        cursorVisible = false;
+        cursorDot.style.opacity = '0';
+        cursorRing.style.opacity = '0';
+        ribbonPoints.length = 0;
       });
 
       window.addEventListener('resize', () => {
@@ -2962,7 +3105,8 @@
       });
 
       /* -------------------------------------------------------
-         7. MUSIC PLAYER + FLOATING MINI PLAYER + AUTOPLAY ON ENTER
+         7. AUDIO PLAYER ("Give Me Your Love") + WEB AUDIO ANALYSER
+            + FLOATING MINI PLAYER + AUTOPLAY ON ENTER
       -------------------------------------------------------- */
       const audioEl = document.getElementById('bg-audio');
       audioEl.src = MEDIA_CONFIG.musicUrl;
@@ -2978,9 +3122,7 @@
       const marqueeEl = document.getElementById('music-marquee');
       const spectrumWrap = document.getElementById('audio-spectrum');
       const musicTitleEl = document.getElementById('music-title');
-      const musicModeBadge = document.getElementById('music-mode-badge');
 
-      // Mini Player Elements
       const miniPlayer = document.getElementById('mini-player');
       const miniVinylDisc = document.getElementById('mini-vinyl-disc');
       const miniTitleEl = document.getElementById('mini-music-title');
@@ -3021,13 +3163,9 @@
 
       let isPlaying = false;
       let isMuted = false;
-      let useSynthFallback = false;
       let audioCtx = null;
       let analyser = null;
       let freqData = null;
-      let synthTimer = null;
-      let synthTime = 0;
-      const SYNTH_DURATION = 60;
 
       const formatSec = (s) => {
         if (!Number.isFinite(s) || s < 0) return '0:00';
@@ -3039,29 +3177,29 @@
       audioEl.addEventListener('loadedmetadata', () => {
         if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
           durationTimeEl.textContent = formatSec(audioEl.duration);
-          useSynthFallback = false;
-          musicModeBadge.classList.add('hidden');
         }
       });
 
-      audioEl.addEventListener('error', () => {
-        useSynthFallback = true;
-        durationTimeEl.textContent = formatSec(SYNTH_DURATION);
-        musicTitleEl.textContent = MEDIA_CONFIG.musicTitle;
-        miniTitleEl.textContent = MEDIA_CONFIG.musicTitle;
-        musicModeBadge.classList.remove('hidden');
+      audioEl.addEventListener('durationchange', () => {
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+          durationTimeEl.textContent = formatSec(audioEl.duration);
+        }
       });
 
       audioEl.addEventListener('timeupdate', () => {
-        if (useSynthFallback) return;
-        const dur = audioEl.duration || 60;
+        const dur = audioEl.duration;
         const cur = audioEl.currentTime || 0;
         const f = formatSec(cur);
         currentTimeEl.textContent = f;
         miniTimeEl.textContent = f;
-        durationTimeEl.textContent = formatSec(dur);
-        progressInput.value = ((cur / dur) * 100).toFixed(1);
+        if (Number.isFinite(dur) && dur > 0) {
+          durationTimeEl.textContent = formatSec(dur);
+          progressInput.value = ((cur / dur) * 100).toFixed(1);
+        }
       });
+
+      audioEl.addEventListener('play', () => syncPlayUI(true));
+      audioEl.addEventListener('pause', () => syncPlayUI(false));
 
       function ensureAudioContext() {
         if (!audioCtx) {
@@ -3083,39 +3221,13 @@
           const src = ctx.createMediaElementSource(audioEl);
           analyser = ctx.createAnalyser();
           analyser.fftSize = 64;
+          analyser.smoothingTimeConstant = 0.82;
           src.connect(analyser);
           analyser.connect(ctx.destination);
           freqData = new Uint8Array(analyser.frequencyBinCount);
         } catch {
           analyser = null;
         }
-      }
-
-      function playSynthStep() {
-        if (!isPlaying || !useSynthFallback) return;
-        const ctx = ensureAudioContext();
-        if (!ctx || isMuted) return;
-        const chords = [
-          [261.63, 329.63, 392.0, 493.88],
-          [220.0, 261.63, 329.63, 392.0],
-          [174.61, 220.0, 261.63, 349.23],
-          [196.0, 246.94, 293.66, 392.0]
-        ];
-        const chord = chords[Math.floor(synthTime / 2) % chords.length];
-        const now = ctx.currentTime;
-        chord.forEach((freq) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.025, now + 0.25);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.85);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 1.9);
-        });
       }
 
       function playNobitaChime() {
@@ -3149,43 +3261,25 @@
         marqueeEl.classList.toggle('paused', !playing);
       }
 
-      async function startMusicPlayback() {
-        if (isPlaying) return;
-        syncPlayUI(true);
-        if (!useSynthFallback) {
-          setupRealAnalyser();
-          try {
-            await audioEl.play();
-            return;
-          } catch {
-            useSynthFallback = true;
-            durationTimeEl.textContent = formatSec(SYNTH_DURATION);
-            musicTitleEl.textContent = MEDIA_CONFIG.musicTitle;
-            miniTitleEl.textContent = MEDIA_CONFIG.musicTitle;
-            musicModeBadge.classList.remove('hidden');
+      async function startMusicPlayback(silentMissing = false) {
+        setupRealAnalyser();
+        try {
+          await audioEl.play();
+          syncPlayUI(true);
+        } catch {
+          syncPlayUI(false);
+          if (!silentMissing) {
+            showToast(`Chưa có file ${MEDIA_CONFIG.musicUrl} — hãy thêm file nhạc vào thư mục nhé 🎵`, 'error');
           }
         }
-
-        playSynthStep();
-        clearInterval(synthTimer);
-        synthTimer = setInterval(() => {
-          if (!isPlaying) return;
-          synthTime = (synthTime + 1) % SYNTH_DURATION;
-          const f = formatSec(synthTime);
-          currentTimeEl.textContent = f;
-          miniTimeEl.textContent = f;
-          progressInput.value = ((synthTime / SYNTH_DURATION) * 100).toFixed(1);
-          if (synthTime % 2 === 0) playSynthStep();
-        }, 1000);
       }
 
       function toggleMusic() {
         if (isPlaying) {
+          audioEl.pause();
           syncPlayUI(false);
-          if (!useSynthFallback) audioEl.pause();
-          clearInterval(synthTimer);
         } else {
-          startMusicPlayback();
+          startMusicPlayback(false);
         }
       }
 
@@ -3212,20 +3306,17 @@
 
       progressInput.addEventListener('input', () => {
         const pct = parseFloat(progressInput.value) / 100;
-        if (useSynthFallback) {
-          synthTime = Math.floor(pct * SYNTH_DURATION);
-          const f = formatSec(synthTime);
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+          audioEl.currentTime = pct * audioEl.duration;
+          const f = formatSec(audioEl.currentTime);
           currentTimeEl.textContent = f;
           miniTimeEl.textContent = f;
-        } else if (audioEl.duration) {
-          audioEl.currentTime = pct * audioEl.duration;
         }
       });
 
-      // 60fps GPU-Scaled Audio Spectrum Loop (Zero layout reflow!)
       function updateSpectrumLoop() {
         const t = performance.now() * 0.0055;
-        if (isPlaying && analyser && freqData && !useSynthFallback) {
+        if (isPlaying && analyser && freqData) {
           analyser.getByteFrequencyData(freqData);
           for (let i = 0; i < BAR_COUNT; i++) {
             const val = freqData[i % freqData.length] || 0;
@@ -3240,14 +3331,12 @@
         } else {
           for (let i = 0; i < BAR_COUNT; i++) {
             const sy = isPlaying
-              ? 0.24 + Math.abs(Math.sin(t + i * 0.52)) * 0.65 + Math.abs(Math.cos(t * 1.3 - i * 0.3)) * 0.12
-              : 0.18 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 0.22;
+              ? 0.24 + Math.abs(Math.sin(t + i * 0.52)) * 0.62
+              : 0.16 + Math.abs(Math.sin(t * 0.35 + i * 0.48)) * 0.16;
             eqBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
           }
           for (let i = 0; i < MINI_BARS; i++) {
-            const sy = isPlaying
-              ? 0.25 + Math.abs(Math.sin(t * 1.1 + i * 0.7)) * 0.75
-              : 0.22;
+            const sy = isPlaying ? 0.25 + Math.abs(Math.sin(t * 1.1 + i * 0.7)) * 0.72 : 0.2;
             miniBars[i].style.transform = `scaleY(${sy.toFixed(2)})`;
           }
         }
@@ -3267,8 +3356,8 @@
         portalScreen.classList.add('portal-dismissed');
         mainScreen.classList.remove('main-obscured');
         miniPlayer.classList.remove('mini-hidden');
-        // Trigger background music automatically on user click (bypasses browser autoplay block)
-        startMusicPlayback();
+        // Trigger background music automatically on user click (silent if file not placed yet)
+        startMusicPlayback(true);
       }
 
       function returnToPortal() {
@@ -3875,9 +3964,30 @@
       });
 
       /* -------------------------------------------------------
-         17. 60FPS rAF-THROTTLED 3D TILT + PARALLAX + DYNAMIC SHADOW
+         17. 60FPS rAF-THROTTLED 3D TILT + BORDER SPOTLIGHT + PARALLAX
       -------------------------------------------------------- */
       function initInteractiveTilt() {
+        // Border spotlight tracking for ALL glass-bento cards (including social & utility cards)
+        document.querySelectorAll('.glass-bento:not([data-tilt])').forEach((box) => {
+          let spotPending = false;
+          let sx = 0;
+          let sy = 0;
+          box.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            sx = e.clientX;
+            sy = e.clientY;
+            if (!spotPending) {
+              spotPending = true;
+              requestAnimationFrame(() => {
+                spotPending = false;
+                const r = box.getBoundingClientRect();
+                box.style.setProperty('--mx', `${(((sx - r.left) / r.width) * 100).toFixed(1)}%`);
+                box.style.setProperty('--my', `${(((sy - r.top) / r.height) * 100).toFixed(1)}%`);
+              });
+            }
+          }, { passive: true });
+        });
+
         document.querySelectorAll('[data-tilt]').forEach((card) => {
           const maxAngle = parseFloat(card.dataset.tiltMax || '8');
           const shadowKind = card.dataset.tiltShadow || '';
